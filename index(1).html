@@ -1,207 +1,2970 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#0d1b2a" />
-  <meta name="description" content="AeroRecall — apprentissage actif de l'aéronautique et de l'anglais par répétition espacée." />
-  <title>AeroRecall</title>
-  <link rel="preconnect" href="https://commons.wikimedia.org" crossorigin>
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AeroRecall — Aviation & English</title>
+
+<style>
+:root{
+  --navy:#0d1b2a;
+  --ink:#17202a;
+  --muted:#697586;
+  --paper:#f6f7f8;
+  --card:#fff;
+  --line:#e5e8ec;
+  --green:#198754;
+  --red:#c63d3d;
+  --blue:#1e4f7a;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Inter,Arial,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+}
+
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  height:72px;
+  background:white;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  padding:0 28px;
+  gap:20px;
+}
+
+.brand{
+  border:0;
+  background:none;
+  font-weight:800;
+  font-size:21px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--navy);
+}
+
+.brand-icon{
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:var(--navy);
+  color:white;
+  display:grid;
+  place-items:center;
+}
+
+.header-stats{
+  margin-left:auto;
+  display:flex;
+  gap:30px;
+}
+
+.header-stats small{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+}
+
+main{
+  max-width:1180px;
+  margin:auto;
+  padding:45px 22px 80px;
+}
+
+.view{display:none}
+.view.active{display:block}
+
+.eyebrow{
+  font-size:12px;
+  text-transform:uppercase;
+  font-weight:800;
+  letter-spacing:.12em;
+  color:var(--blue);
+}
+
+.hero{
+  max-width:800px;
+  margin-bottom:35px;
+}
+
+.hero h1{
+  font-size:clamp(38px,6vw,65px);
+  line-height:1;
+  margin:10px 0 18px;
+  color:var(--navy);
+}
+
+.hero p{
+  color:var(--muted);
+  font-size:18px;
+  line-height:1.6;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+}
+
+.card{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:28px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  box-shadow:0 15px 40px rgba(0,0,0,.06);
+}
+
+.card-icon{
+  height:58px;
+  width:58px;
+  border-radius:16px;
+  background:var(--navy);
+  color:white;
+  display:grid;
+  place-items:center;
+  font-size:25px;
+  font-weight:800;
+}
+
+.card h2{
+  margin:0;
+  font-size:29px;
+}
+
+.card p{
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.row{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.progress{
+  height:8px;
+  border-radius:100px;
+  background:#e9edf1;
+  overflow:hidden;
+}
+
+.progress div{
+  height:100%;
+  width:0;
+  background:var(--navy);
+}
+
+.primary,
+.secondary{
+  border:0;
+  border-radius:12px;
+  padding:14px 18px;
+  font-weight:800;
+}
+
+.primary{
+  background:var(--navy);
+  color:white;
+}
+
+.secondary{
+  background:#edf1f4;
+  color:var(--navy);
+}
+
+.dashboard{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-top:22px;
+}
+
+.stat{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:18px;
+}
+
+.stat span{
+  color:var(--muted);
+  display:block;
+  font-size:12px;
+}
+
+.stat strong{
+  font-size:27px;
+  color:var(--navy);
+}
+
+.toolbar{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  margin-bottom:22px;
+}
+
+.toolbar-title{flex:1}
+
+.toolbar h1{
+  margin:3px 0 0;
+}
+
+.filters{
+  display:flex;
+  gap:10px;
+}
+
+select{
+  border:1px solid var(--line);
+  padding:11px;
+  border-radius:10px;
+  background:white;
+}
+
+.game-grid{
+  display:grid;
+  grid-template-columns:1fr 260px;
+  gap:22px;
+}
+
+.question-card{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:25px;
+}
+
+.question-header{
+  display:flex;
+  justify-content:space-between;
+}
+
+.chips{
+  display:flex;
+  gap:8px;
+}
+
+.chip{
+  font-size:12px;
+  padding:6px 9px;
+  border-radius:100px;
+  background:#edf2f5;
+  color:var(--blue);
+  font-weight:700;
+}
+
+.mastery{
+  text-align:right;
+}
+
+.dots{
+  display:flex;
+  gap:7px;
+  margin-top:8px;
+}
+
+.dot{
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  border:2px solid #ccd2d8;
+}
+
+.dot.active{
+  background:var(--green);
+  border-color:var(--green);
+}
+
+.image{
+  margin-top:22px;
+  width:100%;
+  aspect-ratio:16/9;
+  background:#e8ecef;
+  border-radius:17px;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+}
+
+.image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.prompt{
+  padding:25px 0;
+  text-align:center;
+}
+
+.prompt h2{
+  font-size:clamp(25px,4vw,39px);
+  margin:7px 0;
+}
+
+.answer{
+  display:flex;
+  gap:10px;
+}
+
+.answer input{
+  flex:1;
+  padding:15px;
+  border:1px solid #ccd2d8;
+  border-radius:12px;
+  font-size:17px;
+}
+
+.answer input:focus{
+  outline:none;
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(30,79,122,.1);
+}
+
+.choices{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.choice{
+  background:white;
+  border:1px solid var(--line);
+  padding:14px;
+  border-radius:12px;
+  text-align:left;
+}
+
+.feedback{
+  margin-top:15px;
+  padding:14px;
+  min-height:50px;
+  border-radius:12px;
+  background:#f2f4f6;
+  color:var(--muted);
+  font-weight:700;
+}
+
+.feedback.good{
+  background:#e9f7ef;
+  color:var(--green);
+}
+
+.feedback.bad{
+  background:#fff0f0;
+  color:var(--red);
+}
+
+.info{
+  margin-top:12px;
+  padding:15px;
+  background:#f7f9fa;
+  border:1px solid var(--line);
+  border-radius:12px;
+  line-height:1.6;
+}
+
+.sidebar{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:20px;
+  height:max-content;
+}
+
+.sidebar-row{
+  display:flex;
+  justify-content:space-between;
+  padding:11px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.sidebar p{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.5;
+}
+
+.sidebar button{
+  width:100%;
+  margin-top:15px;
+}
+
+@media(max-width:850px){
+
+  .cards,
+  .game-grid{
+    grid-template-columns:1fr;
+  }
+
+  .dashboard{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .header-stats{
+    display:none;
+  }
+
+  .toolbar{
+    flex-wrap:wrap;
+  }
+
+  .filters{
+    width:100%;
+  }
+
+  .filters select{
+    flex:1;
+  }
+}
+
+@media(max-width:520px){
+
+  header{
+    padding:0 14px;
+  }
+
+  main{
+    padding:25px 14px;
+  }
+
+  .card,
+  .question-card{
+    padding:18px;
+  }
+
+  .answer{
+    flex-direction:column;
+  }
+
+  .choices{
+    grid-template-columns:1fr;
+  }
+
+}
+</style>
 </head>
+
 <body>
-  <div id="app" class="app-shell">
-    <header class="topbar">
-      <button class="brand" id="homeButton" aria-label="Accueil AeroRecall">
-        <span class="brand-mark" aria-hidden="true">✈</span>
-        <span><strong>AeroRecall</strong><small>Active learning</small></span>
-      </button>
 
-      <div class="topbar-metrics" aria-label="Progression globale">
-        <div class="mini-metric"><span>Sessions</span><strong id="headerSessions">0</strong></div>
-        <div class="mini-metric progress-mini">
-          <span>Maîtrise globale</span>
-          <div class="progress-track"><div class="progress-fill" id="headerProgressBar"></div></div>
-          <strong id="headerProgressText">0%</strong>
-        </div>
-      </div>
+<header>
 
-      <nav class="topbar-actions" aria-label="Actions">
-        <button class="icon-button" id="statsButton" title="Statistiques" aria-label="Statistiques">▥</button>
-        <button class="icon-button" id="settingsButton" title="Paramètres" aria-label="Paramètres">⚙</button>
-      </nav>
-    </header>
+<button class="brand" id="homeButton">
+<span class="brand-icon">✈</span>
+AeroRecall
+</button>
 
-    <main id="mainContent" tabindex="-1">
-      <section id="homeView" class="view active" aria-labelledby="homeTitle">
-        <div class="hero-copy">
-          <p class="eyebrow">Rappel actif · répétition espacée · progression individuelle</p>
-          <h1 id="homeTitle">Reconnaître. Retenir. Maîtriser.</h1>
-          <p>Deux entraînements sobres et rapides, pensés pour revenir régulièrement sans perdre ta progression.</p>
-        </div>
+<div class="header-stats">
 
-        <div class="module-grid">
-          <article class="module-card aircraft-card">
-            <div class="module-icon" aria-hidden="true">✈</div>
-            <div>
-              <p class="eyebrow">Module 01</p>
-              <h2>Reconnaissance d’aéronefs</h2>
-              <p>Identifie des appareils civils, militaires, d’affaires et historiques à partir de photographies variées.</p>
-            </div>
-            <div class="module-progress-row">
-              <span id="airHomeProgress">0 / 0 maîtrisés</span>
-              <strong id="airHomePercent">0%</strong>
-            </div>
-            <div class="progress-track large"><div class="progress-fill" id="airHomeBar"></div></div>
-            <button class="primary-button" data-start="aircraft">Commencer l’entraînement</button>
-          </article>
+<div>
+<small>Sessions</small>
+<strong id="sessionsHeader">0</strong>
+</div>
 
-          <article class="module-card english-card">
-            <div class="module-icon" aria-hidden="true">EN</div>
-            <div>
-              <p class="eyebrow">Module 02</p>
-              <h2>Apprentissage de l’anglais</h2>
-              <p>Entraînement progressif B1, B2, C1 et C2 : vocabulaire, grammaire, verbes et expressions naturelles.</p>
-            </div>
-            <div class="module-progress-row">
-              <span id="engHomeProgress">0 / 0 maîtrisés</span>
-              <strong id="engHomePercent">0%</strong>
-            </div>
-            <div class="progress-track large"><div class="progress-fill" id="engHomeBar"></div></div>
-            <button class="primary-button" data-start="english">Commencer l’entraînement</button>
-          </article>
-        </div>
+<div>
+<small>Progression</small>
+<strong id="globalProgress">0%</strong>
+</div>
 
-        <section class="dashboard-strip" aria-label="Tableau de bord">
-          <div class="dashboard-stat"><span>Série actuelle</span><strong id="dashStreak">0</strong></div>
-          <div class="dashboard-stat"><span>Taux de réussite</span><strong id="dashAccuracy">—</strong></div>
-          <div class="dashboard-stat"><span>Questions</span><strong id="dashQuestions">0</strong></div>
-          <div class="dashboard-stat"><span>À réviser</span><strong id="dashDue">0</strong></div>
-        </section>
+</div>
 
-        <section class="badge-panel">
-          <div class="section-heading">
-            <div><p class="eyebrow">Progression</p><h2>Badges</h2></div>
-            <span class="subtle">Gamification discrète</span>
-          </div>
-          <div id="badgeList" class="badge-list"></div>
-        </section>
-      </section>
+<button class="secondary" id="statsButton">
+Statistiques
+</button>
 
-      <section id="gameView" class="view" aria-labelledby="gameTitle">
-        <div class="game-toolbar">
-          <button id="backButton" class="text-button">← Accueil</button>
-          <div class="game-title-wrap">
-            <p class="eyebrow" id="gameEyebrow">Entraînement</p>
-            <h1 id="gameTitle">Aéronautique</h1>
-          </div>
-          <div class="game-filters" id="gameFilters"></div>
-        </div>
+</header>
 
-        <div class="game-layout">
-          <section class="question-card" id="questionCard">
-            <div class="question-topline">
-              <div>
-                <span class="question-counter" id="questionCounter">Question 1</span>
-                <span class="difficulty-chip" id="difficultyChip">Niveau 1</span>
-              </div>
-              <div class="mastery-wrap" aria-label="Maîtrise de l'élément">
-                <span class="mastery-label" id="masteryLabel">Maîtrise</span>
-                <div class="mastery-dots" id="masteryDots"></div>
-              </div>
-            </div>
+<main>
 
-            <div id="aircraftMedia" class="aircraft-media hidden">
-              <div class="image-frame" id="imageFrame">
-                <div class="image-skeleton" id="imageSkeleton"><span>Chargement de la photographie…</span></div>
-                <img id="aircraftImage" alt="Aéronef à identifier" decoding="async" loading="eager" />
-                <div class="image-fallback hidden" id="imageFallback"><span>✈</span><strong>Photographie indisponible</strong></div>
-              </div>
-              <div class="image-credit" id="imageCredit"></div>
-            </div>
+<!-- ACCUEIL -->
 
-            <div class="prompt-area">
-              <p class="prompt-kicker" id="promptKicker">Quel est cet appareil ?</p>
-              <h2 id="promptText">Identifie l’aéronef</h2>
-              <p class="prompt-context hidden" id="promptContext"></p>
-            </div>
+<section id="homeView" class="view active">
 
-            <form id="answerForm" class="answer-form" autocomplete="off">
-              <label class="sr-only" for="answerInput">Ta réponse</label>
-              <div id="textAnswerArea" class="text-answer-area">
-                <input id="answerInput" name="answer" type="text" placeholder="Écris ta réponse…" autocomplete="off" autocapitalize="off" spellcheck="false" />
-                <button id="validateButton" class="primary-button validate-button" type="submit">Valider</button>
-              </div>
-              <div id="choiceAnswerArea" class="choice-answer-area hidden" role="group" aria-label="Choix de réponse"></div>
-            </form>
+<div class="hero">
 
-            <div class="feedback-row" aria-live="polite">
-              <div id="feedbackMessage" class="feedback-message neutral">3 tentatives disponibles</div>
-              <div class="attempt-pips" id="attemptPips" aria-label="Tentatives restantes"></div>
-            </div>
+<div class="eyebrow">
+Rappel actif · Répétition espacée
+</div>
 
-            <aside id="learningCard" class="learning-card hidden" aria-live="polite"></aside>
-          </section>
+<h1>
+Reconnaître.<br>
+Retenir.<br>
+Maîtriser.
+</h1>
 
-          <aside class="session-panel">
-            <p class="eyebrow">Session</p>
-            <div class="session-stat"><span>Bonnes réponses</span><strong id="sessionSuccess">0</strong></div>
-            <div class="session-stat"><span>Erreurs</span><strong id="sessionFailures">0</strong></div>
-            <div class="session-stat"><span>Série</span><strong id="sessionStreak">0</strong></div>
-            <div class="session-stat"><span>Meilleure série</span><strong id="sessionBest">0</strong></div>
-            <hr />
-            <div class="session-note">
-              <strong>Principe</strong>
-              <p>Une réussite programme le retour de l’élément autour de 7 tours plus tard. Une erreur remet sa consolidation à zéro.</p>
-            </div>
-            <button id="skipButton" class="secondary-button">Je ne sais pas</button>
-          </aside>
-        </div>
-      </section>
-    </main>
-  </div>
+<p>
+Une application d'apprentissage consacrée à l'aéronautique
+et à l'anglais du niveau B1 jusqu'au niveau C2.
+</p>
 
-  <dialog id="statsDialog" class="app-dialog">
-    <div class="dialog-header">
-      <div><p class="eyebrow">Analyse</p><h2>Statistiques</h2></div>
-      <button class="icon-button" data-close-dialog="statsDialog" aria-label="Fermer">×</button>
-    </div>
-    <div id="statsContent" class="dialog-content"></div>
-  </dialog>
+</div>
 
-  <dialog id="settingsDialog" class="app-dialog compact-dialog">
-    <div class="dialog-header">
-      <div><p class="eyebrow">Application</p><h2>Paramètres</h2></div>
-      <button class="icon-button" data-close-dialog="settingsDialog" aria-label="Fermer">×</button>
-    </div>
-    <div class="dialog-content settings-content">
-      <label class="setting-row">
-        <span><strong>Transitions automatiques</strong><small>Passer à la question suivante après correction.</small></span>
-        <input id="autoAdvanceSetting" type="checkbox" checked />
-      </label>
-      <label class="setting-row">
-        <span><strong>Délai de correction</strong><small>Durée d’affichage de la fiche pédagogique.</small></span>
-        <select id="advanceDelaySetting">
-          <option value="900">Rapide</option>
-          <option value="1500" selected>Normal</option>
-          <option value="2300">Confort</option>
-        </select>
-      </label>
-      <div class="danger-zone">
-        <strong>Réinitialiser toute la progression</strong>
-        <p>Efface les statistiques, les pastilles et l’historique local.</p>
-        <button id="resetProgressButton" class="danger-button">Réinitialiser</button>
-      </div>
-    </div>
-  </dialog>
+<div class="cards">
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div class="card">
 
-  <script src="js/data-aircraft.js"></script>
-  <script src="js/data-english.js"></script>
-  <script src="js/storage.js"></script>
-  <script src="js/engine.js"></script>
-  <script src="js/images.js"></script>
-  <script src="js/app.js"></script>
+<div class="card-icon">✈</div>
+
+<div>
+<div class="eyebrow">Module 01</div>
+<h2>Reconnaissance d'aéronefs</h2>
+
+<p>
+Apprends à reconnaître progressivement les principaux avions
+civils, militaires, historiques et d'affaires.
+</p>
+</div>
+
+<div class="row">
+<span id="airProgressText">0 / 0 maîtrisés</span>
+<strong id="airPercent">0%</strong>
+</div>
+
+<div class="progress">
+<div id="airProgressBar"></div>
+</div>
+
+<button class="primary" onclick="startGame('aircraft')">
+Commencer
+</button>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-icon">EN</div>
+
+<div>
+<div class="eyebrow">Module 02</div>
+
+<h2>Anglais B1 → C2</h2>
+
+<p>
+Vocabulaire, grammaire, conjugaison, expressions naturelles,
+phrasal verbs et anglais avancé.
+</p>
+
+</div>
+
+<div class="row">
+<span id="englishProgressText">0 / 100 maîtrisés</span>
+<strong id="englishPercent">0%</strong>
+</div>
+
+<div class="progress">
+<div id="englishProgressBar"></div>
+</div>
+
+<button class="primary" onclick="startGame('english')">
+Commencer
+</button>
+
+</div>
+
+</div>
+
+
+<div class="dashboard">
+
+<div class="stat">
+<span>Série actuelle</span>
+<strong id="homeStreak">0</strong>
+</div>
+
+<div class="stat">
+<span>Taux de réussite</span>
+<strong id="homeAccuracy">—</strong>
+</div>
+
+<div class="stat">
+<span>Questions</span>
+<strong id="homeQuestions">0</strong>
+</div>
+
+<div class="stat">
+<span>À réviser</span>
+<strong id="homeReviews">0</strong>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- JEU -->
+
+<section id="gameView" class="view">
+
+<div class="toolbar">
+
+<button class="secondary" onclick="showHome()">
+← Accueil
+</button>
+
+<div class="toolbar-title">
+
+<div class="eyebrow" id="gameSubtitle">
+Entraînement
+</div>
+
+<h1 id="gameTitle">
+Aéronautique
+</h1>
+
+</div>
+
+<div class="filters" id="filters"></div>
+
+</div>
+
+
+<div class="game-grid">
+
+<div class="question-card" id="questionCard">
+
+<div class="question-header">
+
+<div class="chips">
+
+<span class="chip" id="questionNumber">
+Question 1
+</span>
+
+<span class="chip" id="questionLevel">
+Niveau
+</span>
+
+</div>
+
+<div class="mastery">
+
+<small id="masteryText">
+Maîtrise
+</small>
+
+<div id="masteryDots" class="dots"></div>
+
+</div>
+
+</div>
+
+
+<div id="aircraftImageArea" class="image hidden">
+
+<span id="imageLoader">
+Chargement de la photographie…
+</span>
+
+<img
+id="aircraftImage"
+class="hidden"
+alt="Aéronef à identifier"
+>
+
+</div>
+
+
+<div class="prompt">
+
+<div class="eyebrow" id="promptCategory">
+Question
+</div>
+
+<h2 id="prompt">
+Quel est cet appareil ?
+</h2>
+
+</div>
+
+
+<form id="answerForm">
+
+<div id="textAnswer" class="answer">
+
+<input
+id="answerInput"
+type="text"
+autocomplete="off"
+placeholder="Écris ta réponse…"
+>
+
+<button class="primary">
+Valider
+</button>
+
+</div>
+
+<div
+id="choiceAnswers"
+class="choices hidden">
+</div>
+
+</form>
+
+
+<div
+id="feedback"
+class="feedback">
+
+3 tentatives disponibles
+
+</div>
+
+
+<div
+id="information"
+class="info hidden">
+</div>
+
+</div>
+
+
+<aside class="sidebar">
+
+<h3>Session</h3>
+
+<div class="sidebar-row">
+<span>Réussites</span>
+<strong id="sessionSuccess">0</strong>
+</div>
+
+<div class="sidebar-row">
+<span>Erreurs</span>
+<strong id="sessionErrors">0</strong>
+</div>
+
+<div class="sidebar-row">
+<span>Série</span>
+<strong id="sessionStreak">0</strong>
+</div>
+
+<div class="sidebar-row">
+<span>Meilleure série</span>
+<strong id="sessionBest">0</strong>
+</div>
+
+<p>
+Une réussite programme le retour de l'élément environ
+7 questions plus tard.
+</p>
+
+<p>
+Une seule erreur remet immédiatement les 5 pastilles
+de cet élément à zéro.
+</p>
+
+<button
+class="secondary"
+onclick="dontKnow()">
+
+Je ne sais pas
+
+</button>
+
+</aside>
+
+</div>
+
+</section>
+
+</main>
+
+
+<script>
+
+/* =========================================================
+   AÉRONEFS
+========================================================= */
+
+const aircraft = [
+
+{
+id:"concorde",
+name:"Concorde",
+answers:["concorde"],
+manufacturer:"Aérospatiale / BAC",
+country:"France / Royaume-Uni",
+category:"civil",
+difficulty:1,
+firstFlight:1969
+},
+
+{
+id:"a380",
+name:"Airbus A380",
+answers:["a380","airbus a380","a380 800"],
+manufacturer:"Airbus",
+country:"Europe",
+category:"civil",
+difficulty:1,
+firstFlight:2005
+},
+
+{
+id:"747",
+name:"Boeing 747",
+answers:["747","boeing 747","b747","jumbo jet"],
+manufacturer:"Boeing",
+country:"États-Unis",
+category:"civil",
+difficulty:1,
+firstFlight:1969
+},
+
+{
+id:"rafale",
+name:"Dassault Rafale",
+answers:["rafale","dassault rafale"],
+manufacturer:"Dassault Aviation",
+country:"France",
+category:"military",
+difficulty:1,
+firstFlight:1986
+},
+
+{
+id:"f22",
+name:"F-22 Raptor",
+answers:["f22","f 22","f22 raptor","f 22 raptor","raptor"],
+manufacturer:"Lockheed Martin",
+country:"États-Unis",
+category:"military",
+difficulty:1,
+firstFlight:1997
+},
+
+{
+id:"a10",
+name:"A-10 Thunderbolt II",
+answers:["a10","a 10","a10 thunderbolt","warthog"],
+manufacturer:"Fairchild Republic",
+country:"États-Unis",
+category:"military",
+difficulty:1,
+firstFlight:1972
+},
+
+{
+id:"b2",
+name:"B-2 Spirit",
+answers:["b2","b 2","b2 spirit","spirit"],
+manufacturer:"Northrop Grumman",
+country:"États-Unis",
+category:"military",
+difficulty:1,
+firstFlight:1989
+},
+
+{
+id:"c130",
+name:"C-130 Hercules",
+answers:["c130","c 130","c130 hercules","hercules"],
+manufacturer:"Lockheed Martin",
+country:"États-Unis",
+category:"military",
+difficulty:1,
+firstFlight:1954
+},
+
+{
+id:"a320",
+name:"Airbus A320",
+answers:["a320","airbus a320"],
+manufacturer:"Airbus",
+country:"Europe",
+category:"civil",
+difficulty:2,
+firstFlight:1987
+},
+
+{
+id:"a350",
+name:"Airbus A350",
+answers:["a350","airbus a350","a350 xwb"],
+manufacturer:"Airbus",
+country:"Europe",
+category:"civil",
+difficulty:2,
+firstFlight:2013
+},
+
+{
+id:"737",
+name:"Boeing 737",
+answers:["737","boeing 737","b737"],
+manufacturer:"Boeing",
+country:"États-Unis",
+category:"civil",
+difficulty:2,
+firstFlight:1967
+},
+
+{
+id:"777",
+name:"Boeing 777",
+answers:["777","boeing 777","b777","triple seven"],
+manufacturer:"Boeing",
+country:"États-Unis",
+category:"civil",
+difficulty:2,
+firstFlight:1994
+},
+
+{
+id:"787",
+name:"Boeing 787 Dreamliner",
+answers:["787","boeing 787","dreamliner","787 dreamliner"],
+manufacturer:"Boeing",
+country:"États-Unis",
+category:"civil",
+difficulty:2,
+firstFlight:2009
+},
+
+{
+id:"cessna172",
+name:"Cessna 172",
+answers:["cessna 172","c172","skyhawk","cessna 172 skyhawk"],
+manufacturer:"Cessna",
+country:"États-Unis",
+category:"civil",
+difficulty:2,
+firstFlight:1955
+},
+
+{
+id:"pc12",
+name:"Pilatus PC-12",
+answers:["pc12","pc 12","pilatus pc12","pilatus pc 12"],
+manufacturer:"Pilatus",
+country:"Suisse",
+category:"civil",
+difficulty:2,
+firstFlight:1991
+},
+
+{
+id:"falcon8x",
+name:"Dassault Falcon 8X",
+answers:["falcon 8x","falcon8x","dassault falcon 8x"],
+manufacturer:"Dassault Aviation",
+country:"France",
+category:"business",
+difficulty:2,
+firstFlight:2015
+},
+
+{
+id:"g650",
+name:"Gulfstream G650",
+answers:["g650","gulfstream g650"],
+manufacturer:"Gulfstream",
+country:"États-Unis",
+category:"business",
+difficulty:2,
+firstFlight:2009
+},
+
+{
+id:"f16",
+name:"F-16 Fighting Falcon",
+answers:["f16","f 16","f16 fighting falcon","fighting falcon"],
+manufacturer:"General Dynamics / Lockheed Martin",
+country:"États-Unis",
+category:"military",
+difficulty:2,
+firstFlight:1974
+},
+
+{
+id:"f35",
+name:"F-35 Lightning II",
+answers:["f35","f 35","f35 lightning","lightning ii"],
+manufacturer:"Lockheed Martin",
+country:"États-Unis",
+category:"military",
+difficulty:2,
+firstFlight:2006
+},
+
+{
+id:"typhoon",
+name:"Eurofighter Typhoon",
+answers:["eurofighter","typhoon","eurofighter typhoon"],
+manufacturer:"Eurofighter",
+country:"Europe",
+category:"military",
+difficulty:2,
+firstFlight:1994
+},
+
+{
+id:"mirage2000",
+name:"Dassault Mirage 2000",
+answers:["mirage 2000","mirage2000","dassault mirage 2000"],
+manufacturer:"Dassault Aviation",
+country:"France",
+category:"military",
+difficulty:2,
+firstFlight:1978
+},
+
+{
+id:"su27",
+name:"Sukhoi Su-27",
+answers:["su27","su 27","sukhoi su27","flanker"],
+manufacturer:"Sukhoi",
+country:"Russie",
+category:"military",
+difficulty:3,
+firstFlight:1977
+},
+
+{
+id:"mig29",
+name:"MiG-29",
+answers:["mig29","mig 29","mig-29","fulcrum"],
+manufacturer:"Mikoyan",
+country:"Russie",
+category:"military",
+difficulty:3,
+firstFlight:1977
+},
+
+{
+id:"b52",
+name:"B-52 Stratofortress",
+answers:["b52","b 52","b52 stratofortress"],
+manufacturer:"Boeing",
+country:"États-Unis",
+category:"military",
+difficulty:2,
+firstFlight:1952
+},
+
+{
+id:"a400m",
+name:"Airbus A400M Atlas",
+answers:["a400m","airbus a400m","a400m atlas","atlas"],
+manufacturer:"Airbus",
+country:"Europe",
+category:"military",
+difficulty:2,
+firstFlight:2009
+},
+
+{
+id:"c17",
+name:"C-17 Globemaster III",
+answers:["c17","c 17","globemaster","c17 globemaster"],
+manufacturer:"Boeing",
+country:"États-Unis",
+category:"military",
+difficulty:2,
+firstFlight:1991
+},
+
+{
+id:"e3",
+name:"Boeing E-3 Sentry",
+answers:["e3","e 3","e3 sentry","awacs"],
+manufacturer:"Boeing",
+country:"États-Unis",
+category:"military",
+difficulty:3,
+firstFlight:1972
+},
+
+{
+id:"p8",
+name:"Boeing P-8 Poseidon",
+answers:["p8","p 8","p8 poseidon","poseidon"],
+manufacturer:"Boeing",
+country:"États-Unis",
+category:"military",
+difficulty:3,
+firstFlight:2009
+},
+
+{
+id:"sr71",
+name:"Lockheed SR-71 Blackbird",
+answers:["sr71","sr 71","blackbird","sr71 blackbird"],
+manufacturer:"Lockheed",
+country:"États-Unis",
+category:"historical",
+difficulty:2,
+firstFlight:1964
+},
+
+{
+id:"spitfire",
+name:"Supermarine Spitfire",
+answers:["spitfire","supermarine spitfire"],
+manufacturer:"Supermarine",
+country:"Royaume-Uni",
+category:"historical",
+difficulty:2,
+firstFlight:1936
+},
+
+{
+id:"p51",
+name:"P-51 Mustang",
+answers:["p51","p 51","p51 mustang","mustang"],
+manufacturer:"North American Aviation",
+country:"États-Unis",
+category:"historical",
+difficulty:2,
+firstFlight:1940
+},
+
+{
+id:"savannah",
+name:"ICP Savannah S",
+answers:["savannah","savannah s","icp savannah","icp savannah s"],
+manufacturer:"ICP",
+country:"Italie",
+category:"ulm",
+difficulty:3,
+firstFlight:1996
+}
+
+];
+
+
+/* =========================================================
+   ANGLAIS B1 → C2
+   25 exercices par niveau = 100 exercices
+========================================================= */
+
+const english = [
+
+/* ---------------- B1 ---------------- */
+
+["B1","Pourtant","However",["however"]],
+["B1","Améliorer","Improve",["improve","to improve"]],
+["B1","Éviter","Avoid",["avoid","to avoid"]],
+["B1","Probablement","Probably",["probably"]],
+["B1","Conseil","Advice",["advice"]],
+
+["B1","Ça dépend.","It depends.",["it depends"]],
+["B1","C'est à toi de décider.","It's up to you.",["it's up to you","it is up to you"]],
+["B1","J'ai hâte.","I'm looking forward to it.",["i'm looking forward to it","i am looking forward to it"]],
+["B1","Peu importe.","Never mind.",["never mind"]],
+["B1","Je vais trouver une solution.","I'll figure it out.",["i'll figure it out","i will figure it out"]],
+
+["B1","To buy — past simple","Bought",["bought"]],
+["B1","To teach — past simple","Taught",["taught"]],
+["B1","To choose — past simple","Chose",["chose"]],
+["B1","To go — past simple","Went",["went"]],
+["B1","To think — past simple","Thought",["thought"]],
+
+["B1","Abandonner — phrasal verb","Give up",["give up"]],
+["B1","Découvrir une information","Find out",["find out"]],
+["B1","S'occuper de","Look after",["look after"]],
+["B1","Se lever","Get up",["get up"]],
+["B1","Chercher","Look for",["look for"]],
+
+["B1","I ___ to London yesterday.","went",["went"]],
+["B1","She has lived here ___ 2022.","since",["since"]],
+["B1","We have known him ___ five years.","for",["for"]],
+["B1","She don't like coffee. — corrige","She doesn't like coffee.",["she doesn't like coffee","she does not like coffee"]],
+["B1","I have seen him yesterday. — corrige","I saw him yesterday.",["i saw him yesterday"]],
+
+
+/* ---------------- B2 ---------------- */
+
+["B2","Néanmoins","Nevertheless",["nevertheless","nonetheless"]],
+["B2","Malgré","Despite",["despite"]],
+["B2","Fiable","Reliable",["reliable"]],
+["B2","Sensibilisation","Awareness",["awareness"]],
+["B2","Un inconvénient","A drawback",["drawback","a drawback"]],
+
+["B2","Ça vaut le coup.","It's worth it.",["it's worth it","it is worth it"]],
+["B2","Je n'en ai aucune idée.","I have no clue.",["i have no clue"]],
+["B2","Pour autant que je sache…","As far as I know…",["as far as i know"]],
+["B2","En fin de compte…","At the end of the day…",["at the end of the day"]],
+["B2","Je ne le prends pas pour acquis.","I don't take it for granted.",["i don't take it for granted","i do not take it for granted"]],
+
+["B2","Repousser une réunion","Put off",["put off"]],
+["B2","Tomber sur quelqu'un par hasard","Run into",["run into","bump into"]],
+["B2","Inventer une histoire","Make up",["make up"]],
+["B2","Se renseigner","Look into",["look into"]],
+["B2","Rattraper quelqu'un","Catch up with",["catch up with"]],
+
+["B2","I wish I ___ more time.","had",["had"]],
+["B2","If I had known, I ___ you.","would have told",["would have told"]],
+["B2","By next year, she ___ her degree.","will have finished",["will have finished"]],
+["B2","I'm used to wake up early. — corrige","I'm used to waking up early.",["i'm used to waking up early","i am used to waking up early"]],
+["B2","He suggested to go by train. — corrige","He suggested going by train.",["he suggested going by train"]],
+
+["B2","To arise — past simple","Arose",["arose"]],
+["B2","To seek — past simple","Sought",["sought"]],
+["B2","Atteindre un objectif","Achieve a goal",["achieve a goal","reach a goal"]],
+["B2","Accablant / difficile à gérer","Overwhelming",["overwhelming"]],
+["B2","Une amélioration importante","A significant improvement",["a significant improvement","significant improvement"]],
+
+
+/* ---------------- C1 ---------------- */
+
+["C1","Approfondi","Thorough",["thorough","in depth"]],
+["C1","Convaincant — un argument","Compelling",["compelling"]],
+["C1","Nuancé","Nuanced",["nuanced"]],
+["C1","Entraver","Hinder",["hinder","hamper"]],
+["C1","Susciter une réaction","Elicit",["elicit"]],
+
+["C1","Cela va sans dire que…","It goes without saying that…",["it goes without saying that"]],
+["C1","À toutes fins utiles…","For all intents and purposes…",["for all intents and purposes"]],
+["C1","Quoi qu'il en soit…","Be that as it may…",["be that as it may"]],
+["C1","Je suis partagé à ce sujet.","I'm torn about it.",["i'm torn about it","i am torn about it"]],
+["C1","Avec le recul…","In hindsight…",["in hindsight"]],
+
+["C1","Se rabattre sur","Fall back on",["fall back on"]],
+["C1","Passer sous silence","Gloss over",["gloss over"]],
+["C1","Être à la hauteur de","Live up to",["live up to"]],
+["C1","Exclure une possibilité","Rule out",["rule out"]],
+["C1","Découler de","Stem from",["stem from"]],
+
+["C1","Were I in your position, I ___ reconsider.","would",["would"]],
+["C1","Not only ___ late, but he forgot the files.","was he",["was he"]],
+["C1","No sooner had she left ___ he called.","than",["than"]],
+
+["C1","Despite of being tired, she continued. — corrige",
+"Despite being tired, she continued.",
+["despite being tired she continued"]],
+
+["C1","The more you practise, the more easier it becomes. — corrige",
+"The more you practise, the easier it becomes.",
+["the more you practise the easier it becomes","the more you practice the easier it becomes"]],
+
+["C1","Minutieux","Meticulous",["meticulous"]],
+["C1","Contre-productif","Counterproductive",["counterproductive"]],
+["C1","Une lacune","A shortcoming",["shortcoming","a shortcoming"]],
+["C1","Renforcer","Reinforce",["reinforce","strengthen"]],
+["C1","Largement répandu","Widespread",["widespread"]],
+
+
+/* ---------------- C2 ---------------- */
+
+["C2","Perspicace","Astute",["astute","insightful"]],
+["C2","Éphémère","Fleeting",["fleeting","transient","ephemeral"]],
+["C2","Omniprésent","Ubiquitous",["ubiquitous","pervasive"]],
+["C2","Équivoque","Equivocal",["equivocal","ambiguous"]],
+["C2","Réfuter","Rebut",["rebut","refute"]],
+
+["C2","Corroborer","Corroborate",["corroborate"]],
+["C2","Circonspect","Circumspect",["circumspect"]],
+["C2","Intrinsèquement","Inherently",["inherently","intrinsically"]],
+["C2","Irréfutable","Irrefutable",["irrefutable","indisputable"]],
+["C2","Tacite","Tacit",["tacit","implicit"]],
+
+["C2","Sans vouloir minimiser…","Not to downplay…",["not to downplay"]],
+["C2","Cela étant dit…","That being said…",["that being said","that said"]],
+["C2","Faute d'un meilleur terme…","For want of a better term…",["for want of a better term"]],
+["C2","À bien y réfléchir…","On reflection…",["on reflection","upon reflection"]],
+["C2","Si tant est que ce soit vrai…","Assuming that is even true…",["assuming that is even true","assuming it is even true"]],
+
+["C2","S'attarder sur","Dwell on",["dwell on","dwell upon"]],
+["C2","Éluder un problème","Sidestep",["sidestep"]],
+["C2","Une idée reçue","A misconception",["misconception","a misconception"]],
+["C2","Une distinction subtile","A subtle distinction",["a subtle distinction"]],
+["C2","Arbitraire","Arbitrary",["arbitrary"]],
+
+["C2","So compelling ___ his argument that nobody objected.","was",["was"]],
+["C2","Had it not been for her help, we ___ failed.","would have",["would have"]],
+["C2","Little ___ he know what was about to happen.","did",["did"]],
+
+["C2","Seldom I have seen such precision. — corrige",
+"Seldom have I seen such precision.",
+["seldom have i seen such precision"]],
+
+["C2","Were he would reconsider, we could proceed. — corrige",
+"Were he to reconsider, we could proceed.",
+["were he to reconsider we could proceed"]]
+
+].map((x,index)=>({
+
+id:"english_"+index,
+
+level:x[0],
+
+question:x[1],
+
+answer:x[2],
+
+answers:x[3],
+
+category:"english"
+
+}));
+
+
+/* =========================================================
+   ÉTAT ET SAUVEGARDE
+========================================================= */
+
+const STORAGE_KEY="AERORECALL_PROGRESS_V1";
+
+function defaultState(){
+
+return{
+
+turn:0,
+
+sessions:0,
+
+questions:0,
+
+correct:0,
+
+wrong:0,
+
+currentStreak:0,
+
+bestStreak:0,
+
+progress:{},
+
+settings:{
+
+englishLevel:"progressive",
+
+airCategory:"all",
+
+airDifficulty:"all"
+
+}
+
+};
+
+}
+
+
+function loadState(){
+
+try{
+
+const saved=
+JSON.parse(
+localStorage.getItem(STORAGE_KEY)
+);
+
+if(saved){
+
+return{
+...defaultState(),
+...saved,
+settings:{
+...defaultState().settings,
+...saved.settings
+}
+};
+
+}
+
+}catch(error){
+
+console.error(error);
+
+}
+
+return defaultState();
+
+}
+
+
+let state=loadState();
+
+
+function save(){
+
+localStorage.setItem(
+STORAGE_KEY,
+JSON.stringify(state)
+);
+
+renderHome();
+
+}
+
+
+/* =========================================================
+   PROGRESSION INDIVIDUELLE
+========================================================= */
+
+function getProgress(id){
+
+if(!state.progress[id]){
+
+state.progress[id]={
+
+mastery:0,
+
+successes:0,
+
+failures:0,
+
+nextReview:null,
+
+mastered:false,
+
+lastSeen:null,
+
+lastFailure:null
+
+};
+
+}
+
+return state.progress[id];
+
+}
+
+
+/* =========================================================
+   NORMALISATION DES RÉPONSES
+========================================================= */
+
+function normalize(text){
+
+return String(text || "")
+
+.toLowerCase()
+
+.normalize("NFD")
+
+.replace(/[\u0300-\u036f]/g,"")
+
+.replace(/[’‘`´]/g,"'")
+
+.replace(/[–—-]/g," ")
+
+.replace(/[.,!?;:()]/g,"")
+
+.replace(/\s+/g," ")
+
+.trim();
+
+}
+
+
+function answerIsCorrect(answer){
+
+const userAnswer=normalize(answer);
+
+const accepted=
+currentItem.answers.map(normalize);
+
+return accepted.includes(userAnswer)
+||
+normalize(currentItem.answer || currentItem.name)
+===userAnswer;
+
+}
+
+
+/* =========================================================
+   VARIABLES SESSION
+========================================================= */
+
+let gameType=null;
+
+let currentItem=null;
+
+let attempts=0;
+
+let locked=false;
+
+let recentItems=[];
+
+let session={
+
+success:0,
+
+errors:0,
+
+streak:0,
+
+best:0
+
+};
+
+
+/* =========================================================
+   FILTRAGE
+========================================================= */
+
+function aircraftPool(){
+
+return aircraft.filter(item=>{
+
+const category=
+state.settings.airCategory==="all"
+||
+item.category===state.settings.airCategory;
+
+const difficulty=
+state.settings.airDifficulty==="all"
+||
+String(item.difficulty)
+===
+String(state.settings.airDifficulty);
+
+return category && difficulty;
+
+});
+
+}
+
+
+function englishPool(){
+
+const level=
+state.settings.englishLevel;
+
+if(level!=="progressive"){
+
+return english.filter(
+item=>item.level===level
+);
+
+}
+
+
+/*
+ MODE PROGRESSIF
+
+ 70% du niveau précédent doit être maîtrisé
+ pour débloquer le suivant.
+*/
+
+const levels=["B1","B2","C1","C2"];
+
+let unlocked="B1";
+
+
+for(let i=0;i<levels.length-1;i++){
+
+const items=
+english.filter(
+item=>item.level===levels[i]
+);
+
+const mastered=
+items.filter(
+item=>getProgress(item.id).mastered
+).length;
+
+const percentage=
+mastered/items.length;
+
+if(percentage>=0.70){
+
+unlocked=levels[i+1];
+
+}else{
+
+break;
+
+}
+
+}
+
+
+return english.filter(item=>
+
+levels.indexOf(item.level)
+<=
+levels.indexOf(unlocked)
+
+);
+
+}
+
+
+/* =========================================================
+   ALGORITHME DE SÉLECTION
+========================================================= */
+
+function priority(item){
+
+const progress=
+getProgress(item.id);
+
+let score=0;
+
+
+/* Révision arrivée à échéance */
+
+if(
+progress.nextReview!==null
+&&
+progress.nextReview<=state.turn
+){
+
+score+=120;
+
+}
+
+
+/* Appareil / mot récemment raté */
+
+if(
+progress.lastFailure!==null
+&&
+state.turn-progress.lastFailure<=5
+){
+
+score+=90;
+
+}
+
+
+/* Élément en apprentissage */
+
+if(
+progress.mastery>0
+&&
+!progress.mastered
+){
+
+score+=55;
+
+}
+
+
+/* Nouvel élément */
+
+if(!progress.lastSeen){
+
+score+=35;
+
+}
+
+
+/* Élément maîtrisé */
+
+if(progress.mastered){
+
+score+=4;
+
+}else{
+
+score+=15;
+
+}
+
+
+/* Évite les répétitions immédiates */
+
+if(
+
+recentItems.includes(item.id)
+
+&&
+
+!(
+progress.nextReview!==null
+&&
+progress.nextReview<=state.turn
+)
+
+){
+
+score-=80;
+
+}
+
+
+/* Petit aléatoire */
+
+score+=Math.random()*20;
+
+
+return score;
+
+}
+
+
+function selectNext(){
+
+let pool=
+gameType==="aircraft"
+?
+aircraftPool()
+:
+englishPool();
+
+
+if(pool.length===0){
+
+pool=
+gameType==="aircraft"
+?
+aircraft
+:
+english;
+
+}
+
+
+return [...pool]
+
+.sort(
+(a,b)=>priority(b)-priority(a)
+)[0];
+
+}
+
+
+/* =========================================================
+   IMAGES WIKIMEDIA COMMONS
+========================================================= */
+
+const imageCache={};
+
+
+async function getAircraftImage(name){
+
+if(imageCache[name]){
+
+return imageCache[name];
+
+}
+
+
+const api=
+
+"https://commons.wikimedia.org/w/api.php"+
+"?action=query"+
+"&generator=search"+
+"&gsrnamespace=6"+
+"&gsrlimit=7"+
+"&gsrsearch="+
+encodeURIComponent(name+" aircraft")+
+"&prop=imageinfo"+
+"&iiprop=url"+
+"&iiurlwidth=1200"+
+"&format=json"+
+"&origin=*";
+
+
+try{
+
+const response=
+await fetch(api);
+
+const json=
+await response.json();
+
+const pages=
+Object.values(
+json.query?.pages || {}
+);
+
+
+const available=
+pages.filter(
+page=>
+page.imageinfo?.[0]?.thumburl
+);
+
+
+const url=
+available[0]
+?.imageinfo?.[0]
+?.thumburl;
+
+
+imageCache[name]=url || null;
+
+
+return url || null;
+
+
+}catch(error){
+
+console.error(error);
+
+return null;
+
+}
+
+}
+
+
+/* =========================================================
+   AFFICHAGE QUESTION
+========================================================= */
+
+async function nextQuestion(){
+
+locked=false;
+
+attempts=0;
+
+currentItem=
+selectNext();
+
+
+const progress=
+getProgress(currentItem.id);
+
+
+progress.lastSeen=
+Date.now();
+
+
+recentItems.unshift(
+currentItem.id
+);
+
+recentItems=
+recentItems.slice(0,4);
+
+
+document.getElementById(
+"questionNumber"
+).textContent=
+"Question "+(state.turn+1);
+
+
+document.getElementById(
+"information"
+).classList.add("hidden");
+
+
+const feedback=
+document.getElementById("feedback");
+
+feedback.className="feedback";
+
+feedback.textContent=
+"3 tentatives disponibles";
+
+
+renderMastery();
+
+
+/* ================= AIRCRAFT ================= */
+
+if(gameType==="aircraft"){
+
+document.getElementById(
+"questionLevel"
+).textContent=
+"Niveau "+currentItem.difficulty;
+
+
+document.getElementById(
+"promptCategory"
+).textContent=
+"Reconnaissance visuelle";
+
+
+document.getElementById(
+"prompt"
+).textContent=
+"Quel est cet appareil ?";
+
+
+const area=
+document.getElementById(
+"aircraftImageArea"
+);
+
+const image=
+document.getElementById(
+"aircraftImage"
+);
+
+const loader=
+document.getElementById(
+"imageLoader"
+);
+
+
+area.classList.remove("hidden");
+
+image.classList.add("hidden");
+
+loader.classList.remove("hidden");
+
+loader.textContent=
+"Chargement de la photographie…";
+
+
+const url=
+await getAircraftImage(
+currentItem.name
+);
+
+
+if(url){
+
+image.src=url;
+
+image.onload=()=>{
+
+image.classList.remove("hidden");
+
+loader.classList.add("hidden");
+
+};
+
+image.onerror=()=>{
+
+image.classList.add("hidden");
+
+loader.textContent=
+"Photographie indisponible";
+
+};
+
+}else{
+
+loader.textContent=
+"Photographie indisponible";
+
+}
+
+}
+
+
+/* ================= ENGLISH ================= */
+
+else{
+
+document.getElementById(
+"aircraftImageArea"
+).classList.add("hidden");
+
+
+document.getElementById(
+"questionLevel"
+).textContent=
+currentItem.level;
+
+
+document.getElementById(
+"promptCategory"
+).textContent=
+"Anglais "+currentItem.level;
+
+
+document.getElementById(
+"prompt"
+).textContent=
+currentItem.question;
+
+}
+
+
+/* Champ réponse */
+
+const input=
+document.getElementById(
+"answerInput"
+);
+
+input.value="";
+
+setTimeout(
+()=>input.focus(),
+100
+);
+
+
+save();
+
+}
+
+
+/* =========================================================
+   PASTILLES
+========================================================= */
+
+function renderMastery(){
+
+const progress=
+getProgress(currentItem.id);
+
+const container=
+document.getElementById(
+"masteryDots"
+);
+
+container.innerHTML="";
+
+
+for(let i=0;i<5;i++){
+
+const dot=
+document.createElement("span");
+
+dot.className=
+"dot"+
+(i<progress.mastery
+?" active"
+:"");
+
+container.appendChild(dot);
+
+}
+
+
+document.getElementById(
+"masteryText"
+).textContent=
+
+progress.mastered
+?
+"MAÎTRISÉ"
+:
+progress.mastery+"/5";
+
+}
+
+
+/* =========================================================
+   MAUVAISE RÉPONSE
+========================================================= */
+
+function wrongAnswer(){
+
+attempts++;
+
+
+const progress=
+getProgress(currentItem.id);
+
+
+/*
+IMPORTANT :
+
+Dès la première erreur,
+on remet la série de CET élément à zéro.
+*/
+
+progress.mastery=0;
+
+progress.mastered=false;
+
+progress.failures++;
+
+progress.lastFailure=
+state.turn;
+
+
+state.wrong++;
+
+state.currentStreak=0;
+
+
+session.errors++;
+
+session.streak=0;
+
+
+renderMastery();
+
+renderSession();
+
+
+const remaining=
+3-attempts;
+
+
+const feedback=
+document.getElementById(
+"feedback"
+);
+
+feedback.className=
+"feedback bad";
+
+
+if(remaining>0){
+
+feedback.textContent=
+
+"Mauvaise réponse — encore "+
+remaining+
+" tentative"+
+(remaining>1 ? "s" : "")+
+".";
+
+
+}else{
+
+progress.nextReview=
+state.turn+3;
+
+finishQuestion(false);
+
+}
+
+
+save();
+
+}
+
+
+/* =========================================================
+   BONNE RÉPONSE
+========================================================= */
+
+function correctAnswer(){
+
+const progress=
+getProgress(currentItem.id);
+
+
+progress.successes++;
+
+
+/*
+Si l'utilisateur s'est trompé auparavant
+sur cette même question :
+
+la série avait déjà été remise à zéro.
+
+La bonne réponse devient donc 1/5.
+*/
+
+progress.mastery=
+Math.min(
+5,
+progress.mastery+1
+);
+
+
+progress.mastered=
+progress.mastery>=5;
+
+
+/*
+Retour environ 7 tours plus tard.
+
+Élément maîtrisé :
+révision longue durée.
+*/
+
+progress.nextReview=
+
+state.turn+
+
+(
+progress.mastered
+?
+30
+:
+7
+);
+
+
+state.correct++;
+
+state.currentStreak++;
+
+state.bestStreak=
+Math.max(
+state.bestStreak,
+state.currentStreak
+);
+
+
+session.success++;
+
+session.streak++;
+
+session.best=
+Math.max(
+session.best,
+session.streak
+);
+
+
+finishQuestion(true);
+
+}
+
+
+/* =========================================================
+   FIN QUESTION
+========================================================= */
+
+function finishQuestion(correct){
+
+locked=true;
+
+state.turn++;
+
+state.questions++;
+
+
+const feedback=
+document.getElementById(
+"feedback"
+);
+
+
+if(correct){
+
+feedback.className=
+"feedback good";
+
+feedback.textContent=
+
+"✓ Bonne réponse — "+
+getProgress(currentItem.id).mastery+
+"/5 pastilles";
+
+}else{
+
+feedback.className=
+"feedback bad";
+
+feedback.textContent=
+
+"Réponse correcte : "+
+(
+currentItem.name
+||
+currentItem.answer
+);
+
+}
+
+
+showInformation();
+
+renderMastery();
+
+renderSession();
+
+save();
+
+
+setTimeout(
+
+()=>nextQuestion(),
+
+correct
+?
+1100
+:
+1900
+
+);
+
+}
+
+
+/* =========================================================
+   INFORMATIONS PÉDAGOGIQUES
+========================================================= */
+
+function showInformation(){
+
+const info=
+document.getElementById(
+"information"
+);
+
+
+if(gameType==="aircraft"){
+
+info.innerHTML=
+
+"<strong>"+
+currentItem.name+
+"</strong><br>"+
+"Constructeur : "+
+currentItem.manufacturer+
+"<br>"+
+"Pays : "+
+currentItem.country+
+"<br>"+
+"Premier vol : "+
+currentItem.firstFlight;
+
+}else{
+
+info.innerHTML=
+
+"<strong>"+
+currentItem.answer+
+"</strong><br>"+
+"Niveau : "+
+currentItem.level;
+
+}
+
+
+info.classList.remove("hidden");
+
+}
+
+
+/* =========================================================
+   VALIDATION
+========================================================= */
+
+function submitAnswer(answer){
+
+if(locked){
+
+return;
+
+}
+
+
+if(!answer.trim()){
+
+return;
+
+}
+
+
+if(answerIsCorrect(answer)){
+
+correctAnswer();
+
+}else{
+
+wrongAnswer();
+
+}
+
+}
+
+
+document.getElementById(
+"answerForm"
+).addEventListener(
+"submit",
+event=>{
+
+event.preventDefault();
+
+submitAnswer(
+document.getElementById(
+"answerInput"
+).value
+);
+
+}
+);
+
+
+/* =========================================================
+   JE NE SAIS PAS
+========================================================= */
+
+function dontKnow(){
+
+if(locked){
+
+return;
+
+}
+
+
+/*
+Force directement la troisième erreur.
+*/
+
+attempts=2;
+
+wrongAnswer();
+
+}
+
+
+/* =========================================================
+   LANCEMENT MODULE
+========================================================= */
+
+function startGame(type){
+
+gameType=type;
+
+
+session={
+
+success:0,
+
+errors:0,
+
+streak:0,
+
+best:0
+
+};
+
+
+state.sessions++;
+
+
+document.getElementById(
+"homeView"
+).classList.remove("active");
+
+
+document.getElementById(
+"gameView"
+).classList.add("active");
+
+
+if(type==="aircraft"){
+
+document.getElementById(
+"gameTitle"
+).textContent=
+"Reconnaissance d'aéronefs";
+
+
+document.getElementById(
+"gameSubtitle"
+).textContent=
+"Aéronautique";
+
+}else{
+
+document.getElementById(
+"gameTitle"
+).textContent=
+"Anglais B1 → C2";
+
+
+document.getElementById(
+"gameSubtitle"
+).textContent=
+"Apprentissage adaptatif";
+
+}
+
+
+renderFilters();
+
+renderSession();
+
+save();
+
+nextQuestion();
+
+}
+
+
+/* =========================================================
+   FILTRES
+========================================================= */
+
+function renderFilters(){
+
+const filters=
+document.getElementById(
+"filters"
+);
+
+
+if(gameType==="aircraft"){
+
+filters.innerHTML=`
+
+<select id="categoryFilter">
+
+<option value="all">
+Tous les appareils
+</option>
+
+<option value="civil">
+Civil
+</option>
+
+<option value="military">
+Militaire
+</option>
+
+<option value="business">
+Affaires
+</option>
+
+<option value="historical">
+Historique
+</option>
+
+<option value="ulm">
+ULM
+</option>
+
+</select>
+
+
+<select id="difficultyFilter">
+
+<option value="all">
+Toutes difficultés
+</option>
+
+<option value="1">
+Débutant
+</option>
+
+<option value="2">
+Intermédiaire
+</option>
+
+<option value="3">
+Avancé
+</option>
+
+</select>
+
+`;
+
+
+const category=
+document.getElementById(
+"categoryFilter"
+);
+
+const difficulty=
+document.getElementById(
+"difficultyFilter"
+);
+
+
+category.value=
+state.settings.airCategory;
+
+difficulty.value=
+state.settings.airDifficulty;
+
+
+category.onchange=()=>{
+
+state.settings.airCategory=
+category.value;
+
+save();
+
+nextQuestion();
+
+};
+
+
+difficulty.onchange=()=>{
+
+state.settings.airDifficulty=
+difficulty.value;
+
+save();
+
+nextQuestion();
+
+};
+
+}
+
+
+/* ENGLISH */
+
+else{
+
+filters.innerHTML=`
+
+<select id="englishLevel">
+
+<option value="progressive">
+Progressif B1 → C2
+</option>
+
+<option value="B1">
+B1
+</option>
+
+<option value="B2">
+B2
+</option>
+
+<option value="C1">
+C1
+</option>
+
+<option value="C2">
+C2
+</option>
+
+</select>
+
+`;
+
+
+const level=
+document.getElementById(
+"englishLevel"
+);
+
+
+level.value=
+state.settings.englishLevel;
+
+
+level.onchange=()=>{
+
+state.settings.englishLevel=
+level.value;
+
+save();
+
+nextQuestion();
+
+};
+
+}
+
+}
+
+
+/* =========================================================
+   SESSION
+========================================================= */
+
+function renderSession(){
+
+document.getElementById(
+"sessionSuccess"
+).textContent=
+session.success;
+
+
+document.getElementById(
+"sessionErrors"
+).textContent=
+session.errors;
+
+
+document.getElementById(
+"sessionStreak"
+).textContent=
+session.streak;
+
+
+document.getElementById(
+"sessionBest"
+).textContent=
+session.best;
+
+}
+
+
+/* =========================================================
+   ACCUEIL
+========================================================= */
+
+function masteredCount(items){
+
+return items.filter(
+item=>getProgress(item.id).mastered
+).length;
+
+}
+
+
+function percentage(items){
+
+return Math.round(
+masteredCount(items)
+/
+items.length
+*
+100
+);
+
+}
+
+
+function renderHome(){
+
+const airMastered=
+masteredCount(aircraft);
+
+const englishMastered=
+masteredCount(english);
+
+
+const airPercentage=
+percentage(aircraft);
+
+const englishPercentage=
+percentage(english);
+
+
+document.getElementById(
+"airProgressText"
+).textContent=
+
+airMastered+
+" / "+
+aircraft.length+
+" maîtrisés";
+
+
+document.getElementById(
+"englishProgressText"
+).textContent=
+
+englishMastered+
+" / "+
+english.length+
+" maîtrisés";
+
+
+document.getElementById(
+"airPercent"
+).textContent=
+airPercentage+"%";
+
+
+document.getElementById(
+"englishPercent"
+).textContent=
+englishPercentage+"%";
+
+
+document.getElementById(
+"airProgressBar"
+).style.width=
+airPercentage+"%";
+
+
+document.getElementById(
+"englishProgressBar"
+).style.width=
+englishPercentage+"%";
+
+
+document.getElementById(
+"sessionsHeader"
+).textContent=
+state.sessions;
+
+
+document.getElementById(
+"globalProgress"
+).textContent=
+
+Math.round(
+(airPercentage+englishPercentage)/2
+)+"%";
+
+
+document.getElementById(
+"homeStreak"
+).textContent=
+state.currentStreak;
+
+
+document.getElementById(
+"homeQuestions"
+).textContent=
+state.questions;
+
+
+/* Taux réussite */
+
+const attempts=
+state.correct+
+state.wrong;
+
+
+document.getElementById(
+"homeAccuracy"
+).textContent=
+
+attempts
+?
+Math.round(
+state.correct/attempts*100
+)+"%"
+:
+"—";
+
+
+/* Révisions disponibles */
+
+const allItems=[
+...aircraft,
+...english
+];
+
+
+const reviews=
+allItems.filter(item=>{
+
+const progress=
+getProgress(item.id);
+
+return
+
+progress.nextReview!==null
+
+&&
+
+progress.nextReview<=state.turn;
+
+}).length;
+
+
+document.getElementById(
+"homeReviews"
+).textContent=
+reviews;
+
+}
+
+
+/* =========================================================
+   RETOUR ACCUEIL
+========================================================= */
+
+function showHome(){
+
+document.getElementById(
+"gameView"
+).classList.remove(
+"active"
+);
+
+
+document.getElementById(
+"homeView"
+).classList.add(
+"active"
+);
+
+
+gameType=null;
+
+renderHome();
+
+}
+
+
+document.getElementById(
+"homeButton"
+).onclick=
+showHome;
+
+
+/* =========================================================
+   STATISTIQUES SIMPLES
+========================================================= */
+
+document.getElementById(
+"statsButton"
+).onclick=()=>{
+
+const air=
+masteredCount(aircraft);
+
+const eng=
+masteredCount(english);
+
+
+const b1=
+english.filter(
+x=>x.level==="B1"
+&&
+getProgress(x.id).mastered
+).length;
+
+
+const b2=
+english.filter(
+x=>x.level==="B2"
+&&
+getProgress(x.id).mastered
+).length;
+
+
+const c1=
+english.filter(
+x=>x.level==="C1"
+&&
+getProgress(x.id).mastered
+).length;
+
+
+const c2=
+english.filter(
+x=>x.level==="C2"
+&&
+getProgress(x.id).mastered
+).length;
+
+
+alert(
+
+"STATISTIQUES AERORECALL\n\n"+
+
+"✈ Aéronefs maîtrisés : "+
+air+
+"/"+
+aircraft.length+
+
+"\n\n🇬🇧 Anglais maîtrisé : "+
+eng+
+"/"+
+english.length+
+
+"\n\nB1 : "+b1+"/25"+
+
+"\nB2 : "+b2+"/25"+
+
+"\nC1 : "+c1+"/25"+
+
+"\nC2 : "+c2+"/25"+
+
+"\n\nQuestions : "+
+state.questions+
+
+"\nMeilleure série : "+
+state.bestStreak
+
+);
+
+};
+
+
+/* =========================================================
+   INITIALISATION
+========================================================= */
+
+renderHome();
+
+</script>
+
 </body>
 </html>
