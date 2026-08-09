@@ -186,6 +186,43 @@
     .image-error{
       text-align:center;padding:22px;max-width:520px;
     }
+
+    .hint-button{
+      position:fixed;right:22px;bottom:22px;z-index:80;
+      width:58px;height:58px;border-radius:50%;
+      border:1px solid var(--line);background:#fff;color:var(--navy);
+      box-shadow:0 16px 45px rgba(11,31,51,.18);
+      font-size:25px;display:grid;place-items:center;
+      transition:.16s ease;
+    }
+    .hint-button:hover{transform:translateY(-2px) scale(1.02)}
+    .hint-panel{
+      position:fixed;right:22px;bottom:90px;z-index:79;
+      width:min(330px,calc(100vw - 28px));
+      background:#fff;border:1px solid var(--line);border-radius:16px;
+      box-shadow:0 16px 45px rgba(11,31,51,.16);
+      padding:15px 16px;line-height:1.5;
+    }
+    .hint-panel strong{display:block;color:var(--navy);margin-bottom:4px}
+    .level-modal{
+      position:fixed;inset:0;z-index:120;
+      background:rgba(4,16,28,.62);display:grid;place-items:center;
+      padding:20px;
+    }
+    .level-modal-card{
+      width:min(520px,100%);background:#fff;border-radius:24px;
+      padding:30px;border:1px solid var(--line);
+      box-shadow:0 24px 80px rgba(0,0,0,.25);text-align:center;
+    }
+    .level-modal-icon{
+      width:72px;height:72px;margin:0 auto 14px;border-radius:50%;
+      display:grid;place-items:center;background:var(--green-bg);
+      color:var(--green);font-size:34px;
+    }
+    .level-modal-card h2{font-size:30px;margin:8px 0 10px;color:var(--navy)}
+    .level-modal-card p{color:var(--muted);line-height:1.6}
+    .level-modal-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+
     @keyframes shake{
       0%,100%{transform:translateX(0)}
       25%{transform:translateX(-6px)}
@@ -355,6 +392,26 @@
       <p class="note">Les données restent dans ce navigateur grâce à localStorage.</p>
     </div>
   </section>
+
+  <button class="hint-button hidden" id="hintBtn" type="button" aria-label="Afficher un indice" title="Indice">💡</button>
+  <div class="hint-panel hidden" id="hintPanel">
+    <strong>Indice</strong>
+    <span id="hintText"></span>
+  </div>
+
+  <div class="level-modal hidden" id="levelModal" role="dialog" aria-modal="true" aria-labelledby="levelModalTitle">
+    <div class="level-modal-card">
+      <div class="level-modal-icon">✓</div>
+      <div class="eyebrow">Niveau terminé</div>
+      <h2 id="levelModalTitle">Félicitations !</h2>
+      <p id="levelModalText"></p>
+      <div class="level-modal-actions">
+        <button class="btn btn-soft" id="levelStayBtn" type="button">Rester ici</button>
+        <button class="btn btn-primary" id="levelNextBtn" type="button">Passer au niveau suivant</button>
+      </div>
+    </div>
+  </div>
+
 </main>
 
 <script>
@@ -393,7 +450,19 @@
     {id:"sr71",name:"Lockheed SR-71 Blackbird",answers:["sr71","sr 71","blackbird","sr71 blackbird","sr 71 blackbird"],manufacturer:"Lockheed",country:"États-Unis",category:"historical",difficulty:2,firstFlight:1964,search:"Lockheed SR-71 Blackbird aircraft"},
     {id:"spitfire",name:"Supermarine Spitfire",answers:["spitfire","supermarine spitfire"],manufacturer:"Supermarine",country:"Royaume-Uni",category:"historical",difficulty:2,firstFlight:1936,search:"Supermarine Spitfire aircraft"},
     {id:"p51",name:"North American P-51 Mustang",answers:["p51","p 51","p51 mustang","p 51 mustang","mustang"],manufacturer:"North American Aviation",country:"États-Unis",category:"historical",difficulty:2,firstFlight:1940,search:"North American P-51 Mustang aircraft"},
-    {id:"savannah",name:"ICP Savannah S",answers:["savannah","savannah s","icp savannah","icp savannah s"],manufacturer:"ICP",country:"Italie",category:"ulm",difficulty:3,firstFlight:1996,search:"ICP Savannah S aircraft"}
+    {id:"savannah",name:"ICP Savannah S",answers:["savannah","savannah s","icp savannah","icp savannah s"],manufacturer:"ICP",country:"Italie",category:"ulm",difficulty:3,firstFlight:1996,search:"ICP Savannah S aircraft"},
+    {id:"v22",name:"Bell Boeing V-22 Osprey",answers:["v22","v 22","v22 osprey","v 22 osprey","osprey"],manufacturer:"Bell Boeing",country:"États-Unis",category:"military",difficulty:3,firstFlight:1989,search:"Bell Boeing V-22 Osprey"},
+    {id:"e2",name:"Northrop Grumman E-2 Hawkeye",answers:["e2","e 2","e2 hawkeye","e 2 hawkeye","hawkeye"],manufacturer:"Northrop Grumman",country:"États-Unis",category:"military",difficulty:3,firstFlight:1960,search:"E-2 Hawkeye aircraft"},
+    {id:"u2",name:"Lockheed U-2",answers:["u2","u 2","lockheed u2","lockheed u 2","dragon lady"],manufacturer:"Lockheed",country:"États-Unis",category:"military",difficulty:3,firstFlight:1955,search:"Lockheed U-2 aircraft"},
+    {id:"gripen",name:"Saab JAS 39 Gripen",answers:["gripen","jas 39","jas39","saab gripen","saab jas 39"],manufacturer:"Saab",country:"Suède",category:"military",difficulty:3,firstFlight:1988,search:"Saab JAS 39 Gripen aircraft"},
+    {id:"an124",name:"Antonov An-124 Ruslan",answers:["an124","an 124","antonov an124","antonov an 124","ruslan"],manufacturer:"Antonov",country:"Ukraine",category:"cargo",difficulty:3,firstFlight:1982,search:"Antonov An-124 aircraft"},
+    {id:"global7500",name:"Bombardier Global 7500",answers:["global 7500","global7500","bombardier global 7500"],manufacturer:"Bombardier",country:"Canada",category:"business",difficulty:3,firstFlight:2016,search:"Bombardier Global 7500 aircraft"},
+    {id:"visionjet",name:"Cirrus Vision Jet SF50",answers:["vision jet","cirrus vision jet","sf50","sf 50","vision jet sf50"],manufacturer:"Cirrus Aircraft",country:"États-Unis",category:"business",difficulty:3,firstFlight:2008,search:"Cirrus Vision Jet SF50 aircraft"},
+    {id:"belugaxl",name:"Airbus BelugaXL",answers:["belugaxl","beluga xl","airbus belugaxl","airbus beluga xl","beluga"],manufacturer:"Airbus",country:"Europe",category:"cargo",difficulty:2,firstFlight:2018,search:"Airbus BelugaXL aircraft"},
+    {id:"atr72",name:"ATR 72",answers:["atr72","atr 72"],manufacturer:"ATR",country:"France / Italie",category:"civil",difficulty:2,firstFlight:1988,search:"ATR 72 aircraft"},
+    {id:"e190",name:"Embraer E190",answers:["e190","e 190","embraer e190","embraer e 190"],manufacturer:"Embraer",country:"Brésil",category:"civil",difficulty:2,firstFlight:2004,search:"Embraer E190 aircraft"},
+    {id:"apache",name:"Boeing AH-64 Apache",answers:["apache","ah64","ah 64","ah64 apache","ah 64 apache"],manufacturer:"Boeing",country:"États-Unis",category:"helicopter",difficulty:1,firstFlight:1975,search:"AH-64 Apache helicopter"},
+    {id:"chinook",name:"Boeing CH-47 Chinook",answers:["chinook","ch47","ch 47","ch47 chinook","ch 47 chinook"],manufacturer:"Boeing",country:"États-Unis",category:"helicopter",difficulty:1,firstFlight:1961,search:"CH-47 Chinook helicopter"}
   ];
 
   const ENGLISH_ROWS = [
@@ -525,7 +594,8 @@
       englishLevel: "progressive",
       airCategory: "all",
       airDifficulty: "all"
-    }
+    },
+    celebratedAirLevels: []
   };
 
   let state = loadState();
@@ -536,6 +606,8 @@
   let locked = false;
   let recentIds = [];
   let questionToken = 0;
+  let hintStep = 0;
+  let pendingLevelTransition = null;
   let session = freshSession();
   const imageCache = new Map();
 
@@ -553,7 +625,8 @@
         ...structuredCloneSafe(DEFAULT_STATE),
         ...parsed,
         progress: parsed.progress || {},
-        settings: {...DEFAULT_STATE.settings, ...(parsed.settings || {})}
+        settings: {...DEFAULT_STATE.settings, ...(parsed.settings || {})},
+        celebratedAirLevels: Array.isArray(parsed.celebratedAirLevels) ? parsed.celebratedAirLevels : []
       };
     }catch(e){
       console.warn("Sauvegarde illisible, nouvelle progression créée.", e);
@@ -599,12 +672,32 @@
       .trim();
   }
 
+  function compactAircraftName(value){
+    return normalize(value)
+      .replace(/\b(dassault|airbus|boeing|lockheed martin|lockheed|northrop grumman|northrop|gulfstream|pilatus|sukhoi|mikoyan|supermarine|antonov|bombardier|cirrus|embraer|saab|bell|fairchild republic|fairchild|general dynamics|north american aviation|north american|aerospatiale|bac|atr|icp)\b/g," ")
+      .replace(/\s+/g," ")
+      .trim();
+  }
+
   function isCorrectAnswer(value){
     if(!currentItem) return false;
     const target = normalize(value);
     const accepted = currentItem.answers || [];
-    return accepted.some(a => normalize(a) === target)
-      || normalize(currentItem.answer || currentItem.name) === target;
+
+    if(accepted.some(a => normalize(a) === target)
+      || normalize(currentItem.answer || currentItem.name) === target){
+      return true;
+    }
+
+    // Pour l'aéronautique, on accepte aussi le modèle sans constructeur
+    // (ex. "Rafale" pour "Dassault Rafale"), mais pas une réponse vague.
+    if(mode === "aircraft"){
+      const compactTarget = compactAircraftName(target);
+      const candidates = [currentItem.name, ...accepted].map(compactAircraftName);
+      if(compactTarget.length >= 2 && candidates.includes(compactTarget)) return true;
+    }
+
+    return false;
   }
 
   function airPool(){
@@ -667,6 +760,9 @@
   function showHome(){
     mode = null;
     locked = true;
+    $("hintBtn").classList.add("hidden");
+    $("hintPanel").classList.add("hidden");
+    $("levelModal").classList.add("hidden");
     setActiveView("homeView");
     renderHeaderAndHome();
   }
@@ -681,9 +777,12 @@
     if(mode === "aircraft"){
       $("gameEyebrow").textContent = "Aéronautique";
       $("gameTitle").textContent = "Reconnaissance d'aéronefs";
+      $("hintBtn").classList.add("hidden");
+      $("hintPanel").classList.add("hidden");
     }else{
       $("gameEyebrow").textContent = "Apprentissage adaptatif";
       $("gameTitle").textContent = "Anglais B1 → C2";
+      $("hintBtn").classList.remove("hidden");
     }
 
     renderFilters();
@@ -701,6 +800,8 @@
           <option value="civil">Civil</option>
           <option value="military">Militaire</option>
           <option value="business">Affaires</option>
+          <option value="cargo">Cargo</option>
+          <option value="helicopter">Hélicoptères</option>
           <option value="light">Avions légers</option>
           <option value="historical">Historique</option>
           <option value="ulm">ULM</option>
@@ -747,6 +848,8 @@
     locked = false;
     attemptsUsed = 0;
     hadErrorThisAppearance = false;
+    hintStep = 0;
+    $("hintPanel").classList.add("hidden");
     currentItem = selectNextItem();
 
     const p = progressFor(currentItem.id);
@@ -841,35 +944,84 @@
   async function fetchCommonsImages(item){
     if(imageCache.has(item.id)) return imageCache.get(item.id);
 
-    const params = new URLSearchParams({
-      action:"query",
-      generator:"search",
-      gsrnamespace:"6",
-      gsrlimit:"12",
-      gsrsearch:item.search || item.name,
-      prop:"imageinfo",
-      iiprop:"url|extmetadata",
-      iiurlwidth:"1400",
-      format:"json",
-      origin:"*"
-    });
+    const queries = [
+      `${item.search || item.name} side view`,
+      `${item.search || item.name} in flight`,
+      `${item.search || item.name} aircraft`
+    ];
 
-    const res = await fetch("https://commons.wikimedia.org/w/api.php?" + params.toString());
-    if(!res.ok) throw new Error("HTTP " + res.status);
-    const data = await res.json();
-    const pages = Object.values(data.query?.pages || {});
-    const images = pages
-      .map(page => {
-        const info = page.imageinfo?.[0];
-        if(!info?.thumburl) return null;
-        const meta = info.extmetadata || {};
-        return {
-          url: info.thumburl,
-          credit: stripHtml(meta.Artist?.value || "") || "Wikimedia Commons"
-        };
-      })
-      .filter(Boolean);
+    const badWords = [
+      "cockpit","interior","cabin","engine","turbine","wing detail","wingtip",
+      "landing gear","undercarriage","nose detail","tail detail","instrument",
+      "panel","seat","door","window detail","museum detail","close up","close-up"
+    ];
 
+    const all = [];
+
+    for(const query of queries){
+      const params = new URLSearchParams({
+        action:"query",
+        generator:"search",
+        gsrnamespace:"6",
+        gsrlimit:"18",
+        gsrsearch:query,
+        prop:"imageinfo",
+        iiprop:"url|size|extmetadata",
+        iiurlwidth:"1400",
+        format:"json",
+        origin:"*"
+      });
+
+      try{
+        const res = await fetch("https://commons.wikimedia.org/w/api.php?" + params.toString());
+        if(!res.ok) continue;
+        const data = await res.json();
+        const pages = Object.values(data.query?.pages || {});
+
+        for(const page of pages){
+          const info = page.imageinfo?.[0];
+          if(!info?.thumburl) continue;
+
+          const title = String(page.title || "").toLowerCase();
+          if(badWords.some(word => title.includes(word))) continue;
+
+          const width = Number(info.width || 0);
+          const height = Number(info.height || 0);
+          const ratio = height ? width / height : 1.5;
+
+          // On favorise une photographie exploitable et suffisamment grande.
+          if(width && width < 900) continue;
+          if(ratio < 1.05 || ratio > 2.7) continue;
+
+          const meta = info.extmetadata || {};
+          let quality = 0;
+          if(title.includes("side")) quality += 5;
+          if(title.includes("flight") || title.includes("flying") || title.includes("airborne")) quality += 4;
+          if(width >= 2000) quality += 2;
+          if(ratio >= 1.3 && ratio <= 2.2) quality += 2;
+
+          all.push({
+            url: info.thumburl,
+            credit: stripHtml(meta.Artist?.value || "") || "Wikimedia Commons",
+            title,
+            quality
+          });
+        }
+      }catch(e){
+        console.warn("Recherche Commons ignorée :", query, e);
+      }
+    }
+
+    const unique = [];
+    const seen = new Set();
+    for(const image of all.sort((a,b) => b.quality - a.quality)){
+      if(seen.has(image.url)) continue;
+      seen.add(image.url);
+      unique.push(image);
+    }
+
+    // On garde jusqu'à 12 bonnes vues afin que les révisions varient.
+    const images = unique.slice(0, 12);
     imageCache.set(item.id, images);
     return images;
   }
@@ -929,6 +1081,35 @@
     finishAppearance(false);
   }
 
+
+  function airLevelItems(level){
+    return AIRCRAFT.filter(item => item.difficulty === level);
+  }
+
+  function isAirLevelComplete(level){
+    const items = airLevelItems(level);
+    return items.length > 0 && items.every(item => progressFor(item.id).mastered);
+  }
+
+  function maybeCelebrateAirLevel(level){
+    if(mode !== "aircraft" || !isAirLevelComplete(level)) return false;
+    if(state.celebratedAirLevels.includes(level)) return false;
+
+    state.celebratedAirLevels.push(level);
+    const nextLevel = level < 3 ? level + 1 : null;
+    pendingLevelTransition = nextLevel;
+
+    $("levelModalTitle").textContent = `Niveau ${level} maîtrisé !`;
+    $("levelModalText").textContent = nextLevel
+      ? `Félicitations : tu as obtenu 5 pastilles sur tous les appareils du niveau ${level}. Tu peux maintenant passer directement au niveau ${nextLevel}.`
+      : `Félicitations : tu as maîtrisé tous les appareils du niveau avancé. La révision longue durée continuera à les faire revenir occasionnellement.`;
+
+    $("levelNextBtn").textContent = nextLevel ? `Passer au niveau ${nextLevel}` : "Continuer les révisions";
+    $("levelModal").classList.remove("hidden");
+    saveState();
+    return true;
+  }
+
   function registerCorrect(){
     if(locked || !currentItem) return;
     const p = progressFor(currentItem.id);
@@ -970,9 +1151,19 @@
     renderSession();
     saveState();
 
+    const finishedDifficulty = mode === "aircraft" ? currentItem.difficulty : null;
+
     setTimeout(() => {
-      if(mode) nextQuestion();
-    }, correct ? 1150 : 2100);
+      if(!mode) return;
+
+      // Après une réussite qui termine un niveau, on interrompt la suite
+      // pour proposer explicitement le passage au niveau suivant.
+      if(correct && finishedDifficulty && maybeCelebrateAirLevel(finishedDifficulty)){
+        return;
+      }
+
+      nextQuestion();
+    }, correct ? 1150 : 7000);
   }
 
   function showFactBox(){
@@ -1000,6 +1191,45 @@
       .replaceAll(">","&gt;")
       .replaceAll('"',"&quot;")
       .replaceAll("'","&#039;");
+  }
+
+
+  function maskEnglishAnswer(answer, revealCount){
+    return answer.split(/\s+/).map(word => {
+      const clean = word.replace(/[^\p{L}']/gu,"");
+      if(!clean) return word;
+      const visible = Math.min(revealCount, clean.length);
+      return clean.slice(0, visible) + "•".repeat(Math.max(0, clean.length - visible));
+    }).join(" ");
+  }
+
+  function buildHint(){
+    if(mode !== "english" || !currentItem) return "";
+    const answer = String(currentItem.answer);
+    const words = answer.trim().split(/\s+/);
+
+    if(hintStep === 1){
+      if(currentItem.category === "grammar"){
+        return `Indice grammatical : regarde bien le temps, l'inversion ou la structure imposée par la phrase. La réponse contient ${words.length} mot${words.length > 1 ? "s" : ""}.`;
+      }
+      if(currentItem.category === "correction"){
+        return `Repère d'abord la partie grammaticalement incorrecte. La phrase corrigée contient ${words.length} mot${words.length > 1 ? "s" : ""}.`;
+      }
+      return `La réponse commence par « ${answer.trim().charAt(0).toUpperCase()} » et contient ${words.length} mot${words.length > 1 ? "s" : ""}.`;
+    }
+
+    if(hintStep === 2){
+      return `Forme partiellement révélée : ${maskEnglishAnswer(answer, 1)}`;
+    }
+
+    return `Indice renforcé : ${maskEnglishAnswer(answer, 2)}`;
+  }
+
+  function showHint(){
+    if(mode !== "english" || !currentItem || locked) return;
+    hintStep = Math.min(3, hintStep + 1);
+    $("hintText").textContent = buildHint();
+    $("hintPanel").classList.remove("hidden");
   }
 
   function renderSession(){
@@ -1051,6 +1281,9 @@
   function showStats(){
     mode = null;
     locked = true;
+    $("hintBtn").classList.add("hidden");
+    $("hintPanel").classList.add("hidden");
+    $("levelModal").classList.add("hidden");
     setActiveView("statsView");
 
     $("statsQuestions").textContent = state.questions;
@@ -1080,6 +1313,31 @@
       ? ranked.map(x => `<div class="difficulty-item"><span>${escapeHtml(x.item.name || x.item.question)}</span><strong>${Math.round(x.rate*100)}%</strong></div>`).join("")
       : `<div class="note">Pas encore assez de données pour établir un classement.</div>`;
   }
+
+
+  $("hintBtn").addEventListener("click", showHint);
+
+  $("levelStayBtn").addEventListener("click", () => {
+    $("levelModal").classList.add("hidden");
+    pendingLevelTransition = null;
+    if(mode) nextQuestion();
+  });
+
+  $("levelNextBtn").addEventListener("click", () => {
+    $("levelModal").classList.add("hidden");
+    if(mode !== "aircraft"){
+      if(mode) nextQuestion();
+      return;
+    }
+
+    if(pendingLevelTransition){
+      state.settings.airDifficulty = String(pendingLevelTransition);
+      renderFilters();
+      saveState();
+    }
+    pendingLevelTransition = null;
+    if(mode) nextQuestion();
+  });
 
   $("answerForm").addEventListener("submit", (e) => {
     e.preventDefault();
