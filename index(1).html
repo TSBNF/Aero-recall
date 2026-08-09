@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1b2a" />
+  <meta name="description" content="AeroRecall — apprentissage actif de l'aéronautique et de l'anglais par répétition espacée." />
+  <title>AeroRecall</title>
+  <link rel="preconnect" href="https://commons.wikimedia.org" crossorigin>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="homeButton" aria-label="Accueil AeroRecall">
+        <span class="brand-mark" aria-hidden="true">✈</span>
+        <span><strong>AeroRecall</strong><small>Active learning</small></span>
+      </button>
+
+      <div class="topbar-metrics" aria-label="Progression globale">
+        <div class="mini-metric"><span>Sessions</span><strong id="headerSessions">0</strong></div>
+        <div class="mini-metric progress-mini">
+          <span>Maîtrise globale</span>
+          <div class="progress-track"><div class="progress-fill" id="headerProgressBar"></div></div>
+          <strong id="headerProgressText">0%</strong>
+        </div>
+      </div>
+
+      <nav class="topbar-actions" aria-label="Actions">
+        <button class="icon-button" id="statsButton" title="Statistiques" aria-label="Statistiques">▥</button>
+        <button class="icon-button" id="settingsButton" title="Paramètres" aria-label="Paramètres">⚙</button>
+      </nav>
+    </header>
+
+    <main id="mainContent" tabindex="-1">
+      <section id="homeView" class="view active" aria-labelledby="homeTitle">
+        <div class="hero-copy">
+          <p class="eyebrow">Rappel actif · répétition espacée · progression individuelle</p>
+          <h1 id="homeTitle">Reconnaître. Retenir. Maîtriser.</h1>
+          <p>Deux entraînements sobres et rapides, pensés pour revenir régulièrement sans perdre ta progression.</p>
+        </div>
+
+        <div class="module-grid">
+          <article class="module-card aircraft-card">
+            <div class="module-icon" aria-hidden="true">✈</div>
+            <div>
+              <p class="eyebrow">Module 01</p>
+              <h2>Reconnaissance d’aéronefs</h2>
+              <p>Identifie des appareils civils, militaires, d’affaires et historiques à partir de photographies variées.</p>
+            </div>
+            <div class="module-progress-row">
+              <span id="airHomeProgress">0 / 0 maîtrisés</span>
+              <strong id="airHomePercent">0%</strong>
+            </div>
+            <div class="progress-track large"><div class="progress-fill" id="airHomeBar"></div></div>
+            <button class="primary-button" data-start="aircraft">Commencer l’entraînement</button>
+          </article>
+
+          <article class="module-card english-card">
+            <div class="module-icon" aria-hidden="true">EN</div>
+            <div>
+              <p class="eyebrow">Module 02</p>
+              <h2>Apprentissage de l’anglais</h2>
+              <p>Entraînement progressif B1, B2, C1 et C2 : vocabulaire, grammaire, verbes et expressions naturelles.</p>
+            </div>
+            <div class="module-progress-row">
+              <span id="engHomeProgress">0 / 0 maîtrisés</span>
+              <strong id="engHomePercent">0%</strong>
+            </div>
+            <div class="progress-track large"><div class="progress-fill" id="engHomeBar"></div></div>
+            <button class="primary-button" data-start="english">Commencer l’entraînement</button>
+          </article>
+        </div>
+
+        <section class="dashboard-strip" aria-label="Tableau de bord">
+          <div class="dashboard-stat"><span>Série actuelle</span><strong id="dashStreak">0</strong></div>
+          <div class="dashboard-stat"><span>Taux de réussite</span><strong id="dashAccuracy">—</strong></div>
+          <div class="dashboard-stat"><span>Questions</span><strong id="dashQuestions">0</strong></div>
+          <div class="dashboard-stat"><span>À réviser</span><strong id="dashDue">0</strong></div>
+        </section>
+
+        <section class="badge-panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">Progression</p><h2>Badges</h2></div>
+            <span class="subtle">Gamification discrète</span>
+          </div>
+          <div id="badgeList" class="badge-list"></div>
+        </section>
+      </section>
+
+      <section id="gameView" class="view" aria-labelledby="gameTitle">
+        <div class="game-toolbar">
+          <button id="backButton" class="text-button">← Accueil</button>
+          <div class="game-title-wrap">
+            <p class="eyebrow" id="gameEyebrow">Entraînement</p>
+            <h1 id="gameTitle">Aéronautique</h1>
+          </div>
+          <div class="game-filters" id="gameFilters"></div>
+        </div>
+
+        <div class="game-layout">
+          <section class="question-card" id="questionCard">
+            <div class="question-topline">
+              <div>
+                <span class="question-counter" id="questionCounter">Question 1</span>
+                <span class="difficulty-chip" id="difficultyChip">Niveau 1</span>
+              </div>
+              <div class="mastery-wrap" aria-label="Maîtrise de l'élément">
+                <span class="mastery-label" id="masteryLabel">Maîtrise</span>
+                <div class="mastery-dots" id="masteryDots"></div>
+              </div>
+            </div>
+
+            <div id="aircraftMedia" class="aircraft-media hidden">
+              <div class="image-frame" id="imageFrame">
+                <div class="image-skeleton" id="imageSkeleton"><span>Chargement de la photographie…</span></div>
+                <img id="aircraftImage" alt="Aéronef à identifier" decoding="async" loading="eager" />
+                <div class="image-fallback hidden" id="imageFallback"><span>✈</span><strong>Photographie indisponible</strong></div>
+              </div>
+              <div class="image-credit" id="imageCredit"></div>
+            </div>
+
+            <div class="prompt-area">
+              <p class="prompt-kicker" id="promptKicker">Quel est cet appareil ?</p>
+              <h2 id="promptText">Identifie l’aéronef</h2>
+              <p class="prompt-context hidden" id="promptContext"></p>
+            </div>
+
+            <form id="answerForm" class="answer-form" autocomplete="off">
+              <label class="sr-only" for="answerInput">Ta réponse</label>
+              <div id="textAnswerArea" class="text-answer-area">
+                <input id="answerInput" name="answer" type="text" placeholder="Écris ta réponse…" autocomplete="off" autocapitalize="off" spellcheck="false" />
+                <button id="validateButton" class="primary-button validate-button" type="submit">Valider</button>
+              </div>
+              <div id="choiceAnswerArea" class="choice-answer-area hidden" role="group" aria-label="Choix de réponse"></div>
+            </form>
+
+            <div class="feedback-row" aria-live="polite">
+              <div id="feedbackMessage" class="feedback-message neutral">3 tentatives disponibles</div>
+              <div class="attempt-pips" id="attemptPips" aria-label="Tentatives restantes"></div>
+            </div>
+
+            <aside id="learningCard" class="learning-card hidden" aria-live="polite"></aside>
+          </section>
+
+          <aside class="session-panel">
+            <p class="eyebrow">Session</p>
+            <div class="session-stat"><span>Bonnes réponses</span><strong id="sessionSuccess">0</strong></div>
+            <div class="session-stat"><span>Erreurs</span><strong id="sessionFailures">0</strong></div>
+            <div class="session-stat"><span>Série</span><strong id="sessionStreak">0</strong></div>
+            <div class="session-stat"><span>Meilleure série</span><strong id="sessionBest">0</strong></div>
+            <hr />
+            <div class="session-note">
+              <strong>Principe</strong>
+              <p>Une réussite programme le retour de l’élément autour de 7 tours plus tard. Une erreur remet sa consolidation à zéro.</p>
+            </div>
+            <button id="skipButton" class="secondary-button">Je ne sais pas</button>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="statsDialog" class="app-dialog">
+    <div class="dialog-header">
+      <div><p class="eyebrow">Analyse</p><h2>Statistiques</h2></div>
+      <button class="icon-button" data-close-dialog="statsDialog" aria-label="Fermer">×</button>
+    </div>
+    <div id="statsContent" class="dialog-content"></div>
+  </dialog>
+
+  <dialog id="settingsDialog" class="app-dialog compact-dialog">
+    <div class="dialog-header">
+      <div><p class="eyebrow">Application</p><h2>Paramètres</h2></div>
+      <button class="icon-button" data-close-dialog="settingsDialog" aria-label="Fermer">×</button>
+    </div>
+    <div class="dialog-content settings-content">
+      <label class="setting-row">
+        <span><strong>Transitions automatiques</strong><small>Passer à la question suivante après correction.</small></span>
+        <input id="autoAdvanceSetting" type="checkbox" checked />
+      </label>
+      <label class="setting-row">
+        <span><strong>Délai de correction</strong><small>Durée d’affichage de la fiche pédagogique.</small></span>
+        <select id="advanceDelaySetting">
+          <option value="900">Rapide</option>
+          <option value="1500" selected>Normal</option>
+          <option value="2300">Confort</option>
+        </select>
+      </label>
+      <div class="danger-zone">
+        <strong>Réinitialiser toute la progression</strong>
+        <p>Efface les statistiques, les pastilles et l’historique local.</p>
+        <button id="resetProgressButton" class="danger-button">Réinitialiser</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data-aircraft.js"></script>
+  <script src="js/data-english.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/images.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
