@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1f33" />
+  <title>AeroRecall — Aviation & English</title>
+  <style>
+    :root{
+      --navy:#0b1f33;
+      --blue:#1f5f94;
+      --paper:#f4f6f8;
+      --card:#ffffff;
+      --ink:#17212b;
+      --muted:#6b7785;
+      --line:#e1e6eb;
+      --green:#17864f;
+      --green-bg:#eaf7f0;
+      --red:#c33f3f;
+      --red-bg:#fff0f0;
+      --shadow:0 18px 55px rgba(11,31,51,.08);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--ink);
+      background:var(--paper);
+    }
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    button:disabled{cursor:not-allowed;opacity:.6}
+    .hidden{display:none!important}
+    header{
+      position:sticky;top:0;z-index:50;
+      height:72px;padding:0 24px;
+      display:flex;align-items:center;gap:18px;
+      background:rgba(255,255,255,.96);
+      border-bottom:1px solid var(--line);
+      backdrop-filter:blur(10px);
+    }
+    .brand{
+      display:flex;align-items:center;gap:10px;
+      border:0;background:none;color:var(--navy);
+      font-weight:850;font-size:20px;padding:0;
+    }
+    .brand-icon{
+      width:42px;height:42px;border-radius:13px;
+      display:grid;place-items:center;
+      color:#fff;background:var(--navy);font-size:21px;
+    }
+    .header-info{
+      margin-left:auto;display:flex;align-items:center;gap:28px;
+    }
+    .header-metric small{display:block;color:var(--muted);font-size:11px}
+    .header-metric strong{font-size:15px}
+    .btn{
+      border:0;border-radius:12px;padding:12px 16px;
+      font-weight:800;transition:.16s ease;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:var(--navy);color:#fff}
+    .btn-soft{background:#edf1f4;color:var(--navy)}
+    .btn-danger{background:var(--red-bg);color:var(--red)}
+    main{max-width:1180px;margin:0 auto;padding:44px 20px 80px}
+    .view{display:none}
+    .view.active{display:block}
+    .eyebrow{
+      color:var(--blue);font-size:12px;font-weight:850;
+      letter-spacing:.12em;text-transform:uppercase;
+    }
+    .hero{max-width:820px;margin:0 0 38px}
+    .hero h1{
+      margin:10px 0 16px;color:var(--navy);
+      font-size:clamp(42px,7vw,72px);line-height:.98;letter-spacing:-.045em;
+    }
+    .hero p{
+      color:var(--muted);font-size:18px;line-height:1.65;max-width:760px;
+    }
+    .module-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .module-card,.panel,.question-card,.side-card,.stat-card{
+      background:var(--card);border:1px solid var(--line);
+      border-radius:var(--radius);box-shadow:var(--shadow);
+    }
+    .module-card{padding:28px;display:flex;flex-direction:column;gap:20px}
+    .module-icon{
+      width:58px;height:58px;border-radius:16px;
+      display:grid;place-items:center;background:var(--navy);color:#fff;
+      font-size:24px;font-weight:850;
+    }
+    .module-card h2{font-size:29px;margin:6px 0 5px}
+    .module-card p{color:var(--muted);line-height:1.6;margin:0}
+    .split{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .progress{
+      height:9px;border-radius:999px;background:#e8edf1;overflow:hidden;
+    }
+    .progress>div{height:100%;width:0;background:var(--navy);transition:width .25s ease}
+    .dashboard{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+    .stat-card{padding:18px}
+    .stat-card span{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
+    .stat-card strong{font-size:28px;color:var(--navy)}
+    .toolbar{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+    .toolbar-main{flex:1}
+    .toolbar h1{margin:3px 0 0}
+    .filters{display:flex;gap:10px;flex-wrap:wrap}
+    select{
+      border:1px solid var(--line);border-radius:11px;
+      padding:11px 12px;background:#fff;color:var(--ink);
+    }
+    .game-grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:22px}
+    .question-card{padding:24px}
+    .question-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{
+      display:inline-flex;align-items:center;
+      padding:6px 10px;border-radius:999px;background:#edf2f5;
+      color:var(--blue);font-size:12px;font-weight:800;
+    }
+    .mastery{text-align:right}
+    .mastery small{color:var(--muted)}
+    .dots{display:flex;gap:7px;justify-content:flex-end;margin-top:7px}
+    .dot{
+      width:17px;height:17px;border-radius:50%;border:2px solid #cbd2d8;background:#fff;
+      transition:.18s ease;
+    }
+    .dot.on{border-color:var(--green);background:var(--green);transform:scale(1.05)}
+    .media{
+      margin-top:22px;aspect-ratio:16/9;width:100%;
+      border-radius:18px;overflow:hidden;background:#e8edf1;
+      display:grid;place-items:center;color:var(--muted);position:relative;
+    }
+    .media img{width:100%;height:100%;object-fit:contain;background:#eef1f3}
+    .media-credit{
+      position:absolute;left:10px;bottom:10px;
+      max-width:calc(100% - 20px);
+      padding:6px 9px;border-radius:8px;
+      color:#fff;background:rgba(0,0,0,.55);font-size:10px;
+    }
+    .prompt{text-align:center;padding:26px 0 20px}
+    .prompt h2{
+      margin:7px auto 0;max-width:850px;
+      font-size:clamp(25px,4vw,40px);line-height:1.2;
+    }
+    .answer-row{display:flex;gap:10px}
+    .answer-row input{
+      flex:1;min-width:0;border:1px solid #cbd3da;border-radius:12px;
+      padding:15px 16px;font-size:17px;background:#fff;
+    }
+    .answer-row input:focus{
+      outline:none;border-color:var(--blue);
+      box-shadow:0 0 0 4px rgba(31,95,148,.1);
+    }
+    .feedback{
+      min-height:52px;margin-top:14px;padding:14px 15px;border-radius:12px;
+      background:#f1f4f6;color:var(--muted);font-weight:750;
+    }
+    .feedback.good{background:var(--green-bg);color:var(--green)}
+    .feedback.bad{background:var(--red-bg);color:var(--red)}
+    .fact-box{
+      margin-top:12px;padding:15px;border:1px solid var(--line);
+      border-radius:12px;background:#f9fafb;line-height:1.6;
+    }
+    .side-card{padding:20px;height:max-content}
+    .side-card h3{margin-top:0}
+    .side-row{
+      display:flex;justify-content:space-between;gap:10px;
+      padding:11px 0;border-bottom:1px solid var(--line);
+    }
+    .side-card p{color:var(--muted);font-size:13px;line-height:1.55}
+    .side-card .btn{width:100%;margin-top:10px}
+    .stats-panel{padding:26px}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+    .difficulty-list{display:grid;gap:10px}
+    .difficulty-item{
+      display:flex;justify-content:space-between;gap:16px;
+      padding:13px 14px;border:1px solid var(--line);border-radius:12px;
+    }
+    .level-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+    .level-box{
+      border:1px solid var(--line);border-radius:14px;padding:15px;background:#fff;
+    }
+    .level-box strong{font-size:22px;color:var(--navy)}
+    .note{color:var(--muted);font-size:13px;line-height:1.55}
+    .image-error{
+      text-align:center;padding:22px;max-width:520px;
+    }
+
+    .hint-button{
+      position:fixed;right:22px;bottom:22px;z-index:80;
+      width:58px;height:58px;border-radius:50%;
+      border:1px solid var(--line);background:#fff;color:var(--navy);
+      box-shadow:0 16px 45px rgba(11,31,51,.18);
+      font-size:25px;display:grid;place-items:center;
+      transition:.16s ease;
+    }
+    .hint-button:hover{transform:translateY(-2px) scale(1.02)}
+    .hint-panel{
+      position:fixed;right:22px;bottom:90px;z-index:79;
+      width:min(330px,calc(100vw - 28px));
+      background:#fff;border:1px solid var(--line);border-radius:16px;
+      box-shadow:0 16px 45px rgba(11,31,51,.16);
+      padding:15px 16px;line-height:1.5;
+    }
+    .hint-panel strong{display:block;color:var(--navy);margin-bottom:4px}
+    .level-modal{
+      position:fixed;inset:0;z-index:120;
+      background:rgba(4,16,28,.62);display:grid;place-items:center;
+      padding:20px;
+    }
+    .level-modal-card{
+      width:min(520px,100%);background:#fff;border-radius:24px;
+      padding:30px;border:1px solid var(--line);
+      box-shadow:0 24px 80px rgba(0,0,0,.25);text-align:center;
+    }
+    .level-modal-icon{
+      width:72px;height:72px;margin:0 auto 14px;border-radius:50%;
+      display:grid;place-items:center;background:var(--green-bg);
+      color:var(--green);font-size:34px;
+    }
+    .level-modal-card h2{font-size:30px;margin:8px 0 10px;color:var(--navy)}
+    .level-modal-card p{color:var(--muted);line-height:1.6}
+    .level-modal-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+
+    @keyframes shake{
+      0%,100%{transform:translateX(0)}
+      25%{transform:translateX(-6px)}
+      75%{transform:translateX(6px)}
+    }
+    .shake{animation:shake .18s linear 2}
+    @media(max-width:900px){
+      .module-grid,.game-grid{grid-template-columns:1fr}
+      .dashboard,.stats-grid,.level-grid{grid-template-columns:1fr 1fr}
+      .side-card{order:2}
+    }
+    @media(max-width:620px){
+      header{padding:0 14px}
+      main{padding:26px 14px 60px}
+      .header-info{display:none}
+      .module-grid,.dashboard,.stats-grid,.level-grid{grid-template-columns:1fr}
+      .toolbar{align-items:flex-start;flex-wrap:wrap}
+      .filters{width:100%}
+      .filters select{flex:1}
+      .question-card{padding:17px}
+      .answer-row{flex-direction:column}
+      .question-top{flex-direction:column}
+      .mastery{text-align:left}
+      .dots{justify-content:flex-start}
+    }
+      .route-home-card{grid-column:1/-1;display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:22px}
+    .route-home-card h2{margin:0 0 6px}
+    .light-tree-shell{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+    .light-tree-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 22px;border-bottom:1px solid #eef0f3}
+    .light-tree-head h2{margin:0;color:var(--navy);font-size:21px;letter-spacing:-.02em}
+    .light-tree-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
+    .light-tree-head .btn{font-size:12px;white-space:nowrap}
+    .light-tree-scroll{overflow:auto;background:#fff}
+    .light-tree-board{position:relative;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));column-gap:13px;row-gap:29px;align-items:stretch;min-width:860px;padding:22px 26px 28px}
+    .light-tree-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+    .light-tree-node{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;width:100%;min-width:0;min-height:77px;padding:11px 9px;border:1px solid #dfe5eb;border-radius:12px;background:#fff;text-align:center;color:#142a43;box-shadow:0 3px 10px #0b1f3307;transition:box-shadow .15s,background .15s;font:inherit}
+    .light-tree-node:hover,.light-tree-node[aria-expanded=true]{background:#f1f7fc;border-color:#94b1c8;box-shadow:0 3px 12px #16324c12}
+    .light-tree-node strong{display:block;font-size:14px;font-weight:780;line-height:1.28;overflow-wrap:anywhere}
+    .light-tree-node small{display:block;color:#637587;font-size:11px;line-height:1.35}
+    .light-tree-node[data-kind="main"]{background:#0b1f33;color:#fff;border-color:#0b1f33}
+    .light-tree-node[data-kind="main"] small{color:#c3d6e5}
+    .light-tree-node[data-kind="goal"]{background:#e8f4ed;border-color:#b3d5bf;color:#245a3c}
+    .light-tree-node[data-kind="backup"]{border-color:#d7cde6;background:#faf8fc}
+    .light-tree-node[data-kind="aus"]{background:#fcf8f0;border-color:#eedec0}
+    .light-tree-node[data-kind="select"]{background:#f3f8f5;border-color:#cfe1d5}
+    .light-tree-node .node-caret{position:absolute;right:9px;top:7px;line-height:1;font-size:13px;color:#8da0af}
+    .light-tree-node[data-kind="main"] .node-caret{color:#b4cadb}
+    .light-tree-node[data-status="Validé"]:before{content:"✓";position:absolute;top:6px;left:8px;font-size:12px;font-weight:850;color:#16834f}
+    .light-tree-node[data-kind="main"][data-status="Validé"]:before{color:#9fe0bb}
+    .light-tree-caption{padding:10px 22px 16px;font-size:12px;color:#71808d;line-height:1.5;border-top:1px solid #f0f2f4}
+    .light-tree-panel{position:absolute;z-index:5;width:min(410px,calc(100% - 32px));max-height:430px;overflow:auto;background:white;border:1px solid #d5e0e9;border-radius:16px;box-shadow:0 16px 48px #0d263b30;padding:17px;text-align:left;overscroll-behavior:contain}
+    .light-tree-panel[hidden]{display:none}
+    .light-tree-panel-head{display:flex;align-items:start;gap:12px;justify-content:space-between;margin-bottom:10px}
+    .light-tree-panel h3{margin:0;color:var(--navy);font-size:18px;line-height:1.25}
+    .light-tree-panel-head p{color:var(--muted);font-size:12px;margin:5px 0 0}
+    .light-tree-close{border:0;background:#edf1f4;border-radius:9px;width:32px;height:32px;flex-shrink:0;color:#233c53;font-size:20px;line-height:1}
+    .light-tree-meta{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}
+    .light-tree-field{background:#f5f7f9;border-radius:9px;padding:9px;min-width:0}
+    .light-tree-field small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:#728294;margin-bottom:4px;font-weight:750}
+    .light-tree-field p{margin:0;font-size:12px;color:#1b3045;line-height:1.4;overflow-wrap:anywhere}
+    .light-tree-panel details{border-top:1px solid #e8edf1;padding:9px 0;font-size:13px}
+    .light-tree-panel summary{cursor:pointer;color:#203a52;font-weight:750;line-height:1.4}
+    .light-tree-panel details p{margin:8px 0 0;line-height:1.5;font-size:13px;color:#40566a}
+    .light-tree-status{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}
+    .light-tree-status span{font-size:12px;color:var(--muted);font-weight:700}
+    .light-tree-status select,.light-tree-acquired select{font-size:12px;padding:7px 8px;max-width:118px}
+    .light-tree-acquired{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:8px;border-radius:9px;background:#f5f7f9;padding:9px}
+    .light-tree-acquired b{font-size:12px;line-height:1.35}
+    .light-tree-acquired small{display:block;color:#5a6c7d;font-size:11px;font-weight:400;margin-top:3px}
+    .light-tree-panel a{font-size:12px;color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:2px;display:block;margin:8px 0}
+    .light-tree-note{margin-top:8px;color:#65798b;font-size:11px;line-height:1.4}
+    .light-tree-mobile{display:none}
+    @media(max-width:850px){.route-home-card{grid-template-columns:58px 1fr}.route-home-card .btn{grid-column:1/-1}.light-tree-mobile{display:inline}.light-tree-head{padding:14px}.light-tree-caption{padding:12px 14px}}
+    @media(max-width:530px){.route-home-card{display:flex;align-items:flex-start;flex-direction:column}.route-home-card .btn{width:100%}.light-tree-head h2{font-size:17px}.light-tree-head p{font-size:11px}.light-tree-panel{width:300px;max-height:380px;padding:14px}}
+      .hero{margin:0 0 25px}.hero h1{font-size:clamp(35px,5.5vw,54px);line-height:1.04}.hero p{font-size:15px;margin-bottom:0}
+    .module-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .module-card{padding:21px;gap:12px}.module-card h2{font-size:23px;margin:0}.module-card p{font-size:14px}.module-card .btn{margin-top:auto}
+    .module-icon{width:45px;height:45px;border-radius:12px;font-size:20px}
+    .route-home-card{grid-column:1/-1;grid-template-columns:45px 1fr auto}
+    .school-quiz{max-width:760px;margin:0 auto;padding:24px}
+    .school-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted);gap:10px;margin-bottom:10px}
+    .school-quiz h2{margin:22px 0;font-size:clamp(20px,4vw,27px);line-height:1.3}
+    .school-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .school-option{background:#f5f8fa;border:1px solid #dfe6eb;border-radius:12px;font-weight:700;color:var(--ink);padding:16px;text-align:left;line-height:1.4;min-height:60px}
+    .school-option:hover:not(:disabled){background:#e8f1f8;border-color:#94afc4}
+    .school-option.correct{background:#eaf7f0;color:#156139;border-color:#97c8a9;opacity:1}
+    .school-option.incorrect{background:#fff0f0;color:#a93232;border-color:#e3a9a9;opacity:1}
+    .school-explanation{background:#f2f6f9;padding:14px;border-radius:12px;margin-top:16px;line-height:1.5}.school-explanation p{margin:7px 0}.school-explanation a{color:var(--blue);font-size:12px;font-weight:750}
+    .school-bottom{display:flex;justify-content:flex-end;margin-top:16px}
+    .photo-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:9px}.photo-actions .btn{padding:8px 11px;font-size:12px}.media-credit a{color:#fff;text-decoration:underline}
+    .light-tree-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .light-tree-node[data-kind="safety"]{border:1px dashed #9f8ab9;background:#f9f6fc;color:#614580}
+    .light-tree-shell.expanded-tree{position:fixed;inset:0;z-index:1000;border:0;border-radius:0;display:flex;flex-direction:column;overflow:auto;box-shadow:none;background:#fff}
+    .light-tree-shell.expanded-tree .light-tree-head{flex-shrink:0;padding:13px 22px}
+    .light-tree-shell.expanded-tree .light-tree-scroll{flex:1;overflow:auto;min-height:0}
+    .light-tree-shell.expanded-tree .light-tree-board{max-width:1440px;margin:0 auto;padding:12px 26px 18px;row-gap:19px}
+    .light-tree-shell.expanded-tree .light-tree-node{min-height:56px;padding:7px 8px;gap:3px}
+    .light-tree-shell.expanded-tree .light-tree-node strong{font-size:13px}.light-tree-shell.expanded-tree .light-tree-node small{font-size:10px}
+    .light-tree-shell.expanded-tree .light-tree-caption{padding:8px 22px;font-size:11px;flex-shrink:0}
+    body.tree-expanded{overflow:hidden}
+    .light-tree-panel ul{margin:7px 0 0;padding-left:17px;font-size:12px;line-height:1.6;color:#40566a}
+    .light-tree-panel details{padding:9px 0}.light-tree-panel h3{font-size:17px}
+    .aus-dialog{max-width:min(980px,calc(100vw - 22px));width:980px;max-height:92dvh;border:0;border-radius:18px;padding:0;box-shadow:0 20px 80px #102e4c59;background:#f7f9fa;color:var(--ink)}
+    .aus-dialog::backdrop{background:#0b1f338c;backdrop-filter:blur(3px)}
+    .aus-head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:start;gap:14px;background:white;border-bottom:1px solid var(--line);padding:20px 24px}
+    .aus-head h2{margin:3px 0;font-size:clamp(23px,4vw,32px);letter-spacing:-.03em;color:var(--navy)}.aus-head p{margin:4px 0;color:var(--muted);font-size:13px}
+    .aus-body{padding:20px 24px 24px}.aus-body h3{margin:22px 0 10px;color:var(--navy)}
+    .aus-goals{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .aus-goals>div,.aus-steps article,.aus-info,.aus-employers a{background:#fff;border:1px solid var(--line);border-radius:11px;padding:13px}
+    .aus-goals small{display:block;color:var(--muted);font-size:11px}.aus-goals strong{display:block;font-size:18px;color:var(--navy);margin-top:5px}
+    .aus-steps{display:grid;grid-template-columns:1fr 1fr;gap:10px}.aus-steps article{display:flex;flex-direction:column;gap:7px}
+    .aus-steps article>span{font-size:11px;color:var(--blue);font-weight:750;text-transform:uppercase;letter-spacing:.04em}
+    .aus-steps article>strong{font-size:16px;color:var(--navy)}
+    .aus-steps label{font-size:13px;display:flex;align-items:flex-start;gap:7px;line-height:1.4}.aus-steps input{accent-color:var(--green);width:16px;height:16px;margin:0;flex-shrink:0}.aus-steps label:has(input:checked){color:var(--green)}
+    .aus-steps p,.aus-info p,.aus-info li{font-size:13px;line-height:1.5;margin:5px 0}
+    .aus-body a{font-size:12px;font-weight:750;color:var(--blue)}.aus-info ul{padding-left:20px;margin:7px 0}.aus-info b{font-size:13px}
+    .aus-employers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.aus-employers a{text-decoration:none;display:block}.aus-employers span{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+    @media(max-width:700px){.module-grid,.school-options{grid-template-columns:1fr}.route-home-card{grid-template-columns:45px 1fr}.route-home-card .btn{grid-column:1/-1}.aus-goals,.aus-employers{grid-template-columns:1fr 1fr}.aus-steps{grid-template-columns:1fr}.aus-head,.aus-body{padding:14px}.light-tree-actions .btn{padding:8px 10px}.light-tree-shell.expanded-tree .light-tree-head{padding:10px}.light-tree-shell.expanded-tree .light-tree-board{min-width:860px}}
+</style>
+</head>
+<body>
+<header>
+  <button class="brand" id="brandBtn" type="button">
+    <span class="brand-icon">✈</span>
+    <span>AeroRecall</span>
+  </button>
+</header>
+
+<main>
+  <section id="homeView" class="view active">
+    <div class="hero"><h1>AeroRecall</h1><p>Entraînement aéronautique, anglais et préparation de mon parcours pilote.</p></div>
+    <div class="module-grid">
+      <article class="module-card route-home-card"><div class="module-icon">↗</div><div><h2>Mon parcours pilote</h2><p>Arbre de parcours, Mermoz, ENAC, Australie et sécurités.</p></div><button class="btn btn-primary" id="startRouteBtn" type="button">Voir mon parcours</button></article>
+      <article class="module-card"><div class="module-icon">✈</div><h2>Reconnaissance d’aéronefs</h2><p id="airCountLabel">Entraîne-toi à reconnaître les appareils sur différentes photographies.</p><button class="btn btn-primary" id="startAirBtn" type="button">Jouer</button></article>
+      <article class="module-card"><div class="module-icon">EN</div><h2>Anglais B1 → C2</h2><p>Vocabulaire, expressions, conjugaison et grammaire.</p><button class="btn btn-primary" id="startEngBtn" type="button">Jouer</button></article>
+      <article class="module-card"><div class="module-icon">MA</div><h2>Culture Mermoz Academy</h2><p>Histoire, bases, flotte, sélection et cursus pilote.</p><button class="btn btn-primary" id="startMermozBtn" type="button">Jouer</button></article>
+      <article class="module-card"><div class="module-icon">EN</div><h2>Culture ENAC</h2><p>Histoire, campus, concours EPL/S et formations.</p><button class="btn btn-primary" id="startEnacBtn" type="button">Jouer</button></article>
+    </div>
+  </section>
+
+  <section id="gameView" class="view">
+    <div class="toolbar">
+      <button class="btn btn-soft" id="backBtn" type="button">← Accueil</button>
+      <div class="toolbar-main">
+        <div class="eyebrow" id="gameEyebrow">Entraînement</div>
+        <h1 id="gameTitle">Aéronautique</h1>
+      </div>
+      <div class="filters" id="filters"></div>
+    </div>
+
+    <div class="game-grid">
+      <article class="question-card" id="questionCard">
+        <div class="question-top">
+          <div class="chips">
+            <span class="chip" id="questionChip">Question 1</span>
+            <span class="chip" id="levelChip">Niveau</span>
+          </div>
+          <div class="mastery">
+            <small id="masteryLabel">Maîtrise 0/5</small>
+            <div class="dots" id="masteryDots"></div>
+          </div>
+        </div>
+
+        <div class="media hidden" id="mediaBox">
+          <div id="imageStatus">Chargement de la photographie…</div>
+          <img class="hidden" id="aircraftImg" alt="Aéronef à reconnaître">
+          <div class="media-credit hidden" id="imageCredit"></div>
+        </div>
+
+        <div class="photo-actions hidden" id="photoActions"><button class="btn btn-soft" id="changePhotoBtn" type="button">Autre photo</button><button class="btn btn-soft hidden" id="skipPhotoBtn" type="button">Passer sans pénalité</button></div>
+        <div class="prompt">
+          <div class="eyebrow" id="questionType">Question</div>
+          <h2 id="promptText">Quel est cet appareil ?</h2>
+        </div>
+
+        <form id="answerForm">
+          <div class="answer-row">
+            <input id="answerInput" autocomplete="off" spellcheck="false" placeholder="Écris ta réponse…" />
+            <button class="btn btn-primary" id="validateBtn" type="submit">Valider</button>
+          </div>
+        </form>
+
+        <div class="feedback" id="feedback">3 tentatives disponibles</div>
+        <div class="fact-box hidden" id="factBox"></div>
+      </article>
+
+      <aside class="side-card">
+        <h3>Session</h3>
+        <div class="side-row"><span>Réussites</span><strong id="sessionSuccess">0</strong></div>
+        <div class="side-row"><span>Échecs</span><strong id="sessionFail">0</strong></div>
+        <div class="side-row"><span>Série</span><strong id="sessionStreak">0</strong></div>
+        <div class="side-row"><span>Meilleure série</span><strong id="sessionBest">0</strong></div>
+        <p>Une bonne identification programme une révision autour de 7 questions plus tard.</p>
+        <p>Dès la première mauvaise tentative, la série de 5 de cet élément est remise à zéro.</p>
+        <button class="btn btn-soft" id="dontKnowBtn" type="button">Je ne sais pas</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="statsView" class="view">
+    <div class="toolbar">
+      <button class="btn btn-soft" id="statsBackBtn" type="button">← Accueil</button>
+      <div class="toolbar-main">
+        <div class="eyebrow">Tableau de bord</div>
+        <h1>Statistiques</h1>
+      </div>
+      <button class="btn btn-danger" id="resetBtn" type="button">Réinitialiser les données</button>
+    </div>
+
+    <div class="panel stats-panel">
+      <div class="stats-grid">
+        <div class="stat-card"><span>Questions</span><strong id="statsQuestions">0</strong></div>
+        <div class="stat-card"><span>Taux de réussite</span><strong id="statsAccuracy">—</strong></div>
+        <div class="stat-card"><span>Aéronefs maîtrisés</span><strong id="statsAir">0</strong></div>
+        <div class="stat-card"><span>Anglais maîtrisé</span><strong id="statsEng">0</strong></div>
+      </div>
+
+      <h2>Progression en anglais</h2>
+      <div class="level-grid" id="levelStats"></div>
+
+      <h2>Éléments les plus difficiles</h2>
+      <div class="difficulty-list" id="difficultyList"></div>
+      <p class="note">Les données restent dans ce navigateur grâce à localStorage.</p>
+    </div>
+  </section>
+
+  <button class="hint-button hidden" id="hintBtn" type="button" aria-label="Afficher un indice" title="Indice">💡</button>
+  <div class="hint-panel hidden" id="hintPanel">
+    <strong>Indice</strong>
+    <span id="hintText"></span>
+  </div>
+
+  <div class="level-modal hidden" id="levelModal" role="dialog" aria-modal="true" aria-labelledby="levelModalTitle">
+    <div class="level-modal-card">
+      <div class="level-modal-icon">✓</div>
+      <div class="eyebrow">Niveau terminé</div>
+      <h2 id="levelModalTitle">Félicitations !</h2>
+      <p id="levelModalText"></p>
+      <div class="level-modal-actions">
+        <button class="btn btn-soft" id="levelStayBtn" type="button">Rester ici</button>
+        <button class="btn btn-primary" id="levelNextBtn" type="button">Passer au niveau suivant</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="roadmapView" class="view">
+    <div class="toolbar"><button class="btn btn-soft" id="routeBackBtn" type="button">← Accueil</button><div class="toolbar-main"><div class="eyebrow">Mon parcours · Titouan</div><h1>Projet pilote</h1></div></div>
+    <div class="light-tree-shell" id="lightTreeShell">
+      <div class="light-tree-head"><div><h2>Mon arbre de parcours</h2><p>Cliquer sur un bloc pour afficher ses détails. <span class="light-tree-mobile">Défiler horizontalement pour voir toutes les pistes.</span></p></div><div class="light-tree-actions"><button id="treeResetBtn" class="btn btn-soft" type="button">Vue d’ensemble</button><button id="treeExpandBtn" class="btn btn-primary" type="button">Arbre en plein écran ⤢</button></div></div>
+      <div class="light-tree-scroll" id="treeScroll"><div class="light-tree-board" id="treeBoard"><svg class="light-tree-links" id="treeLinks" aria-hidden="true"></svg><div class="light-tree-panel" id="treeDetail" role="region" aria-label="Détails de l’étape" hidden></div></div></div>
+      <div class="light-tree-caption">Les traits pointillés indiquent des options facultatives ou des étapes conditionnelles. Les dates, coûts et admissions futurs restent à confirmer.</div>
+    </div>
+  </section>
+  <section id="schoolView" class="view">
+    <div class="toolbar"><button class="btn btn-soft" id="schoolBack" type="button">← Accueil</button><div class="toolbar-main"><div class="eyebrow">Culture aéronautique</div><h1 id="schoolTitle">Quiz</h1></div><button class="btn btn-soft" id="schoolRestart" type="button">Recommencer</button></div>
+    <div class="school-quiz panel"><div class="school-top"><span id="schoolPosition"></span><span id="schoolScore"></span></div><div class="progress"><div id="schoolBar"></div></div><h2 id="schoolAsk"></h2><div id="schoolOptions" class="school-options"></div><div id="schoolExplanation" class="school-explanation" hidden aria-live="polite"></div><div class="school-bottom"><button class="btn btn-primary" id="schoolNext" type="button" disabled>Question suivante →</button></div></div>
+  </section>
+</main>
+  <dialog id="ausProjectDialog" class="aus-dialog">
+    <div class="aus-head"><div><div class="eyebrow">Australia Aviation Project</div><h2>Six mois à Brisbane</h2><p>Juillet 2027 → janvier 2028 · rentrée Mermoz février 2028 à confirmer</p></div><button type="button" class="btn btn-soft" id="ausClose">Fermer ×</button></div>
+    <div class="aus-body">
+      <div class="light-tree-status"><span>Avancement du projet Australie</span><select id="ausStatus" aria-label="Avancement du projet Australie"><option>À faire</option><option>En cours</option><option>Validé</option><option>Abandonné</option></select></div>
+      <div class="aus-goals"><div><small>Objectif anglais</small><strong>C1</strong></div><div><small>Trésorerie de départ</small><strong>4 000–5 000 €</strong></div><div><small>Travail visé</small><strong>35–38 h/semaine</strong></div><div><small>Coût final souhaité</small><strong>0 €*</strong></div></div>
+      <p class="note">* Objectif d’autofinancement, non garanti. Budget mensuel à établir à partir d’offres réelles et salaire net.</p>
+      <h3>Rétroplanning · démarches à cocher</h3>
+      <div class="aus-steps">
+        <article><span>Déc. 2026 – fév. 2027</span><strong>Préparer le départ</strong><label><input type="checkbox" data-aus="passport"> Passeport valide</label><label><input type="checkbox" data-aus="budget"> Trésorerie et budget prévisionnel</label><label><input type="checkbox" data-aus="cv"> CV et lettre en anglais</label><label><input type="checkbox" data-aus="targets"> Liste de 50–100 employeurs</label></article>
+        <article><span>Fév. – mars 2027</span><strong>Demander le PVT</strong><label><input type="checkbox" data-aus="visa"> Demande WHV 417 via ImmiAccount</label><label><input type="checkbox" data-aus="funds"> Justificatif fonds (≈ 5 000 AUD + sortie)</label><label><input type="checkbox" data-aus="grant"> Visa obtenu avant réservations fermes</label><p>Prévoir ≈ 3 mois selon Home Affairs ; délai variable. 840 AUD de frais de référence.</p><a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417/first-working-holiday-417" target="_blank" rel="noopener">Visa officiel ↗</a></article>
+        <article><span>Mars – juin 2027</span><strong>Prospecter</strong><label><input type="checkbox" data-aus="send"> Candidatures aéronautiques + relances</label><label><input type="checkbox" data-aus="interview"> Entretiens visio / téléphone</label><label><input type="checkbox" data-aus="dates"> Confirmer planning ENAC/cadets et Mermoz</label><label><input type="checkbox" data-aus="studies"> Vérifier études à distance, examens</label></article>
+        <article><span>Juin – juillet 2027</span><strong>Préparer installation</strong><label><input type="checkbox" data-aus="flight"> Vol et arrivée (après visa)</label><label><input type="checkbox" data-aus="insurance"> Assurance santé/voyage</label><label><input type="checkbox" data-aus="room"> Logement temporaire puis colocation anglophone</label><label><input type="checkbox" data-aus="transport"> Trajet domicile–Archerfield vérifié</label></article>
+        <article><span>Première semaine à Brisbane</span><strong>Vie sur place</strong><label><input type="checkbox" data-aus="tfn"> Tax File Number (TFN)</label><label><input type="checkbox" data-aus="bank"> Compte bancaire / SIM</label><label><input type="checkbox" data-aus="local"> Rencontrer les employeurs / déposer le CV</label><label><input type="checkbox" data-aus="flat"> Colocation anglophone</label><a href="https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/coming-to-australia/working-holiday-makers" target="_blank" rel="noopener">ATO · travail et TFN ↗</a> · <a href="https://translink.com.au/tickets-and-fares/go-card/about-go-card" target="_blank" rel="noopener">Translink ↗</a></article>
+        <article><span>Juil. 2027 – janv. 2028</span><strong>6 mois d'immersion</strong><label><input type="checkbox" data-aus="work"> Emploi et rythme stable</label><label><input type="checkbox" data-aus="english"> Anglais quotidien, suivi C1</label><label><input type="checkbox" data-aus="prep"> Préparation aux sélections</label><label><input type="checkbox" data-aus="return"> Retour et rentrée pilote confirmés</label><p>Coût réel à suivre chaque mois ; emploi et visa non garantis.</p></article>
+      </div>
+      <h3>Travail visé · Archerfield Airport (YBAF)</h3><div class="aus-info"><b>Postes accessibles à explorer</b><ul><li>Accueil / administration d’aéroclub ou école de vol</li><li>Support opérations, nettoyage intérieur, préparation non réglementée, hangar / logistique sous supervision</li><li>Pas de poste de pilote ou mécanicien certifié sans autorisations locales et qualifications requises</li></ul><b>Recherche : aviation générale · 35–38 h/semaine · candidature spontanée</b><p>CV : BIA, expérience ULM, anglais, stages, disponibilité six mois. Préciser droit au travail et dates ; vérifier le salaire applicable, les exigences d’accès piste et la formation sécurité.</p><a href="https://www.fairwork.gov.au/tools-and-resources/fact-sheets/rights-and-obligations/visa-holders-and-migrant-workers-workplace-rights-and-entitlements" target="_blank" rel="noopener">Droits au travail / Fair Work ↗</a></div>
+      <div class="aus-employers">
+        <a href="https://www.rqac.com.au/contact" target="_blank" rel="noopener"><b>Royal Queensland Aero Club</b><span>Aéroclub · Archerfield ↗</span></a>
+        <a href="https://flightone.com.au/" target="_blank" rel="noopener"><b>Flight One</b><span>Formation, maintenance, FBO ↗</span></a>
+        <a href="https://www.flightscopeaviation.com.au/contact" target="_blank" rel="noopener"><b>Flightscope Aviation</b><span>Formation · contact ↗</span></a>
+        <a href="https://archerfieldairport.com.au/" target="_blank" rel="noopener"><b>Archerfield Airport Corporation</b><span>Exploitation aéroport ↗</span></a>
+        <a href="https://www.lifeflight.org.au/careers/" target="_blank" rel="noopener"><b>LifeFlight Australia</b><span>Offres et support opérations ↗</span></a>
+        <a href="https://archerfieldairport.com.au/business-directory/" target="_blank" rel="noopener"><b>Annuaire Archerfield</b><span>Écoles, maintenance, charter ↗</span></a>
+      </div><p class="note">Autres cibles déjà évoquées à vérifier : Airwork Aviation, Redcliffe Aero Club, Aeropower. Aucune offre ou embauche confirmée.</p>
+      <h3>Logement · budget · études</h3>
+      <div class="aus-info"><ul><li><b>Logement :</b> colocation anglophone, secteur Archerfield / Moorooka / Salisbury / Oxley à explorer ; vérifier trajet avant engagement.</li><li><b>Budget :</b> billet A/R, visa, assurance, dépôt de garantie, loyer, nourriture, transport et réserve avant salaire. Objectif : revenus ≥ dépenses sur les six mois.</li><li><b>PVT :</b> passeport français 18–35 ans, séjour possible 12 mois ; en général, même employeur jusqu'à 6 mois. Vérifier conditions applicables.</li><li><b>Études :</b> programmes étrangers à distance peuvent être hors limite locale de 4 mois selon Home Affairs ; confirmer examens, fuseau horaire et charge de travail.</li><li><b>Concours :</b> maintenir préparation ENAC/cadets, vérifier présence requise et retour éventuel.</li></ul><a href="https://immi.homeaffairs.gov.au/what-we-do/whm-program/specified-work-conditions" target="_blank" rel="noopener">Conditions travail et études ↗</a></div>
+      <p class="note">Repères consultés le 30/12/2026 ; vérifier visa, tarifs, délais et conditions avant le départ.</p>
+    </div>
+  </dialog>
+
+
+<script>
+(() => {
+  "use strict";
+
+  const AIRCRAFT = [
+    {id:"concorde",name:"Concorde",answers:["concorde"],manufacturer:"Aérospatiale / BAC",country:"France / Royaume-Uni",category:"civil",difficulty:1,firstFlight:1969,search:"Concorde aircraft"},
+    {id:"a380",name:"Airbus A380",answers:["a380","airbus a380","a380 800"],manufacturer:"Airbus",country:"Europe",category:"civil",difficulty:1,firstFlight:2005,search:"Airbus A380 aircraft"},
+    {id:"b747",name:"Boeing 747",answers:["747","boeing 747","b747","jumbo jet"],manufacturer:"Boeing",country:"États-Unis",category:"civil",difficulty:1,firstFlight:1969,search:"Boeing 747 aircraft"},
+    {id:"rafale",name:"Dassault Rafale",answers:["rafale","dassault rafale"],manufacturer:"Dassault Aviation",country:"France",category:"military",difficulty:1,firstFlight:1986,search:"Dassault Rafale aircraft"},
+    {id:"f22",name:"F-22 Raptor",answers:["f22","f 22","f22 raptor","f 22 raptor","raptor"],manufacturer:"Lockheed Martin",country:"États-Unis",category:"military",difficulty:1,firstFlight:1997,search:"Lockheed Martin F-22 Raptor aircraft"},
+    {id:"a10",name:"A-10 Thunderbolt II",answers:["a10","a 10","a10 thunderbolt","a 10 thunderbolt","warthog"],manufacturer:"Fairchild Republic",country:"États-Unis",category:"military",difficulty:1,firstFlight:1972,search:"A-10 Thunderbolt II aircraft"},
+    {id:"b2",name:"B-2 Spirit",answers:["b2","b 2","b2 spirit","b 2 spirit","spirit"],manufacturer:"Northrop Grumman",country:"États-Unis",category:"military",difficulty:1,firstFlight:1989,search:"B-2 Spirit aircraft"},
+    {id:"c130",name:"C-130 Hercules",answers:["c130","c 130","c130 hercules","c 130 hercules","hercules"],manufacturer:"Lockheed",country:"États-Unis",category:"military",difficulty:1,firstFlight:1954,search:"Lockheed C-130 Hercules aircraft"},
+    {id:"a320",name:"Airbus A320",answers:["a320","airbus a320"],manufacturer:"Airbus",country:"Europe",category:"civil",difficulty:2,firstFlight:1987,search:"Airbus A320 aircraft"},
+    {id:"a350",name:"Airbus A350",answers:["a350","airbus a350","a350 xwb"],manufacturer:"Airbus",country:"Europe",category:"civil",difficulty:2,firstFlight:2013,search:"Airbus A350 aircraft"},
+    {id:"b737",name:"Boeing 737",answers:["737","boeing 737","b737"],manufacturer:"Boeing",country:"États-Unis",category:"civil",difficulty:2,firstFlight:1967,search:"Boeing 737 aircraft"},
+    {id:"b777",name:"Boeing 777",answers:["777","boeing 777","b777","triple seven"],manufacturer:"Boeing",country:"États-Unis",category:"civil",difficulty:2,firstFlight:1994,search:"Boeing 777 aircraft"},
+    {id:"b787",name:"Boeing 787 Dreamliner",answers:["787","boeing 787","dreamliner","787 dreamliner","boeing 787 dreamliner"],manufacturer:"Boeing",country:"États-Unis",category:"civil",difficulty:2,firstFlight:2009,search:"Boeing 787 Dreamliner aircraft"},
+    {id:"cessna172",name:"Cessna 172 Skyhawk",answers:["cessna 172","c172","skyhawk","cessna 172 skyhawk"],manufacturer:"Cessna",country:"États-Unis",category:"light",difficulty:2,firstFlight:1955,search:"Cessna 172 Skyhawk aircraft"},
+    {id:"pc12",name:"Pilatus PC-12",answers:["pc12","pc 12","pilatus pc12","pilatus pc 12","pilatus pc-12"],manufacturer:"Pilatus",country:"Suisse",category:"business",difficulty:2,firstFlight:1991,search:"Pilatus PC-12 aircraft"},
+    {id:"falcon8x",name:"Dassault Falcon 8X",answers:["falcon 8x","falcon8x","dassault falcon 8x"],manufacturer:"Dassault Aviation",country:"France",category:"business",difficulty:2,firstFlight:2015,search:"Dassault Falcon 8X aircraft"},
+    {id:"g650",name:"Gulfstream G650",answers:["g650","gulfstream g650"],manufacturer:"Gulfstream",country:"États-Unis",category:"business",difficulty:2,firstFlight:2009,search:"Gulfstream G650 aircraft"},
+    {id:"f16",name:"F-16 Fighting Falcon",answers:["f16","f 16","f16 fighting falcon","f 16 fighting falcon","fighting falcon"],manufacturer:"General Dynamics / Lockheed Martin",country:"États-Unis",category:"military",difficulty:2,firstFlight:1974,search:"F-16 Fighting Falcon aircraft"},
+    {id:"f35",name:"F-35 Lightning II",answers:["f35","f 35","f35 lightning","f 35 lightning","lightning ii"],manufacturer:"Lockheed Martin",country:"États-Unis",category:"military",difficulty:2,firstFlight:2006,search:"F-35 Lightning II aircraft"},
+    {id:"typhoon",name:"Eurofighter Typhoon",answers:["eurofighter","typhoon","eurofighter typhoon"],manufacturer:"Eurofighter",country:"Europe",category:"military",difficulty:2,firstFlight:1994,search:"Eurofighter Typhoon aircraft"},
+    {id:"mirage2000",name:"Dassault Mirage 2000",answers:["mirage 2000","mirage2000","dassault mirage 2000"],manufacturer:"Dassault Aviation",country:"France",category:"military",difficulty:2,firstFlight:1978,search:"Dassault Mirage 2000 aircraft"},
+    {id:"su27",name:"Sukhoi Su-27",answers:["su27","su 27","sukhoi su27","sukhoi su 27","flanker"],manufacturer:"Sukhoi",country:"Russie",category:"military",difficulty:3,firstFlight:1977,search:"Sukhoi Su-27 aircraft"},
+    {id:"mig29",name:"MiG-29",answers:["mig29","mig 29","mig-29","fulcrum"],manufacturer:"Mikoyan",country:"Russie",category:"military",difficulty:3,firstFlight:1977,search:"Mikoyan MiG-29 aircraft"},
+    {id:"b52",name:"B-52 Stratofortress",answers:["b52","b 52","b52 stratofortress","b 52 stratofortress"],manufacturer:"Boeing",country:"États-Unis",category:"military",difficulty:2,firstFlight:1952,search:"Boeing B-52 Stratofortress aircraft"},
+    {id:"a400m",name:"Airbus A400M Atlas",answers:["a400m","airbus a400m","a400m atlas","atlas"],manufacturer:"Airbus",country:"Europe",category:"military",difficulty:2,firstFlight:2009,search:"Airbus A400M Atlas aircraft"},
+    {id:"c17",name:"C-17 Globemaster III",answers:["c17","c 17","globemaster","c17 globemaster","c 17 globemaster"],manufacturer:"Boeing",country:"États-Unis",category:"military",difficulty:2,firstFlight:1991,search:"Boeing C-17 Globemaster III aircraft"},
+    {id:"e3",name:"Boeing E-3 Sentry",answers:["e3","e 3","e3 sentry","e 3 sentry","awacs"],manufacturer:"Boeing",country:"États-Unis",category:"military",difficulty:3,firstFlight:1972,search:"Boeing E-3 Sentry aircraft"},
+    {id:"p8",name:"Boeing P-8 Poseidon",answers:["p8","p 8","p8 poseidon","p 8 poseidon","poseidon"],manufacturer:"Boeing",country:"États-Unis",category:"military",difficulty:3,firstFlight:2009,search:"Boeing P-8 Poseidon aircraft"},
+    {id:"sr71",name:"Lockheed SR-71 Blackbird",answers:["sr71","sr 71","blackbird","sr71 blackbird","sr 71 blackbird"],manufacturer:"Lockheed",country:"États-Unis",category:"historical",difficulty:2,firstFlight:1964,search:"Lockheed SR-71 Blackbird aircraft"},
+    {id:"spitfire",name:"Supermarine Spitfire",answers:["spitfire","supermarine spitfire"],manufacturer:"Supermarine",country:"Royaume-Uni",category:"historical",difficulty:2,firstFlight:1936,search:"Supermarine Spitfire aircraft"},
+    {id:"p51",name:"North American P-51 Mustang",answers:["p51","p 51","p51 mustang","p 51 mustang","mustang"],manufacturer:"North American Aviation",country:"États-Unis",category:"historical",difficulty:2,firstFlight:1940,search:"North American P-51 Mustang aircraft"},
+    {id:"savannah",name:"ICP Savannah S",answers:["savannah","savannah s","icp savannah","icp savannah s"],manufacturer:"ICP",country:"Italie",category:"ulm",difficulty:3,firstFlight:1996,search:"ICP Savannah S aircraft"},
+    {id:"v22",name:"Bell Boeing V-22 Osprey",answers:["v22","v 22","v22 osprey","v 22 osprey","osprey"],manufacturer:"Bell Boeing",country:"États-Unis",category:"military",difficulty:3,firstFlight:1989,search:"Bell Boeing V-22 Osprey"},
+    {id:"e2",name:"Northrop Grumman E-2 Hawkeye",answers:["e2","e 2","e2 hawkeye","e 2 hawkeye","hawkeye"],manufacturer:"Northrop Grumman",country:"États-Unis",category:"military",difficulty:3,firstFlight:1960,search:"E-2 Hawkeye aircraft"},
+    {id:"u2",name:"Lockheed U-2",answers:["u2","u 2","lockheed u2","lockheed u 2","dragon lady"],manufacturer:"Lockheed",country:"États-Unis",category:"military",difficulty:3,firstFlight:1955,search:"Lockheed U-2 aircraft"},
+    {id:"gripen",name:"Saab JAS 39 Gripen",answers:["gripen","jas 39","jas39","saab gripen","saab jas 39"],manufacturer:"Saab",country:"Suède",category:"military",difficulty:3,firstFlight:1988,search:"Saab JAS 39 Gripen aircraft"},
+    {id:"an124",name:"Antonov An-124 Ruslan",answers:["an124","an 124","antonov an124","antonov an 124","ruslan"],manufacturer:"Antonov",country:"Ukraine",category:"cargo",difficulty:3,firstFlight:1982,search:"Antonov An-124 aircraft"},
+    {id:"global7500",name:"Bombardier Global 7500",answers:["global 7500","global7500","bombardier global 7500"],manufacturer:"Bombardier",country:"Canada",category:"business",difficulty:3,firstFlight:2016,search:"Bombardier Global 7500 aircraft"},
+    {id:"visionjet",name:"Cirrus Vision Jet SF50",answers:["vision jet","cirrus vision jet","sf50","sf 50","vision jet sf50"],manufacturer:"Cirrus Aircraft",country:"États-Unis",category:"business",difficulty:3,firstFlight:2008,search:"Cirrus Vision Jet SF50 aircraft"},
+    {id:"belugaxl",name:"Airbus BelugaXL",answers:["belugaxl","beluga xl","airbus belugaxl","airbus beluga xl","beluga"],manufacturer:"Airbus",country:"Europe",category:"cargo",difficulty:2,firstFlight:2018,search:"Airbus BelugaXL aircraft"},
+    {id:"atr72",name:"ATR 72",answers:["atr72","atr 72"],manufacturer:"ATR",country:"France / Italie",category:"civil",difficulty:2,firstFlight:1988,search:"ATR 72 aircraft"},
+    {id:"e190",name:"Embraer E190",answers:["e190","e 190","embraer e190","embraer e 190"],manufacturer:"Embraer",country:"Brésil",category:"civil",difficulty:2,firstFlight:2004,search:"Embraer E190 aircraft"},
+    {id:"apache",name:"Boeing AH-64 Apache",answers:["apache","ah64","ah 64","ah64 apache","ah 64 apache"],manufacturer:"Boeing",country:"États-Unis",category:"helicopter",difficulty:1,firstFlight:1975,search:"AH-64 Apache helicopter"},
+    {id:"chinook",name:"Boeing CH-47 Chinook",answers:["chinook","ch47","ch 47","ch47 chinook","ch 47 chinook"],manufacturer:"Boeing",country:"États-Unis",category:"helicopter",difficulty:1,firstFlight:1961,search:"CH-47 Chinook helicopter"},
+    {"id": "a220", "name": "Airbus A220", "answers": ["Airbus A220", "a220", "c series", "bombardier cseries"], "manufacturer": "Airbus / Bombardier", "country": "Canada / Europe", "category": "civil", "difficulty": 2, "firstFlight": 2013, "search": "Airbus A220", "wiki": "Airbus A220"},
+    {"id": "a300", "name": "Airbus A300", "answers": ["Airbus A300", "a300"], "manufacturer": "Airbus", "country": "Europe", "category": "civil", "difficulty": 3, "firstFlight": 1972, "search": "Airbus A300", "wiki": "Airbus A300"},
+    {"id": "a310", "name": "Airbus A310", "answers": ["Airbus A310", "a310"], "manufacturer": "Airbus", "country": "Europe", "category": "civil", "difficulty": 3, "firstFlight": 1982, "search": "Airbus A310", "wiki": "Airbus A310"},
+    {"id": "a330", "name": "Airbus A330", "answers": ["Airbus A330", "a330"], "manufacturer": "Airbus", "country": "Europe", "category": "civil", "difficulty": 2, "firstFlight": 1992, "search": "Airbus A330", "wiki": "Airbus A330"},
+    {"id": "a340", "name": "Airbus A340", "answers": ["Airbus A340", "a340"], "manufacturer": "Airbus", "country": "Europe", "category": "civil", "difficulty": 2, "firstFlight": 1991, "search": "Airbus A340", "wiki": "Airbus A340"},
+    {"id": "b707", "name": "Boeing 707", "answers": ["Boeing 707", "b707", "707"], "manufacturer": "Boeing", "country": "États-Unis", "category": "historical", "difficulty": 3, "firstFlight": 1957, "search": "Boeing 707", "wiki": "Boeing 707"},
+    {"id": "b727", "name": "Boeing 727", "answers": ["Boeing 727", "b727", "727"], "manufacturer": "Boeing", "country": "États-Unis", "category": "civil", "difficulty": 3, "firstFlight": 1963, "search": "Boeing 727", "wiki": "Boeing 727"},
+    {"id": "b757", "name": "Boeing 757", "answers": ["Boeing 757", "b757", "757"], "manufacturer": "Boeing", "country": "États-Unis", "category": "civil", "difficulty": 2, "firstFlight": 1982, "search": "Boeing 757", "wiki": "Boeing 757"},
+    {"id": "b767", "name": "Boeing 767", "answers": ["Boeing 767", "b767", "767"], "manufacturer": "Boeing", "country": "États-Unis", "category": "civil", "difficulty": 2, "firstFlight": 1981, "search": "Boeing 767", "wiki": "Boeing 767"},
+    {"id": "md11", "name": "McDonnell Douglas MD-11", "answers": ["McDonnell Douglas MD-11", "md11", "md 11"], "manufacturer": "McDonnell Douglas", "country": "États-Unis", "category": "civil", "difficulty": 3, "firstFlight": 1990, "search": "McDonnell Douglas MD-11", "wiki": "McDonnell Douglas MD-11"},
+    {"id": "dc10", "name": "McDonnell Douglas DC-10", "answers": ["McDonnell Douglas DC-10", "dc10", "dc 10"], "manufacturer": "McDonnell Douglas", "country": "États-Unis", "category": "civil", "difficulty": 3, "firstFlight": 1970, "search": "McDonnell Douglas DC-10", "wiki": "McDonnell Douglas DC-10"},
+    {"id": "dc3", "name": "Douglas DC-3", "answers": ["Douglas DC-3", "dc3", "dc 3", "dakota"], "manufacturer": "Douglas", "country": "États-Unis", "category": "historical", "difficulty": 2, "firstFlight": 1935, "search": "Douglas DC-3", "wiki": "Douglas DC-3"},
+    {"id": "crj", "name": "Bombardier CRJ", "answers": ["Bombardier CRJ", "crj", "crj100", "crj200", "crj700", "crj900", "crj1000"], "manufacturer": "Bombardier", "country": "Canada", "category": "civil", "difficulty": 2, "firstFlight": 1991, "search": "Bombardier CRJ", "wiki": "Bombardier CRJ"},
+    {"id": "dash8", "name": "De Havilland Canada Dash 8", "answers": ["De Havilland Canada Dash 8", "dash8", "dash 8", "q400", "dhc8", "dhc 8"], "manufacturer": "De Havilland Canada", "country": "Canada", "category": "civil", "difficulty": 2, "firstFlight": 1983, "search": "De Havilland Canada Dash 8", "wiki": "De Havilland Canada Dash 8"},
+    {"id": "atr42", "name": "ATR 42", "answers": ["ATR 42", "atr42"], "manufacturer": "ATR", "country": "France / Italie", "category": "civil", "difficulty": 3, "firstFlight": 1984, "search": "ATR 42", "wiki": "ATR 42"},
+    {"id": "bae146", "name": "BAe 146 / Avro RJ", "answers": ["BAe 146 / Avro RJ", "bae146", "bae 146", "avro rj"], "manufacturer": "British Aerospace", "country": "Royaume-Uni", "category": "civil", "difficulty": 2, "firstFlight": 1981, "search": "British Aerospace 146", "wiki": "British Aerospace 146"},
+    {"id": "fokker100", "name": "Fokker 100", "answers": ["Fokker 100", "f100"], "manufacturer": "Fokker", "country": "Pays-Bas", "category": "civil", "difficulty": 3, "firstFlight": 1986, "search": "Fokker 100", "wiki": "Fokker 100"},
+    {"id": "cessna152", "name": "Cessna 152", "answers": ["Cessna 152", "c152", "cessna152"], "manufacturer": "Cessna", "country": "États-Unis", "category": "light", "difficulty": 2, "firstFlight": 1977, "search": "Cessna 152", "wiki": "Cessna 152"},
+    {"id": "pa28", "name": "Piper PA-28 Cherokee", "answers": ["Piper PA-28 Cherokee", "pa28", "pa 28", "piper cherokee", "cherokee"], "manufacturer": "Piper", "country": "États-Unis", "category": "light", "difficulty": 2, "firstFlight": 1960, "search": "Piper PA-28 Cherokee", "wiki": "Piper PA-28 Cherokee"},
+    {"id": "dr400", "name": "Robin DR400", "answers": ["Robin DR400", "dr400", "dr 400", "robin dr 400"], "manufacturer": "Robin", "country": "France", "category": "light", "difficulty": 2, "firstFlight": 1972, "search": "Robin DR400", "wiki": "Robin DR400"},
+    {"id": "da40", "name": "Diamond DA40", "answers": ["Diamond DA40", "da40", "da 40", "diamond star"], "manufacturer": "Diamond Aircraft", "country": "Autriche", "category": "light", "difficulty": 2, "firstFlight": 1997, "search": "Diamond DA40 Diamond Star", "wiki": "Diamond DA40 Diamond Star"},
+    {"id": "da42", "name": "Diamond DA42 Twin Star", "answers": ["Diamond DA42 Twin Star", "da42", "da 42", "twin star"], "manufacturer": "Diamond Aircraft", "country": "Autriche", "category": "light", "difficulty": 2, "firstFlight": 2002, "search": "Diamond DA42 Twin Star", "wiki": "Diamond DA42 Twin Star"},
+    {"id": "p2006t", "name": "Tecnam P2006T", "answers": ["Tecnam P2006T", "p2006t", "p 2006t"], "manufacturer": "Tecnam", "country": "Italie", "category": "light", "difficulty": 3, "firstFlight": 2007, "search": "Tecnam P2006T", "wiki": "Tecnam P2006T"},
+    {"id": "pmentor", "name": "Tecnam P-Mentor", "answers": ["Tecnam P-Mentor", "pmentor", "p mentor"], "manufacturer": "Tecnam", "country": "Italie", "category": "light", "difficulty": 3, "firstFlight": "—", "search": "Tecnam P-Mentor", "wiki": "Tecnam P-Mentor"},
+    {"id": "p2010", "name": "Tecnam P2010", "answers": ["Tecnam P2010", "p2010", "p 2010"], "manufacturer": "Tecnam", "country": "Italie", "category": "light", "difficulty": 3, "firstFlight": "—", "search": "Tecnam P2010", "wiki": "Tecnam P2010"},
+    {"id": "sonaca200", "name": "Sonaca 200", "answers": ["Sonaca 200", "s200", "sonaca200"], "manufacturer": "Sonaca Aircraft", "country": "Belgique", "category": "light", "difficulty": 3, "firstFlight": "—", "search": "Sonaca 200", "wiki": "Sonaca 200"},
+    {"id": "cap10", "name": "Mudry CAP 10", "answers": ["Mudry CAP 10", "cap10", "cap 10", "mudry cap10"], "manufacturer": "Mudry", "country": "France", "category": "light", "difficulty": 3, "firstFlight": 1968, "search": "CAP 10", "wiki": "CAP 10"},
+    {"id": "sr22", "name": "Cirrus SR22", "answers": ["Cirrus SR22", "sr22", "sr 22"], "manufacturer": "Cirrus Aircraft", "country": "États-Unis", "category": "light", "difficulty": 2, "firstFlight": "—", "search": "Cirrus SR22", "wiki": "Cirrus SR22"},
+    {"id": "pc24", "name": "Pilatus PC-24", "answers": ["Pilatus PC-24", "pc24", "pc 24"], "manufacturer": "Pilatus", "country": "Suisse", "category": "business", "difficulty": 2, "firstFlight": 2015, "search": "Pilatus PC-24", "wiki": "Pilatus PC-24"},
+    {"id": "kingair", "name": "Beechcraft King Air", "answers": ["Beechcraft King Air", "king air", "kingair", "beech king air"], "manufacturer": "Beechcraft", "country": "États-Unis", "category": "business", "difficulty": 2, "firstFlight": 1963, "search": "Beechcraft King Air", "wiki": "Beechcraft King Air"},
+    {"id": "tbm", "name": "Daher TBM", "answers": ["Daher TBM", "tbm", "tbm 700", "tbm 900", "tbm 930", "tbm 940", "tbm 960"], "manufacturer": "Daher / SOCATA", "country": "France", "category": "business", "difficulty": 2, "firstFlight": 1988, "search": "SOCATA TBM", "wiki": "SOCATA TBM"},
+    {"id": "f18", "name": "McDonnell Douglas F/A-18 Hornet", "answers": ["McDonnell Douglas F/A-18 Hornet", "f18", "fa18", "f a 18", "hornet"], "manufacturer": "McDonnell Douglas / Boeing", "country": "États-Unis", "category": "military", "difficulty": 2, "firstFlight": 1978, "search": "F/A-18 Hornet", "wiki": "F/A-18 Hornet"},
+    {"id": "f15", "name": "McDonnell Douglas F-15 Eagle", "answers": ["McDonnell Douglas F-15 Eagle", "f15", "f 15", "eagle"], "manufacturer": "McDonnell Douglas / Boeing", "country": "États-Unis", "category": "military", "difficulty": 2, "firstFlight": 1972, "search": "F-15 Eagle", "wiki": "F-15 Eagle"},
+    {"id": "f14", "name": "Grumman F-14 Tomcat", "answers": ["Grumman F-14 Tomcat", "f14", "f 14", "tomcat"], "manufacturer": "Grumman", "country": "États-Unis", "category": "military", "difficulty": 2, "firstFlight": 1970, "search": "F-14 Tomcat", "wiki": "F-14 Tomcat"},
+    {"id": "mirage3", "name": "Dassault Mirage III", "answers": ["Dassault Mirage III", "mirage iii", "mirage 3"], "manufacturer": "Dassault Aviation", "country": "France", "category": "military", "difficulty": 3, "firstFlight": 1956, "search": "Dassault Mirage III", "wiki": "Dassault Mirage III"},
+    {"id": "c5", "name": "Lockheed C-5 Galaxy", "answers": ["Lockheed C-5 Galaxy", "c5", "c 5", "galaxy"], "manufacturer": "Lockheed", "country": "États-Unis", "category": "military", "difficulty": 2, "firstFlight": 1968, "search": "Lockheed C-5 Galaxy", "wiki": "Lockheed C-5 Galaxy"},
+    {"id": "h145", "name": "Airbus Helicopters H145", "answers": ["Airbus Helicopters H145", "h145", "ec145", "bk117"], "manufacturer": "Airbus Helicopters", "country": "Europe", "category": "helicopter", "difficulty": 2, "firstFlight": "—", "search": "Airbus Helicopters H145", "wiki": "Airbus Helicopters H145"},
+    {"id": "h125", "name": "Airbus Helicopters H125 / AS350", "answers": ["Airbus Helicopters H125 / AS350", "h125", "as350", "ecureuil", "as 350"], "manufacturer": "Airbus Helicopters", "country": "France", "category": "helicopter", "difficulty": 2, "firstFlight": 1974, "search": "Eurocopter AS350 Ecureuil", "wiki": "Eurocopter AS350 Ecureuil"},
+    {"id": "r44", "name": "Robinson R44", "answers": ["Robinson R44", "r44", "r 44"], "manufacturer": "Robinson", "country": "États-Unis", "category": "helicopter", "difficulty": 2, "firstFlight": 1990, "search": "Robinson R44", "wiki": "Robinson R44"},
+    {"id": "bell206", "name": "Bell 206 JetRanger", "answers": ["Bell 206 JetRanger", "bell206", "206", "jetranger"], "manufacturer": "Bell", "country": "États-Unis", "category": "helicopter", "difficulty": 2, "firstFlight": 1966, "search": "Bell 206 JetRanger", "wiki": "Bell 206 JetRanger"},
+    {"id": "dash6", "name": "De Havilland Canada DHC-6 Twin Otter", "answers": ["De Havilland Canada DHC-6 Twin Otter", "dhc6", "dhc 6", "twin otter"], "manufacturer": "De Havilland Canada", "country": "Canada", "category": "light", "difficulty": 2, "firstFlight": 1965, "search": "DHC-6 Twin Otter", "wiki": "DHC-6 Twin Otter"},
+    {"id": "dornier228", "name": "Dornier 228", "answers": ["Dornier 228", "do228", "do 228", "d228"], "manufacturer": "Dornier", "country": "Allemagne", "category": "civil", "difficulty": 3, "firstFlight": 1981, "search": "Dornier 228", "wiki": "Dornier 228"},
+    {"id": "casa235", "name": "CASA CN-235", "answers": ["CASA CN-235", "cn235", "cn 235"], "manufacturer": "CASA / IPTN", "country": "Espagne / Indonésie", "category": "military", "difficulty": 3, "firstFlight": 1983, "search": "CASA CN-235", "wiki": "CASA CN-235"},
+    {"id": "c295", "name": "Airbus C295", "answers": ["Airbus C295", "c295", "c 295"], "manufacturer": "Airbus / CASA", "country": "Espagne", "category": "military", "difficulty": 3, "firstFlight": 1997, "search": "CASA C-295", "wiki": "CASA C-295"},
+    {"id": "stol701", "name": "Zenith STOL CH 701", "answers": ["Zenith STOL CH 701", "ch701", "ch 701", "zenith 701"], "manufacturer": "Zenith Aircraft", "country": "Canada / États-Unis", "category": "ulm", "difficulty": 3, "firstFlight": "—", "search": "Zenith STOL CH 701", "wiki": "Zenith STOL CH 701"},
+    {"id": "vl3", "name": "JMB VL3", "answers": ["JMB VL3", "vl3", "vl 3"], "manufacturer": "JMB Aircraft", "country": "Belgique / Tchéquie", "category": "ulm", "difficulty": 3, "firstFlight": "—", "search": "JMB VL3", "wiki": "JMB VL3"}
+  ];
+
+  const ENGLISH_ROWS = [
+    ["B1","vocabulary","Pourtant","However",["however"]],
+    ["B1","vocabulary","Améliorer","Improve",["improve","to improve"]],
+    ["B1","vocabulary","Éviter","Avoid",["avoid","to avoid"]],
+    ["B1","vocabulary","Probablement","Probably",["probably"]],
+    ["B1","vocabulary","Un conseil","Advice",["advice"]],
+    ["B1","expression","Ça dépend.","It depends.",["it depends"]],
+    ["B1","expression","C'est à toi de décider.","It's up to you.",["it's up to you","it is up to you"]],
+    ["B1","expression","J'ai hâte.","I'm looking forward to it.",["i'm looking forward to it","i am looking forward to it"]],
+    ["B1","expression","Peu importe.","Never mind.",["never mind"]],
+    ["B1","expression","Je vais trouver une solution.","I'll figure it out.",["i'll figure it out","i will figure it out"]],
+    ["B1","verb","To buy — past simple","Bought",["bought"]],
+    ["B1","verb","To teach — past simple","Taught",["taught"]],
+    ["B1","verb","To choose — past simple","Chose",["chose"]],
+    ["B1","verb","To go — past simple","Went",["went"]],
+    ["B1","verb","To think — past simple","Thought",["thought"]],
+    ["B1","phrasal","Abandonner","Give up",["give up"]],
+    ["B1","phrasal","Découvrir une information","Find out",["find out"]],
+    ["B1","phrasal","S'occuper de","Look after",["look after"]],
+    ["B1","phrasal","Se lever","Get up",["get up"]],
+    ["B1","phrasal","Chercher","Look for",["look for"]],
+    ["B1","grammar","I ___ to London yesterday.","went",["went"]],
+    ["B1","grammar","She has lived here ___ 2022.","since",["since"]],
+    ["B1","grammar","We have known him ___ five years.","for",["for"]],
+    ["B1","correction","Corrige : She don't like coffee.","She doesn't like coffee.",["she doesn't like coffee","she does not like coffee"]],
+    ["B1","correction","Corrige : I have seen him yesterday.","I saw him yesterday.",["i saw him yesterday"]],
+
+    ["B2","vocabulary","Néanmoins","Nevertheless",["nevertheless","nonetheless"]],
+    ["B2","vocabulary","Malgré","Despite",["despite"]],
+    ["B2","vocabulary","Fiable","Reliable",["reliable"]],
+    ["B2","vocabulary","Sensibilisation","Awareness",["awareness"]],
+    ["B2","vocabulary","Un inconvénient","A drawback",["a drawback","drawback"]],
+    ["B2","expression","Ça vaut le coup.","It's worth it.",["it's worth it","it is worth it"]],
+    ["B2","expression","Je n'en ai aucune idée.","I have no clue.",["i have no clue"]],
+    ["B2","expression","Pour autant que je sache…","As far as I know…",["as far as i know"]],
+    ["B2","expression","En fin de compte…","At the end of the day…",["at the end of the day"]],
+    ["B2","expression","Je ne le prends pas pour acquis.","I don't take it for granted.",["i don't take it for granted","i do not take it for granted"]],
+    ["B2","phrasal","Repousser une réunion","Put off",["put off"]],
+    ["B2","phrasal","Tomber sur quelqu'un par hasard","Run into",["run into","bump into"]],
+    ["B2","phrasal","Inventer une histoire","Make up",["make up"]],
+    ["B2","phrasal","Se renseigner / examiner","Look into",["look into"]],
+    ["B2","phrasal","Rattraper quelqu'un","Catch up with",["catch up with"]],
+    ["B2","grammar","I wish I ___ more time.","had",["had"]],
+    ["B2","grammar","If I had known, I ___ you.","would have told",["would have told"]],
+    ["B2","grammar","By next year, she ___ her degree.","will have finished",["will have finished"]],
+    ["B2","correction","Corrige : I'm used to wake up early.","I'm used to waking up early.",["i'm used to waking up early","i am used to waking up early"]],
+    ["B2","correction","Corrige : He suggested to go by train.","He suggested going by train.",["he suggested going by train"]],
+    ["B2","verb","To arise — past simple","Arose",["arose"]],
+    ["B2","verb","To seek — past simple","Sought",["sought"]],
+    ["B2","vocabulary","Atteindre un objectif","Achieve a goal",["achieve a goal","reach a goal"]],
+    ["B2","vocabulary","Accablant / difficile à gérer","Overwhelming",["overwhelming"]],
+    ["B2","vocabulary","Une amélioration importante","A significant improvement",["a significant improvement","significant improvement"]],
+
+    ["C1","vocabulary","Approfondi / minutieux","Thorough",["thorough","in depth","in-depth"]],
+    ["C1","vocabulary","Convaincant — un argument","Compelling",["compelling"]],
+    ["C1","vocabulary","Nuancé","Nuanced",["nuanced"]],
+    ["C1","vocabulary","Entraver","Hinder",["hinder","hamper"]],
+    ["C1","vocabulary","Susciter une réaction","Elicit",["elicit"]],
+    ["C1","expression","Cela va sans dire que…","It goes without saying that…",["it goes without saying that"]],
+    ["C1","expression","À toutes fins utiles…","For all intents and purposes…",["for all intents and purposes"]],
+    ["C1","expression","Quoi qu'il en soit…","Be that as it may…",["be that as it may"]],
+    ["C1","expression","Je suis partagé à ce sujet.","I'm torn about it.",["i'm torn about it","i am torn about it"]],
+    ["C1","expression","Avec le recul…","In hindsight…",["in hindsight"]],
+    ["C1","phrasal","Se rabattre sur","Fall back on",["fall back on"]],
+    ["C1","phrasal","Passer sous silence","Gloss over",["gloss over"]],
+    ["C1","phrasal","Être à la hauteur de","Live up to",["live up to"]],
+    ["C1","phrasal","Exclure une possibilité","Rule out",["rule out"]],
+    ["C1","phrasal","Découler de","Stem from",["stem from"]],
+    ["C1","grammar","Were I in your position, I ___ reconsider.","would",["would"]],
+    ["C1","grammar","Not only ___ late, but he forgot the files.","was he",["was he"]],
+    ["C1","grammar","No sooner had she left ___ he called.","than",["than"]],
+    ["C1","correction","Corrige : Despite of being tired, she continued.","Despite being tired, she continued.",["despite being tired she continued"]],
+    ["C1","correction","Corrige : The more you practise, the more easier it becomes.","The more you practise, the easier it becomes.",["the more you practise the easier it becomes","the more you practice the easier it becomes"]],
+    ["C1","vocabulary","Minutieux","Meticulous",["meticulous"]],
+    ["C1","vocabulary","Contre-productif","Counterproductive",["counterproductive"]],
+    ["C1","vocabulary","Une lacune","A shortcoming",["a shortcoming","shortcoming"]],
+    ["C1","vocabulary","Renforcer","Reinforce",["reinforce","strengthen"]],
+    ["C1","vocabulary","Largement répandu","Widespread",["widespread"]],
+
+    ["C2","vocabulary","Perspicace","Astute",["astute","insightful"]],
+    ["C2","vocabulary","Éphémère","Fleeting",["fleeting","transient","ephemeral"]],
+    ["C2","vocabulary","Omniprésent","Ubiquitous",["ubiquitous","pervasive"]],
+    ["C2","vocabulary","Équivoque","Equivocal",["equivocal","ambiguous"]],
+    ["C2","vocabulary","Réfuter","Rebut",["rebut","refute"]],
+    ["C2","vocabulary","Corroborer","Corroborate",["corroborate"]],
+    ["C2","vocabulary","Circonspect","Circumspect",["circumspect"]],
+    ["C2","vocabulary","Intrinsèquement","Inherently",["inherently","intrinsically"]],
+    ["C2","vocabulary","Irréfutable","Irrefutable",["irrefutable","indisputable"]],
+    ["C2","vocabulary","Tacite","Tacit",["tacit","implicit"]],
+    ["C2","expression","Sans vouloir minimiser…","Not to downplay…",["not to downplay"]],
+    ["C2","expression","Cela étant dit…","That being said…",["that being said","that said"]],
+    ["C2","expression","Faute d'un meilleur terme…","For want of a better term…",["for want of a better term"]],
+    ["C2","expression","À bien y réfléchir…","On reflection…",["on reflection","upon reflection"]],
+    ["C2","expression","Si tant est que ce soit vrai…","Assuming that is even true…",["assuming that is even true","assuming it is even true"]],
+    ["C2","phrasal","S'attarder sur","Dwell on",["dwell on","dwell upon"]],
+    ["C2","vocabulary","Éluder un problème","Sidestep",["sidestep"]],
+    ["C2","vocabulary","Une idée reçue","A misconception",["a misconception","misconception"]],
+    ["C2","vocabulary","Une distinction subtile","A subtle distinction",["a subtle distinction"]],
+    ["C2","vocabulary","Arbitraire","Arbitrary",["arbitrary"]],
+    ["C2","grammar","So compelling ___ his argument that nobody objected.","was",["was"]],
+    ["C2","grammar","Had it not been for her help, we ___ failed.","would have",["would have"]],
+    ["C2","grammar","Little ___ he know what was about to happen.","did",["did"]],
+    ["C2","correction","Corrige : Seldom I have seen such precision.","Seldom have I seen such precision.",["seldom have i seen such precision"]],
+    ["C2","correction","Corrige : Were he would reconsider, we could proceed.","Were he to reconsider, we could proceed.",["were he to reconsider we could proceed"]]
+  ];
+
+  const ENGLISH = ENGLISH_ROWS.map((row, i) => ({
+    id: "eng_" + i,
+    level: row[0],
+    category: row[1],
+    question: row[2],
+    answer: row[3],
+    answers: row[4]
+  }));
+
+  const STORAGE_KEY = "aerorecall_github_v2";
+  const DEFAULT_STATE = {
+    turn: 0,
+    sessions: 0,
+    questions: 0,
+    correctQuestions: 0,
+    failedQuestions: 0,
+    currentStreak: 0,
+    bestStreak: 0,
+    progress: {},
+    settings: {
+      englishLevel: "progressive",
+      airCategory: "all",
+      airDifficulty: "all"
+    },
+    celebratedAirLevels: []
+  };
+
+  let state = loadState();
+  let mode = null;
+  let currentItem = null;
+  let attemptsUsed = 0;
+  let hadErrorThisAppearance = false;
+  let locked = false;
+  let recentIds = [];
+  let questionToken = 0;
+  let hintStep = 0;
+  let pendingLevelTransition = null;
+  let session = freshSession();
+  const imageCache = new Map();
+
+  const $ = (id) => document.getElementById(id);
+
+  function freshSession(){
+    return {success:0, fail:0, streak:0, best:0};
+  }
+
+  function loadState(){
+    try{
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if(!parsed) return structuredCloneSafe(DEFAULT_STATE);
+      return {
+        ...structuredCloneSafe(DEFAULT_STATE),
+        ...parsed,
+        progress: parsed.progress || {},
+        settings: {...DEFAULT_STATE.settings, ...(parsed.settings || {})},
+        celebratedAirLevels: Array.isArray(parsed.celebratedAirLevels) ? parsed.celebratedAirLevels : []
+      };
+    }catch(e){
+      console.warn("Sauvegarde illisible, nouvelle progression créée.", e);
+      return structuredCloneSafe(DEFAULT_STATE);
+    }
+  }
+
+  function structuredCloneSafe(obj){
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function saveState(){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    renderHeaderAndHome();
+  }
+
+  function progressFor(id){
+    if(!state.progress[id]){
+      state.progress[id] = {
+        mastery:0,
+        consecutiveSuccesses:0,
+        totalSuccesses:0,
+        totalFailures:0,
+        totalAppearances:0,
+        nextReviewTurn:null,
+        mastered:false,
+        lastSeenTurn:null,
+        lastFailureTurn:null
+      };
+    }
+    return state.progress[id];
+  }
+
+  function normalize(value){
+    return String(value ?? "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g,"")
+      .replace(/[’‘`´]/g,"'")
+      .replace(/[–—-]/g," ")
+      .replace(/[.,!?;:()[\]{}"]/g,"")
+      .replace(/\s+/g," ")
+      .trim();
+  }
+
+  function compactAircraftName(value){
+    return normalize(value)
+      .replace(/\b(dassault|airbus|boeing|lockheed martin|lockheed|northrop grumman|northrop|gulfstream|pilatus|sukhoi|mikoyan|supermarine|antonov|bombardier|cirrus|embraer|saab|bell|fairchild republic|fairchild|general dynamics|north american aviation|north american|aerospatiale|bac|atr|icp)\b/g," ")
+      .replace(/\s+/g," ")
+      .trim();
+  }
+
+  function isCorrectAnswer(value){
+    if(!currentItem) return false;
+    const target = normalize(value);
+    const accepted = currentItem.answers || [];
+
+    if(accepted.some(a => normalize(a) === target)
+      || normalize(currentItem.answer || currentItem.name) === target){
+      return true;
+    }
+
+    // Pour l'aéronautique, on accepte aussi le modèle sans constructeur
+    // (ex. "Rafale" pour "Dassault Rafale"), mais pas une réponse vague.
+    if(mode === "aircraft"){
+      const compactTarget = compactAircraftName(target);
+      const candidates = [currentItem.name, ...accepted].map(compactAircraftName);
+      if(compactTarget.length >= 2 && candidates.includes(compactTarget)) return true;
+    }
+
+    return false;
+  }
+
+  function airPool(){
+    let pool = AIRCRAFT.filter(item => {
+      const catOk = state.settings.airCategory === "all" || item.category === state.settings.airCategory;
+      const difOk = state.settings.airDifficulty === "all" || String(item.difficulty) === String(state.settings.airDifficulty);
+      return catOk && difOk;
+    });
+    const all=pool.length?pool:AIRCRAFT;const usable=all.filter(x=>!unavailableImages.has(x.id));return usable.length?usable:all;
+  }
+
+  function unlockedEnglishLevels(){
+    const levels = ["B1","B2","C1","C2"];
+    let maxIndex = 0;
+    for(let i=0;i<levels.length-1;i++){
+      const items = ENGLISH.filter(x => x.level === levels[i]);
+      const mastered = items.filter(x => progressFor(x.id).mastered).length;
+      if(items.length && mastered / items.length >= .70) maxIndex = i + 1;
+      else break;
+    }
+    return levels.slice(0, maxIndex + 1);
+  }
+
+  function englishPool(){
+    if(state.settings.englishLevel !== "progressive"){
+      const exact = ENGLISH.filter(x => x.level === state.settings.englishLevel);
+      return exact.length ? exact : ENGLISH;
+    }
+    const unlocked = unlockedEnglishLevels();
+    return ENGLISH.filter(x => unlocked.includes(x.level));
+  }
+
+  function candidateScore(item){
+    const p = progressFor(item.id);
+    let score = Math.random() * 15;
+
+    if(p.nextReviewTurn !== null && p.nextReviewTurn <= state.turn) score += 150;
+    if(p.lastFailureTurn !== null && state.turn - p.lastFailureTurn <= 5) score += 100;
+    if(p.mastery > 0 && !p.mastered) score += 60;
+    if(p.totalAppearances === 0) score += 40;
+    if(!p.mastered) score += 18;
+    if(p.mastered) score += 3;
+
+    const recentIndex = recentIds.indexOf(item.id);
+    if(recentIndex !== -1 && !(p.nextReviewTurn !== null && p.nextReviewTurn <= state.turn)){
+      score -= (recentIndex === 0 ? 120 : 65);
+    }
+    return score;
+  }
+
+  function selectNextItem(){
+    const pool = mode === "aircraft" ? airPool() : englishPool();
+    return [...pool].sort((a,b) => candidateScore(b) - candidateScore(a))[0];
+  }
+
+  function setActiveView(id){
+    ["homeView","gameView","statsView","roadmapView","schoolView"].forEach(viewId => $(viewId).classList.toggle("active", viewId === id));
+  }
+
+  function showHome(){
+    mode = null;
+    locked = true;
+    $("hintBtn").classList.add("hidden");
+    $("hintPanel").classList.add("hidden");
+    $("levelModal").classList.add("hidden");
+    setActiveView("homeView");
+    renderHeaderAndHome();
+  }
+
+  function startGame(nextMode){
+    mode = nextMode;
+    if(nextMode==="aircraft")unavailableImages.clear();
+    session = freshSession();
+    state.sessions += 1;
+    locked = false;
+    setActiveView("gameView");
+
+    if(mode === "aircraft"){
+      $("gameEyebrow").textContent = "Aéronautique";
+      $("gameTitle").textContent = "Reconnaissance d'aéronefs";
+      $("hintBtn").classList.add("hidden");
+      $("hintPanel").classList.add("hidden");
+    }else{
+      $("gameEyebrow").textContent = "Apprentissage adaptatif";
+      $("gameTitle").textContent = "Anglais B1 → C2";
+      $("hintBtn").classList.remove("hidden");
+    }
+
+    renderFilters();
+    renderSession();
+    saveState();
+    nextQuestion();
+  }
+
+  function renderFilters(){
+    const root = $("filters");
+    if(mode === "aircraft"){
+      root.innerHTML = `
+        <select id="airCat">
+          <option value="all">Tous les appareils</option>
+          <option value="civil">Civil</option>
+          <option value="military">Militaire</option>
+          <option value="business">Affaires</option>
+          <option value="cargo">Cargo</option>
+          <option value="helicopter">Hélicoptères</option>
+          <option value="light">Avions légers</option>
+          <option value="historical">Historique</option>
+          <option value="ulm">ULM</option>
+        </select>
+        <select id="airDif">
+          <option value="all">Toutes difficultés</option>
+          <option value="1">Débutant</option>
+          <option value="2">Intermédiaire</option>
+          <option value="3">Avancé</option>
+        </select>`;
+      $("airCat").value = state.settings.airCategory;
+      $("airDif").value = state.settings.airDifficulty;
+      $("airCat").addEventListener("change", e => {
+        state.settings.airCategory = e.target.value;
+        saveState();
+        nextQuestion();
+      });
+      $("airDif").addEventListener("change", e => {
+        state.settings.airDifficulty = e.target.value;
+        saveState();
+        nextQuestion();
+      });
+    }else{
+      root.innerHTML = `
+        <select id="engLevel">
+          <option value="progressive">Progressif B1 → C2</option>
+          <option value="B1">B1</option>
+          <option value="B2">B2</option>
+          <option value="C1">C1</option>
+          <option value="C2">C2</option>
+        </select>`;
+      $("engLevel").value = state.settings.englishLevel;
+      $("engLevel").addEventListener("change", e => {
+        state.settings.englishLevel = e.target.value;
+        saveState();
+        nextQuestion();
+      });
+    }
+  }
+
+  async function nextQuestion(){
+    if(!mode) return;
+    const token = ++questionToken;
+    locked = false;
+    attemptsUsed = 0;
+    hadErrorThisAppearance = false;
+    hintStep = 0;
+    $("hintPanel").classList.add("hidden");
+    currentItem = selectNextItem();
+
+    const p = progressFor(currentItem.id);
+    p.totalAppearances += 1;
+    p.lastSeenTurn = state.turn;
+
+    recentIds.unshift(currentItem.id);
+    recentIds = recentIds.slice(0, 4);
+
+    $("questionChip").textContent = "Question " + (state.turn + 1);
+    $("feedback").className = "feedback";
+    $("feedback").textContent = "3 tentatives disponibles";
+    $("factBox").classList.add("hidden");
+    $("factBox").innerHTML = "";
+    $("answerInput").value = "";
+    $("answerInput").disabled = false;
+    $("validateBtn").disabled = false;
+
+    renderMastery();
+
+    if(mode === "aircraft"){
+      $("levelChip").textContent = "Niveau " + currentItem.difficulty;
+      $("questionType").textContent = "Reconnaissance visuelle";
+      $("promptText").textContent = "Quel est cet appareil ?";
+      $("photoActions").classList.remove("hidden");
+      await renderAircraftImage(currentItem, token);
+    }else{
+      $("mediaBox").classList.add("hidden");
+      $("photoActions").classList.add("hidden");
+      $("levelChip").textContent = currentItem.level;
+      $("questionType").textContent = englishCategoryLabel(currentItem.category);
+      $("promptText").textContent = currentItem.question;
+    }
+
+    saveState();
+    setTimeout(() => $("answerInput").focus(), 80);
+  }
+
+  function englishCategoryLabel(category){
+    const labels = {
+      vocabulary:"Vocabulaire",
+      expression:"Expression",
+      verb:"Conjugaison",
+      phrasal:"Phrasal verb",
+      grammar:"Grammaire",
+      correction:"Correction"
+    };
+    return labels[category] || "Anglais";
+  }
+
+  // Several genuine photographs per model from Commons; verify the model in the file metadata.
+  const curatedPhotoFiles={a330:["File:Airbus A330 Front View.jpg"],cessna152:["File:Cessna 152 091.jpg","File:Cessna 152 Aircraft.jpg"],pmentor:["File:Keiheuvel Tecnam P-Mentor OO-KYM 01.jpg","File:Keiheuvel Tecnam P-Mentor OO-KYM 02.jpg","File:Tecnam P-Mentor (LV-KJX, cn 1009) (07-29-2023).jpg"]};
+  const imagePosition=new Map(),unavailableImages=new Set();
+  function photoFromPage(page,score=0){
+    const info=page.imageinfo?.[0],meta=info?.extmetadata||{};
+    if(!info?.thumburl||!String(info.mime||"").startsWith("image/"))return null;
+    const licence=stripHtml(meta.LicenseShortName?.value||"");
+    const artist=stripHtml(meta.Artist?.value||"")||"Wikimedia Commons";
+    if(!licence||(!/CC|public domain|PD|GFDL|no restrictions/i.test(licence)))return null;
+    return {url:info.thumburl,credit:artist+" · "+licence,source:info.descriptionurl||("https://commons.wikimedia.org/wiki/"+encodeURIComponent(page.title)),title:page.title,quality:score};
+  }
+  async function commonsQuery(params){
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);
+    try{const res=await fetch("https://commons.wikimedia.org/w/api.php?"+new URLSearchParams({...params,prop:"imageinfo",iiprop:"url|size|mime|extmetadata",iiurlwidth:"1200",format:"json",origin:"*"}),{signal:controller.signal});if(!res.ok)return [];return Object.values((await res.json()).query?.pages||{});}catch{return [];}finally{clearTimeout(timer);}
+  }
+  async function fetchCommonsImages(item){
+    if(imageCache.has(item.id)&&imageCache.get(item.id).length)return imageCache.get(item.id);
+    const base=item.wiki||item.search.replace(/\s+aircraft$/i,"").replace(/\s+helicopter$/i,"");
+    const keys=[item.name,...item.answers].flatMap(v=>[normalize(v),compactAircraftName(v)]).filter(k=>k.length>=3&&!/^\d+$/.test(k));
+    const query='"'+base+'" filetype:bitmap';
+    const jobs=[commonsQuery({action:"query",generator:"search",gsrnamespace:"6",gsrlimit:"35",gsrsearch:query}),commonsQuery({action:"query",generator:"search",gsrnamespace:"6",gsrlimit:"35",gsrsearch:base+" aircraft filetype:bitmap"})];
+    if(curatedPhotoFiles[item.id])jobs.unshift(commonsQuery({action:"query",titles:curatedPhotoFiles[item.id].join("|")}));
+    const checked=await Promise.all(jobs);
+    const all=[];
+    checked.forEach((pages,g)=>pages.forEach(page=>{
+      const info=page.imageinfo?.[0],meta=info?.extmetadata||{};
+      const title=String(page.title||"");const text=normalize(title+" "+stripHtml(meta.ImageDescription?.value||""))+" "+compactAircraftName(title+" "+stripHtml(meta.ImageDescription?.value||""));
+      if(/cockpit|cabin|interior|engine close|instrument panel|seat|logo|drawing|diagram|model kit|scale model|map|livery design|wreckage|crash|schematic/i.test(title))return;
+      const curated=g===0&&!!curatedPhotoFiles[item.id];
+      if(!curated&&!keys.some(k=>text.includes(k)))return;
+      if(!info||info.width<750||info.height<350||!(/\.jpe?g$|\.png$|\.webp$/i.test(title)))return;
+      const photo=photoFromPage(page,(curated?25:0)+(/side|flight|flying|landing|takeoff/i.test(title)?6:0)+(info.width>=1600?2:0));if(photo)all.push(photo);
+    }));
+    // For an exact model page, use Wikipedia's lead photo as a second way to find Commons images.
+    if(all.length<3){
+      try{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6000);let imageName;try{
+        const res=await fetch("https://en.wikipedia.org/w/api.php?"+new URLSearchParams({action:"query",titles:item.wiki||item.name,redirects:"1",prop:"pageimages",piprop:"name",format:"json",origin:"*"}),{signal:controller.signal});if(res.ok){const data=await res.json();imageName=Object.values(data.query?.pages||{})[0]?.pageimage;}
+      }finally{clearTimeout(timer);}
+      if(imageName){const pages=await commonsQuery({action:"query",titles:"File:"+imageName});for(const p of pages){const photo=photoFromPage(p,7);if(photo)all.push(photo);}}}catch{}
+    }
+    const unique=[...new Map(all.sort((a,b)=>a.quality-b.quality).map(a=>[a.url,a])).values()].sort((a,b)=>b.quality-a.quality).slice(0,20);
+    if(unique.length)imageCache.set(item.id,unique);
+    return unique;
+  }
+  async function renderAircraftImage(item,token,alternate=false){
+    const box=$("mediaBox"),img=$("aircraftImg"),status=$("imageStatus"),credit=$("imageCredit");
+    box.classList.remove("hidden");img.classList.add("hidden");credit.classList.add("hidden");status.classList.remove("hidden");status.textContent="Chargement de la photographie…";img.removeAttribute("src");
+    $("changePhotoBtn").disabled=true;$("skipPhotoBtn").classList.add("hidden");
+    $("answerInput").disabled=true;$("validateBtn").disabled=true;
+    const valid=()=>token===questionToken&&mode==="aircraft"&&currentItem?.id===item.id&&!locked;
+    const fail=()=>{if(!valid())return;status.textContent="Photo indisponible. Passe sans perdre de point ou réessaie.";status.classList.remove("hidden");$("skipPhotoBtn").classList.remove("hidden");$("changePhotoBtn").disabled=false;};
+    try{
+      const photos=await fetchCommonsImages(item);if(!valid())return;
+      if(!photos.length){fail();return;}
+      let index=imagePosition.has(item.id)?(imagePosition.get(item.id)+1)%photos.length:Math.floor(Math.random()*photos.length);
+      let tried=0;
+      const load=()=>{if(!valid())return;if(tried++>=Math.min(photos.length,6)){fail();return;}const photo=photos[index];imagePosition.set(item.id,index);
+        img.onload=()=>{if(!valid())return;img.classList.remove("hidden");status.classList.add("hidden");credit.innerHTML="";const a=document.createElement("a");a.href=photo.source;a.target="_blank";a.rel="noopener noreferrer";a.textContent=photo.credit+" · source";credit.appendChild(a);credit.classList.remove("hidden");$("answerInput").disabled=false;$("validateBtn").disabled=false;$("changePhotoBtn").disabled=false;};
+        img.onerror=()=>{index=(index+1)%photos.length;load();};img.src=photo.url;};
+      load();
+    }catch{fail();}
+  }
+
+  function stripHtml(s){
+    const div = document.createElement("div");
+    div.innerHTML = s;
+    return (div.textContent || div.innerText || "").trim().slice(0, 120);
+  }
+
+  function renderMastery(){
+    if(!currentItem) return;
+    const p = progressFor(currentItem.id);
+    $("masteryLabel").textContent = p.mastered ? "MAÎTRISÉ" : `Maîtrise ${p.mastery}/5`;
+    $("masteryDots").innerHTML = "";
+    for(let i=0;i<5;i++){
+      const dot = document.createElement("span");
+      dot.className = "dot" + (i < p.mastery ? " on" : "");
+      $("masteryDots").appendChild(dot);
+    }
+  }
+
+  function registerWrongAttempt(){
+    if(locked || !currentItem) return;
+
+    attemptsUsed += 1;
+    hadErrorThisAppearance = true;
+    const p = progressFor(currentItem.id);
+
+    // Une seule mauvaise tentative suffit à casser la série.
+    p.mastery = 0;
+    p.consecutiveSuccesses = 0;
+    p.mastered = false;
+    p.lastFailureTurn = state.turn;
+
+    renderMastery();
+
+    const remaining = 3 - attemptsUsed;
+    $("questionCard").classList.remove("shake");
+    void $("questionCard").offsetWidth;
+    $("questionCard").classList.add("shake");
+
+    if(remaining > 0){
+      $("feedback").className = "feedback bad";
+      $("feedback").textContent = `Mauvaise réponse — encore ${remaining} tentative${remaining > 1 ? "s" : ""}. La série de cet élément repart de zéro.`;
+      $("answerInput").select();
+      saveState();
+      return;
+    }
+
+    p.totalFailures += 1;
+    p.nextReviewTurn = state.turn + 3;
+    state.failedQuestions += 1;
+    state.currentStreak = 0;
+    session.fail += 1;
+    session.streak = 0;
+    finishAppearance(false);
+  }
+
+
+  function airLevelItems(level){
+    return AIRCRAFT.filter(item => item.difficulty === level);
+  }
+
+  function isAirLevelComplete(level){
+    const items = airLevelItems(level);
+    return items.length > 0 && items.every(item => progressFor(item.id).mastered);
+  }
+
+  function maybeCelebrateAirLevel(level){
+    if(mode !== "aircraft" || !isAirLevelComplete(level)) return false;
+    if(state.celebratedAirLevels.includes(level)) return false;
+
+    state.celebratedAirLevels.push(level);
+    const nextLevel = level < 3 ? level + 1 : null;
+    pendingLevelTransition = nextLevel;
+
+    $("levelModalTitle").textContent = `Niveau ${level} maîtrisé !`;
+    $("levelModalText").textContent = nextLevel
+      ? `Félicitations : tu as obtenu 5 pastilles sur tous les appareils du niveau ${level}. Tu peux maintenant passer directement au niveau ${nextLevel}.`
+      : `Félicitations : tu as maîtrisé tous les appareils du niveau avancé. La révision longue durée continuera à les faire revenir occasionnellement.`;
+
+    $("levelNextBtn").textContent = nextLevel ? `Passer au niveau ${nextLevel}` : "Continuer les révisions";
+    $("levelModal").classList.remove("hidden");
+    saveState();
+    return true;
+  }
+
+  function registerCorrect(){
+    if(locked || !currentItem) return;
+    const p = progressFor(currentItem.id);
+
+    p.totalSuccesses += 1;
+    p.consecutiveSuccesses += 1;
+    p.mastery = Math.min(5, p.mastery + 1);
+    p.mastered = p.mastery >= 5;
+    p.nextReviewTurn = state.turn + (p.mastered ? 30 : 7);
+
+    state.correctQuestions += 1;
+    state.currentStreak += 1;
+    state.bestStreak = Math.max(state.bestStreak, state.currentStreak);
+
+    session.success += 1;
+    session.streak += 1;
+    session.best = Math.max(session.best, session.streak);
+
+    finishAppearance(true);
+  }
+
+  function finishAppearance(correct){
+    locked = true;
+    state.turn += 1;
+    state.questions += 1;
+    $("answerInput").disabled = true;
+    $("validateBtn").disabled = true;
+
+    if(correct){
+      $("feedback").className = "feedback good";
+      $("feedback").textContent = `✓ Bonne réponse — ${progressFor(currentItem.id).mastery}/5 pastilles.`;
+    }else{
+      $("feedback").className = "feedback bad";
+      $("feedback").textContent = `Réponse correcte : ${currentItem.answer || currentItem.name}`;
+    }
+
+    showFactBox();
+    renderMastery();
+    renderSession();
+    saveState();
+
+    const finishedDifficulty = mode === "aircraft" ? currentItem.difficulty : null;
+    const finishedToken=questionToken, finishedMode=mode;
+
+    setTimeout(() => {
+      if(!mode||mode!==finishedMode||questionToken!==finishedToken) return;
+
+      // Après une réussite qui termine un niveau, on interrompt la suite
+      // pour proposer explicitement le passage au niveau suivant.
+      if(correct && finishedDifficulty && maybeCelebrateAirLevel(finishedDifficulty)){
+        return;
+      }
+
+      nextQuestion();
+    }, correct ? 1150 : 7000);
+  }
+
+  function showFactBox(){
+    const box = $("factBox");
+    if(mode === "aircraft"){
+      box.innerHTML = `
+        <strong>${escapeHtml(currentItem.name)}</strong><br>
+        Constructeur : ${escapeHtml(currentItem.manufacturer)}<br>
+        Pays : ${escapeHtml(currentItem.country)}<br>
+        Premier vol : ${escapeHtml(currentItem.firstFlight)}
+      `;
+    }else{
+      box.innerHTML = `
+        <strong>${escapeHtml(currentItem.answer)}</strong><br>
+        Niveau : ${escapeHtml(currentItem.level)} · ${escapeHtml(englishCategoryLabel(currentItem.category))}
+      `;
+    }
+    box.classList.remove("hidden");
+  }
+
+  function escapeHtml(value){
+    return String(value)
+      .replaceAll("&","&amp;")
+      .replaceAll("<","&lt;")
+      .replaceAll(">","&gt;")
+      .replaceAll('"',"&quot;")
+      .replaceAll("'","&#039;");
+  }
+
+
+  function maskEnglishAnswer(answer, revealCount){
+    return answer.split(/\s+/).map(word => {
+      const clean = word.replace(/[^\p{L}']/gu,"");
+      if(!clean) return word;
+      const visible = Math.min(revealCount, clean.length);
+      return clean.slice(0, visible) + "•".repeat(Math.max(0, clean.length - visible));
+    }).join(" ");
+  }
+
+  function buildHint(){
+    if(mode !== "english" || !currentItem) return "";
+    const answer = String(currentItem.answer);
+    const words = answer.trim().split(/\s+/);
+
+    if(hintStep === 1){
+      if(currentItem.category === "grammar"){
+        return `Indice grammatical : regarde bien le temps, l'inversion ou la structure imposée par la phrase. La réponse contient ${words.length} mot${words.length > 1 ? "s" : ""}.`;
+      }
+      if(currentItem.category === "correction"){
+        return `Repère d'abord la partie grammaticalement incorrecte. La phrase corrigée contient ${words.length} mot${words.length > 1 ? "s" : ""}.`;
+      }
+      return `La réponse commence par « ${answer.trim().charAt(0).toUpperCase()} » et contient ${words.length} mot${words.length > 1 ? "s" : ""}.`;
+    }
+
+    if(hintStep === 2){
+      return `Forme partiellement révélée : ${maskEnglishAnswer(answer, 1)}`;
+    }
+
+    return `Indice renforcé : ${maskEnglishAnswer(answer, 2)}`;
+  }
+
+  function showHint(){
+    if(mode !== "english" || !currentItem || locked) return;
+    hintStep = Math.min(3, hintStep + 1);
+    $("hintText").textContent = buildHint();
+    $("hintPanel").classList.remove("hidden");
+  }
+
+  function renderSession(){
+    $("sessionSuccess").textContent = session.success;
+    $("sessionFail").textContent = session.fail;
+    $("sessionStreak").textContent = session.streak;
+    $("sessionBest").textContent = session.best;
+  }
+
+  function masteredCount(items){
+    return items.filter(item => progressFor(item.id).mastered).length;
+  }
+
+  function percent(items){
+    return items.length ? Math.round(masteredCount(items) / items.length * 100) : 0;
+  }
+
+  function renderHeaderAndHome(){ if($("airCountLabel")) $("airCountLabel").textContent=AIRCRAFT.length+" appareils à reconnaître sur différentes photographies."; }
+
+  function showStats(){
+    mode = null;
+    locked = true;
+    $("hintBtn").classList.add("hidden");
+    $("hintPanel").classList.add("hidden");
+    $("levelModal").classList.add("hidden");
+    setActiveView("statsView");
+
+    $("statsQuestions").textContent = state.questions;
+    const completed = state.correctQuestions + state.failedQuestions;
+    $("statsAccuracy").textContent = completed ? Math.round(state.correctQuestions / completed * 100) + "%" : "—";
+    $("statsAir").textContent = masteredCount(AIRCRAFT) + "/" + AIRCRAFT.length;
+    $("statsEng").textContent = masteredCount(ENGLISH) + "/" + ENGLISH.length;
+
+    $("levelStats").innerHTML = ["B1","B2","C1","C2"].map(level => {
+      const items = ENGLISH.filter(x => x.level === level);
+      const mastered = masteredCount(items);
+      const pct = items.length ? Math.round(mastered / items.length * 100) : 0;
+      return `<div class="level-box"><span>${level}</span><br><strong>${mastered}/${items.length}</strong><div class="progress" style="margin-top:9px"><div style="width:${pct}%"></div></div></div>`;
+    }).join("");
+
+    const ranked = [...AIRCRAFT, ...ENGLISH]
+      .map(item => {
+        const p = progressFor(item.id);
+        const total = p.totalSuccesses + p.totalFailures;
+        return {item, p, total, rate: total ? p.totalSuccesses / total : 1};
+      })
+      .filter(x => x.total > 0)
+      .sort((a,b) => (a.rate - b.rate) || (b.total - a.total))
+      .slice(0, 8);
+
+    $("difficultyList").innerHTML = ranked.length
+      ? ranked.map(x => `<div class="difficulty-item"><span>${escapeHtml(x.item.name || x.item.question)}</span><strong>${Math.round(x.rate*100)}%</strong></div>`).join("")
+      : `<div class="note">Pas encore assez de données pour établir un classement.</div>`;
+  }
+
+
+  $("hintBtn").addEventListener("click", showHint);
+
+  $("levelStayBtn").addEventListener("click", () => {
+    $("levelModal").classList.add("hidden");
+    pendingLevelTransition = null;
+    if(mode) nextQuestion();
+  });
+
+  $("levelNextBtn").addEventListener("click", () => {
+    $("levelModal").classList.add("hidden");
+    if(mode !== "aircraft"){
+      if(mode) nextQuestion();
+      return;
+    }
+
+    if(pendingLevelTransition){
+      state.settings.airDifficulty = String(pendingLevelTransition);
+      renderFilters();
+      saveState();
+    }
+    pendingLevelTransition = null;
+    if(mode) nextQuestion();
+  });
+
+  $("answerForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if(locked) return;
+    const value = $("answerInput").value.trim();
+    if(!value) return;
+    if(isCorrectAnswer(value)) registerCorrect();
+    else registerWrongAttempt();
+  });
+
+  $("changePhotoBtn").addEventListener("click",()=>{if(mode==="aircraft"&&currentItem&&!locked)renderAircraftImage(currentItem,++questionToken,true);});
+  $("skipPhotoBtn").addEventListener("click",()=>{if(mode==="aircraft"&&currentItem&&!locked){const p=progressFor(currentItem.id);p.totalAppearances=Math.max(0,p.totalAppearances-1);unavailableImages.add(currentItem.id);nextQuestion();}});
+  $("dontKnowBtn").addEventListener("click", () => {
+    if(locked) return;
+    // Passe directement au troisième échec.
+    attemptsUsed = 2;
+    registerWrongAttempt();
+  });
+
+  $("startAirBtn").addEventListener("click", () => startGame("aircraft"));
+  $("startEngBtn").addEventListener("click", () => startGame("english"));
+  $("backBtn").addEventListener("click", showHome);
+  $("brandBtn").addEventListener("click", showHome);
+  $("statsBackBtn").addEventListener("click", showHome);
+
+  $("resetBtn").addEventListener("click", () => {
+    const ok = confirm("Réinitialiser toute ta progression AeroRecall sur ce navigateur ?");
+    if(!ok) return;
+    localStorage.removeItem(STORAGE_KEY);
+    state = structuredCloneSafe(DEFAULT_STATE);
+    renderHeaderAndHome();
+    showStats();
+  });
+
+  const treeNodes=[{"id": "pcsi", "row": 1, "col": 5, "span": 6, "type": "common", "date": "2026–2027", "age": "17–18 ans", "title": "PCSI 2026–2027", "summary": "Première année de prépa", "duration": "1 année scolaire", "cost": "Selon établissement", "award": "60 ECTS visés", "mode": "Présentiel", "admission": "Poursuivre la PCSI et valider l’année.", "plus": "Socle scientifique et préparation aux sélections.", "minus": "Charge de travail élevée.", "links": [], "status": "En cours"}, {"id": "bia", "row": 2, "col": 1, "span": 3, "type": "achieved", "date": "Acquis", "age": "Avant 18 ans", "title": "BIA mention Bien", "summary": "Acquis", "duration": "Déjà réalisé", "cost": "Déjà engagé", "award": "BIA mention Bien", "mode": "Déjà réalisé", "admission": "Acquis.", "plus": "Connaissances aéronautiques.", "minus": "Ne remplace pas une licence professionnelle.", "links": [], "status": "Validé"}, {"id": "ulm", "row": 2, "col": 4, "span": 3, "type": "achieved", "date": "Acquis", "age": "Avant 18 ans", "title": "Licence de pilote ULM", "summary": "Acquise", "duration": "Déjà réalisé", "cost": "Déjà engagé", "award": "Licence de pilote ULM", "mode": "Pratique", "admission": "Acquise.", "plus": "Expérience concrète du pilotage.", "minus": "Ne vaut pas CPL ou ATPL.", "links": [], "status": "Validé"}, {"id": "ects", "row": 2, "col": 7, "span": 4, "type": "degree", "date": "Juin 2027", "age": "18 ans", "title": "Validation des 60 ECTS", "summary": "Fin de PCSI", "duration": "À la fin de l’année", "cost": "Sans coût distinct identifié", "award": "60 ECTS sous réserve de reconnaissance", "mode": "Présentiel", "admission": "Validation de l’année et justificatif de l’établissement.", "plus": "Facilite les candidatures.", "minus": "Reconnaissance non automatique pour une L2 informatique.", "links": [], "status": "En cours"}, {"id": "medical", "row": 2, "col": 11, "span": 4, "type": "private", "date": "Été 2027", "age": "18 ans", "title": "Classe 1 médicale", "summary": "Obtention", "duration": "Selon rendez-vous", "cost": "Devis du centre habilité", "award": "Certificat d’aptitude médicale classe 1", "mode": "Présentiel", "admission": "Évaluation par un centre/médecin habilité selon réglementation.", "plus": "Prérequis de la formation et de la carrière.", "minus": "Aptitude à maintenir et décision médicale individuelle.", "links": [["EASA — réglementation des licences", "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no"]], "status": "À faire"}, {"id": "selection", "row": 3, "col": 1, "span": 8, "type": "common", "date": "2027", "age": "18–19 ans", "title": "Concours et sélections", "summary": "Selon résultats et admissibilité", "duration": "Selon calendrier", "cost": "Selon programme", "award": "Accès potentiel à une formation pilote", "mode": "Sélections selon modalités", "admission": "Respecter les critères des concours et campagnes.", "plus": "Voies prioritaires envisagées.", "minus": "Sélections compétitives.", "links": [], "status": "À faire"}, {"id": "alternatives", "row": 3, "col": 9, "span": 6, "type": "common", "date": "Été 2027", "age": "18 ans", "title": "Poursuite d’études ou projet privé", "summary": "Trois choix possibles", "duration": "Variable", "cost": "Selon choix", "award": "Selon parcours", "mode": "Variable", "admission": "Selon admission, financement et aptitude.", "plus": "Plusieurs voies restent ouvertes.", "minus": "Chaque calendrier est à confirmer.", "links": [], "status": "À faire"}, {"id": "enac", "row": 4, "col": 1, "span": 2, "type": "priority", "date": "Concours 2027", "age": "18 ans", "title": "ENAC EPL/S 2027", "summary": "Inscriptions jusqu’au 28 janv. 2027", "duration": "≈ 24 mois", "cost": "Concours 2027 : 190 € ; autres frais à vérifier", "award": "Grade de licence et qualifications pilote selon validation", "mode": "Présentiel", "admission": "60 ECTS scientifiques ; âge >16 et <23 au 1er janvier ; UE/EEE ; obligations nationales ; classe 1 à l’entrée.", "plus": "Voie nationale ; grade de licence.", "minus": "Concours sélectif.", "links": [["ENAC — concours EPL/S 2027", "https://concours.enac.fr/concours/id/13648"], ["ENAC — formation EPL", "https://www.enac.fr/fr/epl-eleve-pilote-de-ligne"], ["ENAC — grade de licence", "https://formations.enac.fr/fr/formations/feuilleter-le-catalogue/sciences-technologies-sante-STS/diplome-vise-niveau-bac-3-grade-licence-RD/pilote-de-ligne-epl-113352.html"]], "status": "À faire"}, {"id": "af", "row": 4, "col": 3, "span": 2, "type": "priority", "date": "Campagne à confirmer", "age": "18–19 ans", "title": "Cadets Air France", "summary": "Sélection commune AF / Transavia", "duration": "24 mois (campagne 2026)", "cost": "Formation prise en charge (référence campagne 2026)", "award": "Qualifications pilote et poste selon réussite du cursus", "mode": "Présentiel", "admission": "Première année validée de prépa parmi les voies d’accès ; vérifier tous critères de la future campagne.", "plus": "Formation financée dans la campagne de référence.", "minus": "Sélection, affectation selon besoins et campagne 2027 non confirmée.", "links": [["Air France — filière pilote cadet", "https://corporate.airfrance.com/fr/pilote-de-ligne"], ["Air France — campagne 2026", "https://corporate.airfrance.com/fr/actualites/devenez-pilote-la-campagne-de-recrutement-du-programme-cadets-air-france-est-ouverte"]], "status": "À faire"}, {"id": "transavia", "row": 4, "col": 5, "span": 2, "type": "priority", "date": "Campagne à confirmer", "age": "18–19 ans", "title": "Cadets Transavia", "summary": "Même sélection que Air France", "duration": "24 mois (campagne 2026)", "cost": "Formation prise en charge (référence campagne 2026)", "award": "Qualifications pilote et affectation éventuelle Transavia", "mode": "Présentiel", "admission": "Sélection Air France/Transavia commune ; critères futurs à vérifier.", "plus": "Voie cadets avec éventuelle affectation Transavia.", "minus": "Impossible de choisir l’affectation dans le dispositif actuel.", "links": [["Air France — filière pilote cadet", "https://corporate.airfrance.com/fr/pilote-de-ligne"], ["Air France — campagne 2026", "https://corporate.airfrance.com/fr/actualites/devenez-pilote-la-campagne-de-recrutement-du-programme-cadets-air-france-est-ouverte"]], "status": "À faire"}, {"id": "othercadets", "row": 4, "col": 7, "span": 2, "type": "priority", "date": "2027+", "age": "18–19 ans", "title": "Autres programmes cadets", "summary": "Selon ouvertures", "duration": "Selon compagnie", "cost": "Selon programme", "award": "Selon programme", "mode": "Selon programme", "admission": "Éligibilité, niveau d’anglais et sélection propres à chaque opérateur.", "plus": "Élargit les chances.", "minus": "Financement et conditions hétérogènes ; aucun programme supplémentaire présumé.", "links": [], "status": "À faire"}, {"id": "prepa2", "row": 4, "col": 9, "span": 2, "type": "degree", "date": "2027–2028", "age": "18–19 ans", "title": "Deuxième année de prépa", "summary": "Poursuite des études", "duration": "1 année scolaire", "cost": "Selon établissement", "award": "ECTS selon validation", "mode": "Présentiel", "admission": "Passage en deuxième année selon décision de l’établissement.", "plus": "Consolide les acquis scientifiques.", "minus": "Repousse l’entrée en formation pilote et ne garantit pas de diplôme.", "links": [], "status": "À faire"}, {"id": "mermozsep", "row": 4, "col": 11, "span": 2, "type": "private", "date": "Sept. 2027", "age": "18 ans", "title": "Mermoz Academy", "summary": "Rentrée septembre envisagée", "duration": "≥ 24 mois · fin estimée sept. 2029", "cost": "119 700 € · ONISEP 2026 (Tours) ; devis à demander", "award": "Qualifications professionnelles ; RNCP niveau 6 indiqué par ONISEP", "mode": "Présentiel · temps plein", "admission": "17 ans minimum ; bac scientifique conseillé ; classe 1 ; maths, physique, électricité ; anglais ; entretien.", "plus": "Entrée directe après PCSI.", "minus": "Coût ; rentrée septembre 2027 non confirmée ; emploi non garanti.", "links": [["Mermoz — ATP intégré", "https://www.mermoz-academy.com/formations/pilote-de-ligne-atp-integre/"], ["ONISEP — référence tarif 2026", "https://kiosque.onisep.fr/ressources/structures-enseignement/centre-val-de-loire/indre-et-loire/mermoz-academy/pilote-de-ligne-air-transport-pilot-licence-atpl-avion-et-helicoptere"]], "status": "À faire"}, {"id": "aus", "row": 4, "col": 13, "span": 2, "type": "australia", "date": "Juil. 2027 – janv. 2028", "age": "18–19 ans", "title": "Australie · Brisbane", "summary": "6 mois • aérodrome • anglais C1 • études à distance • concours / sélections", "duration": "6 mois", "cost": "Visa 417 : 840 AUD (tarif consulté) ; budget séjour à établir", "award": "Expérience et objectif C1 ; diplôme à distance selon validation", "mode": "Immersion présentielle / cours à distance", "admission": "Visa et droit au travail, emploi à trouver. Les cours d’un organisme étranger à distance sont exemptés de la limite d’études locale selon Home Affairs ; vérifier les conditions et examens.", "plus": "Anglais, expérience aéronautique, préparation aux sélections.", "minus": "Financement, emploi et niveau C1 non garantis ; compatibilité travail/études à vérifier.", "links": [["Australie — visa Working Holiday 417", "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417/first-working-holiday-417"], ["Conditions de travail et d’études", "https://immi.homeaffairs.gov.au/what-we-do/whm-program/specified-work-conditions"]], "status": "À faire"}, {"id": "mermozfeb", "row": 5, "col": 11, "span": 4, "type": "private", "date": "Fév. 2028", "age": "19 ans", "title": "Mermoz Academy – février 2028", "summary": "Après le séjour à Brisbane", "duration": "≥ 24 mois · fin estimée fév. 2030", "cost": "119 700 € · ONISEP 2026 (Tours) ; devis à demander", "award": "Qualifications professionnelles ; RNCP niveau 6 indiqué par ONISEP", "mode": "Présentiel · temps plein", "admission": "17 ans minimum ; classe 1 ; anglais ; tests scientifiques ; entretien ; session à confirmer.", "plus": "6 mois d'immersion en anglais avant formation.", "minus": "Session février 2028 à confirmer ; entrée plus tardive.", "links": [["Mermoz — ATP intégré", "https://www.mermoz-academy.com/formations/pilote-de-ligne-atp-integre/"], ["ONISEP — référence tarif 2026", "https://kiosque.onisep.fr/ressources/structures-enseignement/centre-val-de-loire/indre-et-loire/mermoz-academy/pilote-de-ligne-air-transport-pilot-licence-atpl-avion-et-helicoptere"]], "status": "À faire"}, {"id": "atpl", "row": 6, "col": 4, "span": 8, "type": "common", "date": "2027–2030+", "age": "18–21 ans", "title": "Formation ATPL intégrée", "summary": "ENAC / Cadets / Mermoz selon admission", "duration": "≈ 24 mois selon filière", "cost": "Variable : selon voie choisie", "award": "ATPL théorique + licences/qualifications selon cursus", "mode": "Principalement présentiel", "admission": "Admission ENAC, Cadets ou Mermoz ; classe 1.", "plus": "Cursus professionnel structuré.", "minus": "Charge de travail ; échec et coûts selon filière.", "links": [["ENAC — formation EPL", "https://www.enac.fr/fr/epl-eleve-pilote-de-ligne"], ["Air France — filière pilote cadet", "https://corporate.airfrance.com/fr/pilote-de-ligne"], ["Mermoz — ATP intégré", "https://www.mermoz-academy.com/formations/pilote-de-ligne-atp-integre/"]], "status": "À faire"}, {"id": "qualifs", "row": 7, "col": 5, "span": 6, "type": "common", "date": "2029–2030+", "age": "20–22 ans", "title": "Obtention des qualifications professionnelles", "summary": "Fin de formation initiale", "duration": "Selon cursus", "cost": "Inclus ou non selon cursus", "award": "CPL(A), IR multi-moteur, MCC et ATPL théorique selon cursus", "mode": "Présentiel / examens", "admission": "Réussir examens et tests ; aptitude classe 1.", "plus": "Permet de candidater aux postes selon conditions.", "minus": "Qualification de type selon poste.", "links": [["ENAC — formation EPL", "https://www.enac.fr/fr/epl-eleve-pilote-de-ligne"], ["Mermoz — ATP intégré", "https://www.mermoz-academy.com/formations/pilote-de-ligne-atp-integre/"], ["EASA — réglementation des licences", "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no"]], "status": "À faire"}, {"id": "applications", "row": 8, "col": 5, "span": 6, "type": "common", "date": "2029–2031+", "age": "20–23 ans", "title": "Candidatures auprès des compagnies aériennes", "summary": "Candidatures dès fin de formation ; DEUG en parallèle dès rentrée disponible", "duration": "Variable", "cost": "Frais de déplacements / sélections variables", "award": "Aucun diplôme supplémentaire", "mode": "Sélections selon compagnie", "admission": "Qualifications pilote ; classe 1 ; critères compagnies.", "plus": "Candidatures en parallèle du DEUG.", "minus": "Délais de recrutement non garantis.", "links": [["Air France — filière pilote cadet", "https://corporate.airfrance.com/fr/pilote-de-ligne"]], "status": "À faire"}, {"id": "fd", "row": 9, "col": 1, "span": 4, "type": "private", "date": "Après cursus pilote · option de sécurité", "age": "20–23 ans, indicatif", "title": "Formation Flight Dispatcher ENAC", "summary": "Titre professionnel niveau 5", "duration": "15 semaines + stage ≥ 4 semaines (page ENAC)", "cost": "4 740 € · session de référence ; hors logement", "award": "RNCP niveau 5 · titre professionnel", "mode": "Présentiel Toulouse + stage", "admission": "Bac ; anglais ; sélection ENAC ; calendrier et critères futurs à confirmer.", "plus": "Qualification opérations aériennes ; possibilité de reconversion.", "minus": "Présentiel ; coût ; compatibilité avec entretiens pilote.", "links": [["ENAC — Flight Dispatcher", "https://www.enac.fr/fr/flight-dispatcher"], ["ENAC — tarif de la session de référence", "https://concours.enac.fr/calendrier/concours/13612?langue=fr"]], "status": "À faire"}, {"id": "job", "row": 9, "col": 6, "span": 4, "type": "goal", "date": "Après recrutement", "age": "20–23 ans, indicatif", "title": "Embauche comme pilote", "summary": "Poursuite du parcours pilote", "duration": "Selon recrutement", "cost": "Selon contrat", "award": "Officier pilote de ligne selon poste", "mode": "Activité professionnelle", "admission": "Réussite des sélections et qualifications exigées.", "plus": "Entrée dans le métier visé.", "minus": "Aptitude et emploi non garantis.", "links": [["Air France — filière pilote cadet", "https://corporate.airfrance.com/fr/pilote-de-ligne"]], "status": "À faire"}, {"id": "deug", "row": 9, "col": 11, "span": 4, "type": "degree", "date": "Dès fin Mermoz · première rentrée disponible", "age": "20–23 ans (indicatif)", "title": "DEUG informatique à distance", "summary": "Paris 8 — L2 envisagée", "duration": "1 an si L2 directe ; sinon parcours plus long", "cost": "966 €/an · référence 2026–2027", "award": "DEUG informatique · bac+2 / 120 ECTS", "mode": "Distanciel · examens à confirmer", "admission": "Dossier Paris 8 IED ; équivalence des 60 ECTS PCSI ; admission L2 ; validation 60 ECTS supplémentaires ; délivrance du DEUG à confirmer.", "plus": "Diplôme indépendant de l’aptitude médicale ; début pendant attente d’emploi ; poursuite possible en compagnie.", "minus": "Rentrée universitaire ; admission directe non garantie ; rythme à adapter.", "links": [["Université Paris 8 — IED informatique", "https://ied.univ-paris8.fr/?licence-informatique="]], "status": "À faire"}, {"id": "dispatcher", "row": 10, "col": 1, "span": 3, "type": "safety", "date": "Reconversion", "age": "Selon situation", "title": "Flight Dispatcher", "summary": "Sécurité professionnelle", "duration": "Selon recrutement", "cost": "Selon qualifications requises", "award": "Titre de niveau 5 si formation validée", "mode": "Activité professionnelle", "admission": "Compétences et sélection de l’employeur.", "plus": "Seconde voie liée aux opérations aériennes.", "minus": "Recrutement non garanti et qualification à vérifier.", "links": [["ENAC — Flight Dispatcher", "https://www.enac.fr/fr/flight-dispatcher"], ["ENAC — tarif de la session de référence", "https://concours.enac.fr/calendrier/concours/13612?langue=fr"]], "status": "À faire"}, {"id": "parallel", "row": 10, "col": 4, "span": 4, "type": "degree", "date": "Dès embauche", "age": "Selon recrutement", "title": "Poursuite du DEUG en compagnie", "summary": "Si embauché avant la fin du diplôme", "duration": "Selon avancement du DEUG", "cost": "966 €/an · repère 2026–2027", "award": "DEUG informatique · bac+2", "mode": "Distanciel", "admission": "Inscription IED ; planning de vol ; examens ; rythme compatible.", "plus": "Conserver l’objectif de diplôme sans retarder le poste pilote.", "minus": "Charge de travail ; calendrier des examens.", "links": [["Université Paris 8 — IED informatique", "https://ied.univ-paris8.fr/?licence-informatique="]], "status": "À faire"}, {"id": "instructor", "row": 10, "col": 12, "span": 3, "type": "safety", "date": "Reconversion", "age": "Selon situation", "title": "Instruction théorique / simulateur", "summary": "Sécurité professionnelle", "duration": "Selon qualification visée", "cost": "Selon organisme", "award": "Qualifications éventuelles selon poste", "mode": "Présentiel / simulateur", "admission": "Expertise, qualifications ou autorisations et aptitude requises selon le poste.", "plus": "Transmission de l’expérience aéronautique.", "minus": "Accès non automatique après perte de classe 1.", "links": [["EASA — réglementation des licences", "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no"]], "status": "À faire"}, {"id": "captain", "row": 11, "col": 8, "span": 4, "type": "goal", "date": "À terme", "age": "Selon expérience", "title": "Évolution vers commandant de bord", "summary": "Progression en compagnie", "duration": "Selon expérience et compagnie", "cost": "Selon employeur", "award": "Fonction commandant de bord", "mode": "Activité / formation compagnie", "admission": "Expérience ; qualifications réglementaires ; sélection compagnie.", "plus": "Évolution au sein de la compagnie.", "minus": "Dépend de l’expérience et des besoins.", "links": [["EASA — réglementation des licences", "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no"]], "status": "À faire"}];
+  const allTreeData=Object.fromEntries(treeNodes.map(n=>[n.id,n]));
+  // Only key decisions are visible; subordinate milestones remain in the dropdown.
+  const lightTree=[
+    {id:"pcsi",title:"PCSI",subtitle:"2026–2027",row:1,col:4,span:4,kind:"main"},
+    {id:"enac",title:"ENAC EPL/S",subtitle:"Concours 2027",row:2,col:1,span:2,kind:"select"},
+    {id:"cadets",title:"Cadets",subtitle:"Air France · Transavia · autres",row:2,col:3,span:2,kind:"select"},
+    {id:"prepa2",title:"Deuxième année de prépa",subtitle:"2027–2028",row:2,col:5,span:2,kind:"backup"},
+    {id:"mermozsep",title:"Mermoz Academy",subtitle:"Septembre 2027",row:2,col:7,span:2,kind:"private"},
+    {id:"aus",title:"Australie",subtitle:"6 mois à Brisbane",row:2,col:9,span:2,kind:"aus"},
+    {id:"mermozfeb",title:"Mermoz Academy",subtitle:"Février 2028",row:3,col:9,span:2,kind:"private"},
+    {id:"atpl",title:"Formation pilote · ATPL intégré",subtitle:"Qualifications professionnelles",row:4,col:3,span:6,kind:"main"},
+    {id:"applications",title:"Recherche d’emploi pilote",subtitle:"Candidatures compagnies",row:5,col:3,span:6,kind:"main"},
+    {id:"fd",title:"Flight Dispatcher",subtitle:"Sécurité · option ENAC",row:6,col:1,span:3,kind:"safety"},
+    {id:"job",title:"Embauche comme pilote",subtitle:"Après recrutement",row:6,col:4,span:4,kind:"goal"},
+    {id:"deug",title:"DEUG informatique",subtitle:"Sécurité · dès fin Mermoz",row:6,col:8,span:3,kind:"safety"},
+    {id:"reconversion",title:"Reconversion",subtitle:"Si nécessaire",row:7,col:1,span:3,kind:"backup"},
+    {id:"parallel",title:"Poursuivre le DEUG",subtitle:"Si embauché en compagnie",row:7,col:8,span:3,kind:"backup"},
+    {id:"captain",title:"Commandant de bord",subtitle:"Évolution de carrière",row:7,col:4,span:4,kind:"goal"}
+  ];
+  const lightEdges=[["pcsi","enac"],["pcsi","cadets"],["pcsi","prepa2"],["pcsi","mermozsep"],["pcsi","aus"],["aus","mermozfeb"],["enac","atpl"],["cadets","atpl"],["prepa2","atpl","conditional"],["mermozsep","atpl"],["mermozfeb","atpl"],["atpl","applications"],["applications","fd","optional"],["applications","job"],["applications","deug","optional"],["fd","reconversion","conditional"],["job","reconversion","conditional"],["job","captain"],["job","parallel","optional"],["deug","parallel","optional"]];
+  const routeKey="aerorecall_roadmap_selected_v1";
+  const statuses=["À faire","En cours","Validé","Abandonné"];
+  let routeState={selected:"pcsi",progress:{}}, lightOpen=null;
+  try{const x=JSON.parse(localStorage.getItem(routeKey)||"null");if(x&&x.progress&&typeof x.progress==="object"){for(const n of treeNodes)if(statuses.includes(x.progress[n.id]))routeState.progress[n.id]=x.progress[n.id];}}catch(e){}
+  function getTreeStatus(n){return routeState.progress[n.id]||n.status;}
+  function routeSave(){try{localStorage.setItem(routeKey,JSON.stringify(routeState));return true;}catch(e){return false;}}
+  function routeUpdateProgress(){}
+  function drawTreeLinks(){
+    if(!$("roadmapView").classList.contains("active"))return;
+    const board=$("treeBoard"),svg=$("treeLinks"),bounds=board.getBoundingClientRect();
+    svg.setAttribute("viewBox","0 0 "+bounds.width+" "+bounds.height);
+    svg.innerHTML=lightEdges.map(([a,b,kind])=>{
+      const from=$("tree-"+a).getBoundingClientRect(),to=$("tree-"+b).getBoundingClientRect();
+      let x1=from.left+from.width/2-bounds.left,y1=from.bottom-bounds.top,x2=to.left+to.width/2-bounds.left,y2=to.top-bounds.top;
+      const diff=lightTree.find(n=>n.id===b).row-lightTree.find(n=>n.id===a).row;
+      let mid=diff>1?y2-14:(y1+y2)/2;
+      const d="M "+x1+" "+y1+" V "+mid+" H "+x2+" V "+y2;
+      return '<path d="'+d+'" fill="none" stroke="#b6c4d0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" '+(kind?'stroke-dasharray="4 4"':'')+'/>';
+    }).join("");
+  }
+  function statusSelect(n){return '<select data-status-for="'+n.id+'" aria-label="Avancement : '+n.title+'">'+statuses.map(s=>'<option '+(s===getTreeStatus(n)?'selected':'')+'>'+s+'</option>').join("")+'</select>';}
+  function statusRow(n){return '<div class="light-tree-status"><span>Avancement</span>'+statusSelect(n)+'</div>';}
+  function treeFields(n){return '<div class="light-tree-meta">'+[["Date · âge",n.date+" · "+n.age],["Durée",n.duration],["Coût",n.cost],["Modalités",n.mode]].map(([k,v])=>'<div class="light-tree-field"><small>'+k+'</small><p>'+v+'</p></div>').join("")+'</div>';}
+  function keywordLines(value){return '<ul>'+String(value).replace(/\.\s+(?=[A-ZÀ-Ü])/g,'; ').split(';').map(x=>x.trim()).filter(Boolean).map(x=>'<li>'+escapeHtml(x.replace(/\.$/,''))+'</li>').join('')+'</ul>';}
+  function infoAccordion(n,withStatus=true){
+    return (withStatus?statusRow(n):"")+treeFields(n)+'<details open><summary>Prérequis</summary>'+keywordLines(n.admission)+'</details><details open><summary>Diplôme / qualifications</summary>'+keywordLines(n.award)+'</details><details><summary>Avantages / limites</summary><b>Avantages</b>'+keywordLines(n.plus)+'<b>Limites</b>'+keywordLines(n.minus)+'</details>'+(n.links.length?'<details><summary>Liens utiles</summary>'+n.links.map(([label,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>').join("")+'</details>':"");
+  }
+  function relatedAccordion(id){const n=allTreeData[id];return '<details><summary>'+n.title+'</summary>'+infoAccordion(n)+'</details>';}
+  function treePanelDetails(id){
+    if(id==="pcsi"){
+      const n=allTreeData.pcsi;
+      return statusRow(n)+treeFields(n)+'<details open><summary>Mes acquis et démarches</summary>'+["bia","ulm","ects","medical"].map(k=>{const x=allTreeData[k];return '<div class="light-tree-acquired"><b>'+x.title+'<small>'+x.summary+'</small></b>'+statusSelect(x)+'</div>';}).join("")+'</details><details><summary>Conditions et objectifs de la PCSI</summary><p>'+n.admission+'</p><p>'+n.award+'</p><p>'+n.plus+' '+n.minus+'</p></details>';
+    }
+    if(id==="cadets")return '<p class="light-tree-note">Air France et Transavia partagent actuellement une sélection ; l’affectation dépend des besoins.</p>'+["af","transavia","othercadets"].map(relatedAccordion).join("");
+    if(id==="reconversion")return ["dispatcher","instructor"].map(relatedAccordion).join("");
+    if(id==="atpl")return infoAccordion(allTreeData.atpl)+relatedAccordion("qualifs");
+    if(id==="aus")return statusRow(allTreeData.aus)+treeFields(allTreeData.aus)+'<details open><summary>Objectifs des six mois</summary><p>• Emploi dans un aérodrome<br>• Anglais C1<br>• Études à distance<br>• Préparation des concours et sélections</p></details><details><summary>Prérequis : visa, travail et études</summary><p>'+allTreeData.aus.admission+'</p></details><details><summary>Avantages, limites et liens</summary><p>'+allTreeData.aus.plus+'</p><p>'+allTreeData.aus.minus+'</p>'+allTreeData.aus.links.map(([l,u])=>'<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+l+' ↗</a>').join("")+'</details>';
+    return infoAccordion(allTreeData[id]);
+  }
+  function placeTreePanel(){
+    if(!lightOpen)return;
+    const board=$("treeBoard"),panel=$("treeDetail"),scroll=$("treeScroll"),target=$("tree-"+lightOpen),b=board.getBoundingClientRect(),t=target.getBoundingClientRect();
+    const available=Math.min(410,scroll.clientWidth-24);
+    panel.style.width=Math.max(220,available)+"px";
+    const pw=panel.offsetWidth,ph=panel.offsetHeight;
+    let x=t.left-b.left+t.width/2-pw/2;
+    x=Math.max(scroll.scrollLeft+8,Math.min(x,scroll.scrollLeft+scroll.clientWidth-pw-8));
+    x=Math.max(8,Math.min(x,b.width-pw-8));
+    let y=t.bottom-b.top+8;
+    if(y+ph>b.height-8&&t.top-b.top-ph-8>8)y=t.top-b.top-ph-8;
+    panel.style.left=x+"px";panel.style.top=y+"px";
+  }
+  function treeClose(restore=false){if(!lightOpen)return;const id=lightOpen;lightOpen=null;$("treeDetail").hidden=true;$("tree-"+id).setAttribute("aria-expanded","false");if(restore)$("tree-"+id).focus();}
+  function treeSelect(id){
+    if(id==="aus"){treeClose();openAustralia();return;}
+    if(lightOpen===id){treeClose();return;}
+    treeClose();const n=lightTree.find(x=>x.id===id);if(!n)return;
+    lightOpen=id;routeState.selected=id;routeSave();
+    const panel=$("treeDetail");
+    panel.innerHTML='<div class="light-tree-panel-head"><div><h3>'+n.title+'</h3><p>'+n.subtitle+'</p></div><button type="button" class="light-tree-close" id="treeCloseBtn" aria-label="Fermer">×</button></div>'+treePanelDetails(id);
+    panel.hidden=false;$("tree-"+id).setAttribute("aria-expanded","true");
+    $("treeCloseBtn").addEventListener("click",()=>treeClose(true));
+    panel.addEventListener("toggle",placeTreePanel,true);
+    panel.onchange=e=>{const key=e.target.dataset.statusFor;if(!key||!allTreeData[key])return;routeState.progress[key]=e.target.value;const b=$("tree-"+key);if(b)b.dataset.status=e.target.value;routeUpdateProgress();if(!routeSave())panel.insertAdjacentHTML("beforeend",'<p class="light-tree-note">Sauvegarde locale indisponible.</p>');};
+    placeTreePanel();
+  }
+  function treeRender(){
+    const board=$("treeBoard");
+    if(!board.querySelector(".light-tree-node"))lightTree.forEach(n=>{
+      const b=document.createElement("button");b.type="button";b.id="tree-"+n.id;b.className="light-tree-node";b.dataset.kind=n.kind;b.dataset.status=allTreeData[n.id]?getTreeStatus(allTreeData[n.id]):"";b.style.gridRow=n.row;b.style.gridColumn=n.col+" / span "+n.span;
+      b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls","treeDetail");b.innerHTML='<span class="node-caret" aria-hidden="true">⌄</span><strong>'+n.title+'</strong><small>'+n.subtitle+'</small>';b.addEventListener("click",()=>treeSelect(n.id));board.appendChild(b);
+    });
+    treeClose();routeUpdateProgress();requestAnimationFrame(drawTreeLinks);
+  }
+  $("treeResetBtn").addEventListener("click",()=>{treeClose();$("treeScroll").scrollLeft=0;});
+  document.addEventListener("keydown",e=>{if(e.key!=="Escape"||$("ausProjectDialog").open)return;if(lightOpen)treeClose(true);else if($("lightTreeShell").classList.contains("expanded-tree"))setTreeExpanded(false);});
+  document.addEventListener("click",e=>{if(lightOpen&&!$("treeDetail").contains(e.target)&&!e.target.closest(".light-tree-node"))treeClose();});
+  $("startRouteBtn").addEventListener("click",()=>{mode=null;locked=true;$("levelModal").classList.add("hidden");setActiveView("roadmapView");treeRender();window.scrollTo(0,0);});
+  $("routeBackBtn").addEventListener("click",()=>{treeClose();setTreeExpanded(false);showHome();});
+  window.addEventListener("resize",()=>{drawTreeLinks();placeTreePanel();});
+  $("treeScroll").addEventListener("scroll",()=>{if(lightOpen)placeTreePanel();});
+  if(typeof ResizeObserver!=="undefined")new ResizeObserver(drawTreeLinks).observe($("treeBoard"));
+  routeUpdateProgress();
+
+  function setTreeExpanded(on){treeClose();$("lightTreeShell").classList.toggle("expanded-tree",on);document.body.classList.toggle("tree-expanded",on);$("treeExpandBtn").textContent=on?"Quitter le plein écran ×":"Arbre en plein écran ⤢";$("treeScroll").scrollLeft=0;requestAnimationFrame(drawTreeLinks);}
+  $("treeExpandBtn").addEventListener("click",()=>setTreeExpanded(!$("lightTreeShell").classList.contains("expanded-tree")));
+  const AUS_KEY="aerorecall_aus_project_v1";let ausState={};try{ausState=JSON.parse(localStorage.getItem(AUS_KEY)||"{}")||{};}catch{}
+  function openAustralia(){const dialog=$("ausProjectDialog");$("ausStatus").value=getTreeStatus(allTreeData.aus);dialog.querySelectorAll("input[data-aus]").forEach(input=>input.checked=!!ausState[input.dataset.aus]);if(!dialog.open)dialog.showModal();}
+  $("ausClose").addEventListener("click",()=>$("ausProjectDialog").close());
+  $("ausStatus").addEventListener("change",e=>{routeState.progress.aus=e.target.value;const b=$("tree-aus");if(b)b.dataset.status=e.target.value;routeSave();});
+  $("ausProjectDialog").addEventListener("change",e=>{if(e.target.matches("input[data-aus]")){ausState[e.target.dataset.aus]=e.target.checked;try{localStorage.setItem(AUS_KEY,JSON.stringify(ausState));}catch{}}});
+  $("ausProjectDialog").addEventListener("click",e=>{if(e.target===$("ausProjectDialog")){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
+  const schoolQuestions={"mermoz": [{"ask": "En quelle année l’école à l’origine de Mermoz Academy a-t-elle été fondée ?", "correct": "1957", "wrong": ["1949", "1968", "1985"], "expl": "24 avril 1957.", "url": "https://www.mermoz-academy.com/lacademy-mermoz/"}, {"ask": "Qui a fondé l’école ?", "correct": "André Ramondo", "wrong": ["Jean Mermoz", "Antoine de Saint-Exupéry", "Max Hymans"], "expl": "André Ramondo était un compagnon de Jean Mermoz.", "url": "https://www.mermoz-academy.com/lacademy-mermoz/"}, {"ask": "De quel rapprochement Mermoz Academy est-elle issue ?", "correct": "Institut Jean Mermoz et APA Training", "wrong": ["ENAC et SEFA", "Air France et KLM", "UAF et DGAC"], "expl": "Rapprochement de l’Institut aéronautique Jean Mermoz et APA Training.", "url": "https://www.mermoz-academy.com/lacademy-mermoz/"}, {"ask": "Quelles sont les trois bases présentées par l’école ?", "correct": "Orly/Rungis, Tours et Nîmes", "wrong": ["Toulouse, Muret et Melun", "Lyon, Marseille et Nice", "Bordeaux, Nantes et Lille"], "expl": "Trois centres avec des formations différentes.", "url": "https://www.mermoz-academy.com/lacademy-mermoz/"}, {"ask": "Où se déroule la partie pratique de l’ATP intégré ?", "correct": "Tours ou Nîmes", "wrong": ["Orly uniquement", "Toulouse uniquement", "À distance"], "expl": "Bases de vol de Tours et Nîmes.", "url": "https://www.mermoz-academy.com/formations/pilote-de-ligne-atp-integre/"}, {"ask": "Quelle durée minimale l’école annonce-t-elle pour l’ATP intégré ?", "correct": "24 mois", "wrong": ["6 mois", "12 mois", "48 mois"], "expl": "Durée minimale publiée : 24 mois.", "url": "https://www.mermoz-academy.com/lp-formation-pilote-de-ligne/"}, {"ask": "Environ combien de temps dure la phase théorique ?", "correct": "9 mois", "wrong": ["3 mois", "18 mois", "24 mois"], "expl": "Phase théorique : environ neuf mois.", "url": "https://www.mermoz-academy.com/lp-formation-pilote-de-ligne/"}, {"ask": "Combien d’heures de cours théoriques sont annoncées ?", "correct": "750 heures", "wrong": ["150 heures", "300 heures", "1 500 heures"], "expl": "Référence publiée pour la phase ATPL théorique.", "url": "https://www.mermoz-academy.com/lp-formation-pilote-de-ligne/"}, {"ask": "Quel certificat médical est exigé à l’entrée ?", "correct": "Classe 1", "wrong": ["Classe 2 uniquement", "Permis B", "Aucun"], "expl": "Certificat valide de classe 1.", "url": "https://www.mermoz-academy.com/formations/pilote-de-ligne-atp-integre/"}, {"ask": "Quel âge minimum est indiqué par l’école à l’entrée ?", "correct": "17 ans", "wrong": ["15 ans", "21 ans", "25 ans"], "expl": "Âge minimum indiqué sur la page du cursus : 17 ans.", "url": "https://www.mermoz-academy.com/formations/pilote-de-ligne-atp-integre/"}, {"ask": "Quelles matières composent l’évaluation scientifique ?", "correct": "Mathématiques, physique et électricité", "wrong": ["Histoire, géographie et philosophie", "Droit uniquement", "Biologie uniquement"], "expl": "Niveau scientifique du lycée ; entretien et anglais également.", "url": "https://www.mermoz-academy.com/formations/pilote-de-ligne-atp-integre/"}, {"ask": "Quel entretien est prévu lors de la sélection ?", "correct": "Entretien de motivation", "wrong": ["Entretien médical seulement", "Entretien de commandant de bord", "Aucun entretien"], "expl": "QCM et entretien de motivation.", "url": "https://www.mermoz-academy.com/formations/pilote-de-ligne-atp-integre/"}, {"ask": "Quel appareil bimoteur Diamond est cité dans la flotte ?", "correct": "DA42", "wrong": ["DA20", "DA62", "HK36"], "expl": "DA42 et DA42NG figurent dans la flotte publiée.", "url": "https://www.mermoz-academy.com/lacademy-mermoz/"}, {"ask": "Quel appareil Tecnam bimoteur figure dans la flotte ?", "correct": "P2006T", "wrong": ["P92", "P2002", "P-Mentor"], "expl": "Le P2006T est un bimoteur ; P-Mentor est monomoteur.", "url": "https://www.mermoz-academy.com/lacademy-mermoz/"}, {"ask": "Quel appareil est cité parmi les avions de voltige ?", "correct": "CAP 10", "wrong": ["Boeing 737", "ATR 72", "Airbus A320"], "expl": "CAP 10 figure dans la flotte annoncée.", "url": "https://www.mermoz-academy.com/lacademy-mermoz/"}, {"ask": "Quel Tecnam est cité comme avion d’entraînement monomoteur ?", "correct": "P-Mentor", "wrong": ["P2006T", "P2012 Traveller", "P2008 uniquement"], "expl": "Le P-Mentor est cité sur la page de l’école.", "url": "https://www.mermoz-academy.com/lacademy-mermoz/"}, {"ask": "Quel organisme délivre l’agrément des formations PNT présenté par l’école ?", "correct": "DGAC", "wrong": ["IATA", "OACI uniquement", "NASA"], "expl": "Mermoz présente son approbation par la DGAC.", "url": "https://www.mermoz-academy.com/lacademy-mermoz/"}, {"ask": "Quel coût de scolarité ONISEP indiquait-il en 2026 pour Tours ?", "correct": "119 700 €", "wrong": ["4 740 €", "30 000 €", "198 000 €"], "expl": "Référence 2026 uniquement ; demander un devis actualisé.", "url": "https://kiosque.onisep.fr/ressources/structures-enseignement/centre-val-de-loire/indre-et-loire/mermoz-academy/pilote-de-ligne-air-transport-pilot-licence-atpl-avion-et-helicoptere"}, {"ask": "Quel niveau RNCP ONISEP indique-t-il pour ce cursus ?", "correct": "Niveau 6", "wrong": ["Niveau 3", "Niveau 5", "Niveau 8"], "expl": "Niveau professionnel 6 ; différent d’une licence universitaire.", "url": "https://kiosque.onisep.fr/ressources/structures-enseignement/centre-val-de-loire/indre-et-loire/mermoz-academy/pilote-de-ligne-air-transport-pilot-licence-atpl-avion-et-helicoptere"}, {"ask": "Le cursus intégré exige-t-il une présence aux cours ?", "correct": "Oui, présence obligatoire", "wrong": ["Non, 100 % à distance", "Seulement le dernier mois", "Seulement les examens"], "expl": "La page du cursus précise la présence obligatoire.", "url": "https://www.mermoz-academy.com/formations/pilote-de-ligne-atp-integre/"}], "enac": [{"ask": "Que signifie ENAC ?", "correct": "École nationale de l’aviation civile", "wrong": ["École nationale des avions de combat", "École nationale des affaires commerciales", "École navale aérienne civile"], "expl": "École nationale de l’aviation civile.", "url": "https://www.enac.fr/fr/lhistoire-de-lenac"}, {"ask": "En quelle année l’ENAC a-t-elle été officiellement installée à Orly ?", "correct": "1949", "wrong": ["1936", "1957", "1980"], "expl": "L’école est installée officiellement à Orly à partir de l’été 1949.", "url": "https://www.enac.fr/fr/lhistoire-de-lenac"}, {"ask": "Quel acteur a porté la création de l’école ?", "correct": "Max Hymans", "wrong": ["André Ramondo", "Jean Mermoz", "Louis Blériot"], "expl": "Max Hymans : figure du projet de création.", "url": "https://www.enac.fr/fr/lhistoire-de-lenac"}, {"ask": "En quelle année les installations de Rangueil ont-elles été inaugurées ?", "correct": "1968", "wrong": ["1949", "1957", "2011"], "expl": "Inauguration à Toulouse en septembre 1968.", "url": "https://www.enac.fr/fr/lhistoire-de-lenac"}, {"ask": "Quel service a fusionné avec l’ENAC en 2011 ?", "correct": "SEFA", "wrong": ["ESA", "EASA", "IATA"], "expl": "Fusion avec le Service d’exploitation de la formation aéronautique.", "url": "https://www.enac.fr/fr/lhistoire-de-lenac"}, {"ask": "Où se trouve le siège administratif de l’ENAC ?", "correct": "Toulouse", "wrong": ["Orly", "Nîmes", "Paris-Rungis"], "expl": "Campus de Toulouse-Rangueil.", "url": "https://www.enac.fr/fr/les-centres-enac"}, {"ask": "Combien d’implantations l’ENAC présente-t-elle en France ?", "correct": "9", "wrong": ["3", "5", "15"], "expl": "9 sites sur la page officielle consultée.", "url": "https://www.enac.fr/fr/les-centres-enac"}, {"ask": "Quel centre est dédié à la maintenance des avions ?", "correct": "Castelnaudary", "wrong": ["Melun", "Grenoble", "Montpellier"], "expl": "Centre de maintenance de Castelnaudary.", "url": "https://www.enac.fr/fr/les-centres-enac"}, {"ask": "Lequel de ces sites est un centre de formation au pilotage ?", "correct": "Muret", "wrong": ["Rungis", "Nice", "Marseille"], "expl": "Muret fait partie des six centres de formation au pilotage indiqués.", "url": "https://www.enac.fr/fr/les-centres-enac"}, {"ask": "Que signifie EPL ?", "correct": "Élève pilote de ligne", "wrong": ["Examen professionnel de licences", "École privée de ligne", "Épreuve pratique locale"], "expl": "EPL : élève pilote de ligne.", "url": "https://www.enac.fr/fr/epl-eleve-pilote-de-ligne"}, {"ask": "Combien de voies d’accès EPL sont présentées ?", "correct": "3", "wrong": ["1", "2", "5"], "expl": "EPL/S, EPL/U et EPL/P.", "url": "https://www.enac.fr/fr/epl-eleve-pilote-de-ligne"}, {"ask": "Quelle voie correspond au concours scientifique ?", "correct": "EPL/S", "wrong": ["EPL/U", "EPL/P", "EPL/M"], "expl": "Voie scientifique à partir d’un cursus de 60 ECTS.", "url": "https://www.enac.fr/fr/epl-eleve-pilote-de-ligne"}, {"ask": "Combien d’ECTS doit représenter le cursus demandé en EPL/S ?", "correct": "60", "wrong": ["30", "120", "180"], "expl": "Cursus scientifique ou CPGE de 60 ECTS.", "url": "https://www.enac.fr/fr/epl-eleve-pilote-de-ligne"}, {"ask": "Quelle est la tranche d’âge EPL/S au 1er janvier ?", "correct": "Plus de 16 ans et moins de 23 ans", "wrong": ["18 à 30 ans", "25 à 35 ans", "Sans limite"], "expl": "Condition de référence du concours scientifique.", "url": "https://www.enac.fr/fr/epl-eleve-pilote-de-ligne"}, {"ask": "Quel est le coût d’inscription au concours EPL/S 2027, hors exonération ?", "correct": "190 €", "wrong": ["75 €", "4 740 €", "966 €"], "expl": "Droits d’inscription publiés pour 2027.", "url": "https://concours.enac.fr/concours/id/13648"}, {"ask": "Quelle est la date de clôture des inscriptions EPL/S 2027 ?", "correct": "28 janvier 2027", "wrong": ["1er septembre 2027", "30 juin 2027", "31 mars 2027"], "expl": "Calendrier du concours 2027 ; vérifier les éventuelles mises à jour.", "url": "https://concours.enac.fr/calendrier/concours/13648"}, {"ask": "Quel certificat médical conditionne l’entrée en formation EPL ?", "correct": "Classe 1", "wrong": ["Classe 2 uniquement", "Certificat sportif", "Aucun"], "expl": "Aptitude médicale classe 1.", "url": "https://www.enac.fr/fr/epl-eleve-pilote-de-ligne"}, {"ask": "Quelle durée approximative est prévue pour le cursus intégré EPL ?", "correct": "24 mois", "wrong": ["6 mois", "9 mois", "5 ans"], "expl": "Cours intégré d’environ 24 mois.", "url": "https://www.enac.fr/fr/epl-eleve-pilote-de-ligne"}, {"ask": "Quelle qualification concerne le travail en équipage ?", "correct": "MCC", "wrong": ["PPL", "BIA", "TFN"], "expl": "MCC : formation au travail en équipage.", "url": "https://www.enac.fr/fr/epl-eleve-pilote-de-ligne"}, {"ask": "Quel grade est indiqué pour le diplôme EPL ?", "correct": "Grade de licence", "wrong": ["Grade de master", "Doctorat", "Aucun grade"], "expl": "Grade de licence indiqué par le catalogue ENAC.", "url": "https://formations.enac.fr/fr/formations/feuilleter-le-catalogue/sciences-technologies-sante-STS/diplome-vise-niveau-bac-3-grade-licence-RD/pilote-de-ligne-epl-113352.html"}, {"ask": "Quelle certification vise la formation Flight Dispatcher ?", "correct": "RNCP niveau 5", "wrong": ["RNCP niveau 8", "ATPL complet", "BIA"], "expl": "Titre de niveau 5, distinct d’un diplôme universitaire.", "url": "https://www.enac.fr/fr/flight-dispatcher"}, {"ask": "Quel métier prépare le cursus Flight Dispatcher ?", "correct": "Agent d’opérations aériennes", "wrong": ["Contrôleur aérien uniquement", "Mécanicien agréé", "Commandant de bord"], "expl": "Préparation et suivi opérationnel des vols.", "url": "https://www.enac.fr/fr/flight-dispatcher"}]};
+  let schoolMode=null,schoolQueue=[],schoolIndex=0,schoolCorrect=0,schoolMissed=[],schoolAnswered=false;
+  const schoolNames={mermoz:"Mermoz Academy",enac:"ENAC"};
+  function shuffled(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+  function startSchool(id,items=null){mode=null;locked=true;schoolMode=id;schoolQueue=shuffled(items||schoolQuestions[id]);schoolIndex=0;schoolCorrect=0;schoolMissed=[];schoolAnswered=false;$("schoolTitle").textContent=schoolNames[id];setActiveView("schoolView");renderSchool();window.scrollTo(0,0);}
+  function renderSchool(){const q=schoolQueue[schoolIndex];$("schoolScore").textContent=schoolCorrect+" bonnes réponses";$("schoolExplanation").hidden=true;$("schoolOptions").innerHTML="";$("schoolNext").disabled=true;$("schoolNext").textContent="Question suivante →";schoolAnswered=false;
+    if(!q){$("schoolPosition").textContent="Session terminée";$("schoolBar").style.width="100%";$("schoolAsk").textContent=schoolCorrect+" / "+schoolQueue.length+" bonnes réponses";$("schoolExplanation").hidden=false;$("schoolExplanation").textContent=schoolMissed.length?"Révise les questions manquées pour consolider tes connaissances.":"Bravo, toutes les réponses sont correctes.";if(schoolMissed.length){const b=document.createElement("button");b.className="btn btn-primary";b.textContent="Rejouer les erreurs";b.onclick=()=>startSchool(schoolMode,schoolMissed);$("schoolOptions").appendChild(b);}else $("schoolOptions").innerHTML='<p>Session réussie.</p>';$("schoolNext").disabled=false;$("schoolNext").textContent="Nouvelle session";return;}
+    $("schoolPosition").textContent="Question "+(schoolIndex+1)+" / "+schoolQueue.length;$("schoolBar").style.width=(schoolIndex/schoolQueue.length*100)+"%";$("schoolAsk").textContent=q.ask;
+    shuffled([q.correct,...q.wrong]).forEach(answer=>{const b=document.createElement("button");b.className="school-option";b.type="button";b.textContent=answer;b.onclick=()=>answerSchool(answer,b);$("schoolOptions").appendChild(b);});
+  }
+  function answerSchool(answer,button){if(schoolAnswered)return;schoolAnswered=true;const q=schoolQueue[schoolIndex],correct=answer===q.correct;if(correct)schoolCorrect++;else schoolMissed.push(q);$("schoolScore").textContent=schoolCorrect+" bonnes réponses";$("schoolOptions").querySelectorAll("button").forEach(b=>{b.disabled=true;if(b.textContent===q.correct)b.classList.add("correct");else if(b===button)b.classList.add("incorrect");});const box=$("schoolExplanation");box.hidden=false;box.innerHTML="<strong>"+(correct?"✓ Correct":"Réponse : "+escapeHtml(q.correct))+"</strong><p>"+escapeHtml(q.expl)+"</p><a href='"+q.url+"' target='_blank' rel='noopener noreferrer'>Source officielle / référence ↗</a>";$("schoolNext").disabled=false;}
+  $("startMermozBtn").addEventListener("click",()=>startSchool("mermoz"));$("startEnacBtn").addEventListener("click",()=>startSchool("enac"));$("schoolBack").addEventListener("click",showHome);$("schoolRestart").addEventListener("click",()=>startSchool(schoolMode));$("schoolNext").addEventListener("click",()=>{if(schoolIndex>=schoolQueue.length){startSchool(schoolMode);return;}if(schoolAnswered){schoolIndex++;renderSchool();}});
+
+  renderHeaderAndHome();
+})();
+</script>
+</body>
+</html>
